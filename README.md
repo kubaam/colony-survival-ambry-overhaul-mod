@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏰 Ambry Colonists
+# 🏰 Ambry Colonists: Colony Survival Overhaul Mod
 
 **A full overhaul for [Colony Survival](https://store.steampowered.com/app/366090/Colony_Survival/) 0.18: hand-made colonists, real work animations, an industrial era, working buildings and a colony that plans its own crafting.**
 

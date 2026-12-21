@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏰 Ambry Colonists
+# 🏰 Ambry Colonists: velký mód pro Colony Survival
 
 **Velká úprava hry [Colony Survival](https://store.steampowered.com/app/366090/Colony_Survival/) 0.18: ručně dělaní kolonisté, skutečné pracovní animace, průmyslová éra, funkční budovy a kolonie, která si sama plánuje výrobu.**
 
