@@ -110,6 +110,29 @@ namespace AmbryColonists
         public const string EpilogueCz = "Příběh je dopsán: z hrstky osadníků vyrostla legenda. Kolonie dál žije svými sezónami, měsíci a milníky.";
         public const string EpilogueEn = "The story is complete: a handful of settlers became a legend. The colony lives on through its seasons, moons and milestones.";
 
+        /// <summary>The chapter at an index: the eight written ones, then legends without end that ask for more each time.</summary>
+        public static Chapter At(int index)
+        {
+            if (index < Chapters.Length)
+            {
+                return Chapters[index];
+            }
+            int legend = index - Chapters.Length + 1;
+            int people = 250 + 50 * legend;
+            int moons = 1 + 2 * legend;
+            int kills = 3000 * legend;
+            return new Chapter
+            {
+                TitleCz = "Legenda " + legend, TitleEn = "Legend " + legend,
+                TextCz = "Příběh skončil, ale svět nezapomíná. Poutníci vyprávějí o kolonii, kterou noc nezlomila. Každá legenda chce víc: víc lidí, víc přečkaných krvavých měsíců a víc padlých monster.",
+                TextEn = "The story is over, but the world does not forget. Travellers tell of a colony the night could not break. Every legend asks for more: more people, more blood moons survived and more monsters fallen.",
+                Goals = new[] { "people:" + people, "moons:" + moons, "kills:" + kills },
+                GoalsCz = new[] { people + " kolonistů", moons + " krvavých měsíců beze ztrát", kills + " padlých monster" },
+                GoalsEn = new[] { people + " colonists", moons + " blood moons without losses", kills + " monsters fallen" },
+                Gift = legend % 2 == 0 ? "ambrytrophy,2" : "steelingot,60"
+            };
+        }
+
         /// <summary>How far a goal is, as "have" and "need".</summary>
         public static void Progress(ColonyGroup group, string goal, Func<string, long> measure, out long have, out long need)
         {

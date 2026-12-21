@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0
+- **Legends:** after the World Fair the story goes on without end. Each legend asks for 50 more colonists, two more blood moons without losses and 3,000 more fallen monsters, and pays 250 points and a gift.
+- The Colony Saga window is shorter and scrolls, so it fits on smaller screens.
+- Feast, expedition and blood moon buttons are tested by pressing them on a copy of a real world.
+
 ## 1.13.0
 - **The Story:** eight chapters from the first camp to the World Fair. Each opens with a short text, asks for three goals that fit that stage of the game, and pays colony points and a gift.
 - The current chapter, its text and its goals are at the top of the Colony Saga screen. Chapters are written into the chronicle, and an epilogue closes the story.

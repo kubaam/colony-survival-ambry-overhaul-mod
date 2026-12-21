@@ -94,7 +94,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.13.0**, the Story: eight chapters from the first camp to the World Fair.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.14.0**, endless legends after the story.
 
 ## ⚖️ License and credits
 

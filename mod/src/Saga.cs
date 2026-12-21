@@ -470,25 +470,15 @@ namespace AmbryColonists
         /// <summary>Opens the current chapter with its text, and closes it with a reward once all three goals are met: one step per round.</summary>
         private static void RunStory(ColonyGroup group, State state, double day)
         {
-            if (state.Chapter >= Story.Chapters.Length)
-            {
-                if (!state.ChapterShown)
-                {
-                    state.ChapterShown = true;
-                    Note(group, "Příběh dopsán", "The story is complete");
-                    Chronicle.Tell(group, Story.EpilogueCz, Story.EpilogueEn);
-                }
-                return;
-            }
-            if (!state.ChapterShown && ChapterDone(group, state, Story.Chapters[state.Chapter], day))
+            if (!state.ChapterShown && ChapterDone(group, state, Story.At(state.Chapter), day))
             {
                 // A colony that already lived through chapters gets them in one message instead of a burst.
                 int first = state.Chapter;
                 long caught = 0;
-                while (state.Chapter < Story.Chapters.Length && ChapterDone(group, state, Story.Chapters[state.Chapter], day))
+                while (ChapterDone(group, state, Story.At(state.Chapter), day))
                 {
-                    caught += 25 * (state.Chapter + 1);
-                    Chronicle.Give(group, Story.Chapters[state.Chapter].Gift);
+                    caught += ChapterPoints(state.Chapter);
+                    Chronicle.Give(group, Story.At(state.Chapter).Gift);
                     state.Chapter++;
                 }
                 group.AddColonyPoints(caught);
@@ -497,27 +487,37 @@ namespace AmbryColonists
                     "STORY: the colony has already lived through chapters " + (first + 1) + " to " + state.Chapter + ". Rewards: " + caught + " points, and their gifts are in the stockpile.");
                 return;
             }
-            Story.Chapter chapter = Story.Chapters[state.Chapter];
+            Story.Chapter chapter = Story.At(state.Chapter);
             if (!state.ChapterShown)
             {
                 state.ChapterShown = true;
                 Note(group, "Kapitola " + chapter.TitleCz, "Chapter " + chapter.TitleEn);
-                Chronicle.Tell(group, "PŘÍBĚH, kapitola " + chapter.TitleCz + ": " + chapter.TextCz + " Úkoly: " + string.Join(", ", chapter.GoalsCz) + ".",
-                    "STORY, chapter " + chapter.TitleEn + ": " + chapter.TextEn + " Goals: " + string.Join(", ", chapter.GoalsEn) + ".");
+                Chronicle.Tell(group, "PŘÍBĚH, " + chapter.TitleCz + ": " + chapter.TextCz + " Úkoly: " + string.Join(", ", chapter.GoalsCz) + ".",
+                    "STORY, " + chapter.TitleEn + ": " + chapter.TextEn + " Goals: " + string.Join(", ", chapter.GoalsEn) + ".");
                 return;
             }
             if (!ChapterDone(group, state, chapter, day))
             {
                 return;
             }
-            int points = 25 * (state.Chapter + 1);
+            int points = ChapterPoints(state.Chapter);
             group.AddColonyPoints(points);
             Chronicle.Give(group, chapter.Gift);
             string[] gift = chapter.Gift.Split(',');
-            Chronicle.Tell(group, "Kapitola " + chapter.TitleCz + " je u konce! Odměna: " + points + " bodů a " + gift[1] + "× {0}.",
-                "Chapter " + chapter.TitleEn + " is complete! Reward: " + points + " points and " + gift[1] + "× {0}.", gift[0]);
+            Chronicle.Tell(group, chapter.TitleCz + " je u konce! Odměna: " + points + " bodů a " + gift[1] + "× {0}.",
+                chapter.TitleEn + " is complete! Reward: " + points + " points and " + gift[1] + "× {0}.", gift[0]);
+            if (state.Chapter == Story.Chapters.Length - 1)
+            {
+                Note(group, "Příběh dopsán", "The story is complete");
+                Chronicle.Tell(group, Story.EpilogueCz, Story.EpilogueEn);
+            }
             state.Chapter++;
             state.ChapterShown = false;
+        }
+
+        private static int ChapterPoints(int index)
+        {
+            return index < Story.Chapters.Length ? 25 * (index + 1) : 250;
         }
 
         private static void CheckMilestones(ColonyGroup group, State state, double day)
@@ -599,33 +599,25 @@ namespace AmbryColonists
             int title = TitleIndex(people);
             int season = SeasonOf(day);
             int toMoon = (int)(SeasonDays - 1 - day % SeasonDays);
-            NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 820, ForceClosePopups = true };
+            NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 700, ForceClosePopups = true };
             menu.LocalStorage["header"] = cz ? "Sága kolonie" : "Colony Saga";
             List<IItem> rows = menu.Items;
             string next = title + 1 < TitlePeople.Length ? (cz ? " (další titul od " : " (next title at ") + TitlePeople[title + 1] + ")" : "";
-            if (state.Chapter < Story.Chapters.Length)
+            Story.Chapter chapter = Story.At(state.Chapter);
+            string count = state.Chapter < Story.Chapters.Length ? " (" + (state.Chapter + 1) + "/" + Story.Chapters.Length + ")" : "";
+            rows.Add(Chronicle.Heading((cz ? "Příběh: " : "Story: ") + (cz ? chapter.TitleCz : chapter.TitleEn) + count));
+            foreach (string line in Wrap(cz ? chapter.TextCz : chapter.TextEn, 100))
             {
-                Story.Chapter chapter = Story.Chapters[state.Chapter];
-                rows.Add(Chronicle.Heading((cz ? "Příběh, kapitola " : "Story, chapter ") + (cz ? chapter.TitleCz : chapter.TitleEn) + " (" + (state.Chapter + 1) + "/" + Story.Chapters.Length + ")"));
-                foreach (string line in Wrap(cz ? chapter.TextCz : chapter.TextEn, 100))
-                {
-                    rows.Add(Chronicle.Row(Chronicle.Text(line, 740)));
-                }
-                List<ValueTuple<IItem, int>> goals = new List<ValueTuple<IItem, int>>();
-                for (int i = 0; i < chapter.Goals.Length; i++)
-                {
-                    long have, need;
-                    Story.Progress(group, chapter.Goals[i], measure => Measure(group, state, measure, day), out have, out need);
-                    string text = (cz ? chapter.GoalsCz[i] : chapter.GoalsEn[i]);
-                    goals.Add(Chronicle.Text((have >= need ? "[x] " : "[ ] ") + text + (have >= need || need == 1 ? "" : " (" + have + ")"), 246));
-                }
-                rows.Add(Chronicle.Row(goals.ToArray()));
+                rows.Add(Chronicle.Row(Chronicle.Text(line, 740)));
             }
-            else
+            List<ValueTuple<IItem, int>> goals = new List<ValueTuple<IItem, int>>();
+            for (int i = 0; i < chapter.Goals.Length; i++)
             {
-                rows.Add(Chronicle.Heading(cz ? "Příběh je dopsán" : "The story is complete"));
-                rows.Add(Chronicle.Row(Chronicle.Text(cz ? Story.EpilogueCz : Story.EpilogueEn, 740)));
+                long have, need;
+                Story.Progress(group, chapter.Goals[i], measure => Measure(group, state, measure, day), out have, out need);
+                goals.Add(Chronicle.Text((have >= need ? "[x] " : "[ ] ") + (cz ? chapter.GoalsCz[i] : chapter.GoalsEn[i]) + (have >= need || need == 1 ? "" : " (" + have + ")"), 246));
             }
+            rows.Add(Chronicle.Row(goals.ToArray()));
             rows.Add(Chronicle.Heading((cz ? TitleCz[title] : TitleEn[title]) + ", " + people + (cz ? " kolonistů" : " colonists") + next));
             rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Den kolonie: " : "Colony day: ") + (long)(day - state.FirstDay + 1) + ", " + (cz ? SeasonCz[season] : SeasonEn[season])
                 + (cz ? ", den " : ", day ") + (int)(day % SeasonDays + 1) + "/" + SeasonDays + ". " + SeasonHint(season, cz), 740)));
