@@ -91,7 +91,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.9.0**, crafting priorities from days of stock, with food first.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.9.1**, English colonist names by default (Czech optional).
 
 ## ⚖️ License and credits
 

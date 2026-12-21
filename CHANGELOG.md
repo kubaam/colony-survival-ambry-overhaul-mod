@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1
+- Colonist names are English by default. Set `"language": "cs"` in `names.json` for Czech names.
+- Existing colonists named by the mod switch to the chosen language on the next start. Names typed by players stay.
+
 ## 1.9.0
 - Adaptive crafting plans by **days of stock**. Food comes first: every colonist eats one meal a day, and better meals count for more.
 - Items that run out within 3 days move up. Items with stock for more than 15 days move down but are still made when nothing is more urgent.

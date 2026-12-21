@@ -12,7 +12,7 @@
 
 ## Co mod přináší
 
-- 🧑‍🌾 **Každé povolání vypadá jinak:** muži i ženy s vlastními tvářemi, klobouky, zástěrami a nářadím. Česká jména.
+- 🧑‍🌾 **Každé povolání vypadá jinak:** muži i ženy s vlastními tvářemi, klobouky, zástěrami a nářadím. Jména jsou anglicky, česky po nastavení `"language": "cs"` v `names.json`.
 - 🔨 **Opravdu pracují:** sekají, kovají, sklízejí, sázejí, vaří a střílejí. Nohy stojí na místě, nikdo neklouže.
 - 🏭 **Průmyslová éra ve stávajícím světě:** 13 číslovaných výzkumů od páry po Světovou výstavu.
 - 🛡️ **Funkční budovy:** automatická kuše, ošetřovna, stojan na zbraně, vozík s nářadím, strašák, tržní stánek a cestovní kameny.
