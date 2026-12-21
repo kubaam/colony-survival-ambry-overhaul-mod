@@ -45,6 +45,12 @@ namespace AmbryVisuals
         private float nextScan;
         private int reports;
         private int reportedHour = -1;
+        private Color[] plainMoon, redMoon, plainMoonLight, redMoonLight;
+        private float plainMoonSize;
+        private bool bloodShown;
+
+        /// <summary>The server's blood moon rises on the last day of every seven, from evening to the next dawn.</summary>
+        private const int MoonEvery = 7;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Boot()
@@ -78,6 +84,7 @@ namespace AmbryVisuals
                     PrepareSky();
                     PrepareCameras();
                     PrepareLight();
+                    PrepareMoon();
                 }
                 Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength);
                 Camera eye = PlayerCamera.GetCamera(SeatIndex.Primary);
@@ -142,6 +149,52 @@ namespace AmbryVisuals
             preparedSky = sky;
             Report("sky shader " + space.shader.name + ", textures " + string.Join(",", space.GetTexturePropertyNames()) + ", Milky Way on " + string.Join(",", assigned.ToArray())
                 + ", star size " + sky.Stars.Size + " brightness " + sky.Stars.Brightness + " position " + sky.Stars.Position);
+        }
+
+        private static bool IsBloodNight(TOD_Sky sky)
+        {
+            long day = sky.Cycle.Ticks / TimeSpan.TicksPerDay;
+            float hour = sky.Cycle.Hour;
+            return hour >= 19f ? day % MoonEvery == MoonEvery - 1 : hour < 6f && (day - 1) % MoonEvery == MoonEvery - 1;
+        }
+
+        /// <summary>Tints the moon and its light red on blood moon nights and puts the game's colours back afterwards.</summary>
+        private void PrepareMoon()
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            if (sky == null || sky.Night == null || sky.Night.MoonColor.Colors == null || sky.Night.LightColor.Colors == null || sky.Moon == null)
+            {
+                return;
+            }
+            if (sky.Night.MoonColor.Colors != redMoon && sky.Night.MoonColor.Colors != plainMoon)
+            {
+                plainMoon = sky.Night.MoonColor.Colors;                                     // the game sets its own colours again on every join
+                plainMoonLight = sky.Night.LightColor.Colors;
+                plainMoonSize = sky.Moon.MeshSize;
+                redMoon = Tinted(plainMoon, 1.5f, .32f, .26f);
+                redMoonLight = Tinted(plainMoonLight, 1.2f, .5f, .45f);
+                bloodShown = false;
+            }
+            bool blood = IsBloodNight(sky);
+            if (blood == bloodShown && sky.Night.MoonColor.Colors == (blood ? redMoon : plainMoon))
+            {
+                return;
+            }
+            bloodShown = blood;
+            sky.Night.MoonColor.Colors = blood ? redMoon : plainMoon;
+            sky.Night.LightColor.Colors = blood ? redMoonLight : plainMoonLight;
+            sky.Moon.MeshSize = blood ? plainMoonSize * 1.35f : plainMoonSize;
+            Report(blood ? "blood moon shown" : "moon back to normal");
+        }
+
+        private static Color[] Tinted(Color[] source, float red, float green, float blue)
+        {
+            Color[] result = new Color[source.Length];
+            for (int i = 0; i < source.Length; i++)
+            {
+                result[i] = new Color(Mathf.Min(1f, source[i].r * red), source[i].g * green, source[i].b * blue, source[i].a);
+            }
+            return result;
         }
 
         private static Color[] Dimmed(Color[] source, float factor)

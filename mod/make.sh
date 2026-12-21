@@ -11,6 +11,6 @@ R=()
 for d in mscorlib netstandard System System.Core System.Runtime UnityEngine UnityEngine.CoreModule UnityEngine.TextRenderingModule Unity.Mathematics Unity.Collections Newtonsoft.Json Assembly-CSharp; do
   [ -f "$M/$d.dll" ] && R+=("-r:$(cygpath -w "$M/$d.dll")")
 done
-"$CSC" -nologo -noconfig -nostdlib -target:library -optimize+ -warn:4 -out:AmbryColonists.dll "${R[@]}" 'src\PacketRewriter.cs' 'src\ColonistVariants.cs' 'src\BlockModels.cs' 'src\Behaviour.cs' 'src\FellingTrees.cs' 'src\ColonistNames.cs' 'src\PatientServer.cs' 'src\Voices.cs' 'src\Steward.cs' 'src\Chronicle.cs' 'src\Buildings.cs' 'src\Smarts.cs'
+"$CSC" -nologo -noconfig -nostdlib -target:library -optimize+ -warn:4 -out:AmbryColonists.dll "${R[@]}" 'src\PacketRewriter.cs' 'src\ColonistVariants.cs' 'src\BlockModels.cs' 'src\Behaviour.cs' 'src\FellingTrees.cs' 'src\ColonistNames.cs' 'src\PatientServer.cs' 'src\Voices.cs' 'src\Steward.cs' 'src\Saga.cs' 'src\Chronicle.cs' 'src\Buildings.cs' 'src\Smarts.cs'
 wait $A; wait $Z
 python build.py

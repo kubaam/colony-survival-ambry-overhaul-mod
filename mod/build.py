@@ -84,10 +84,12 @@ save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()
 for q in ('client/AmbryVisuals.dll', 'client/install.ps1', 'client/AmbryVisuals.cs', 'client/Meadow.cs', 'client/Foley.cs'): shutil.copy(here / 'mod' / q, out / 'client')
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
-save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.9.1', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
+save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.10.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
     'dllpath': 'AmbryColonists.dll', 'jsonFiles': [{'fileType': 'addOrReplaceNPCTypes', 'relativePath': 'npctypes.json'}, {'fileType': 'addOrOverrideTextureMappingEntries', 'relativePath': 'texturemapping.json'}, {'fileType': 'addOrReplaceAudio', 'relativePath': 'audio/audioFiles.json'}] + era_files + files}])
 shutil.copy(here / 'mod/AmbryColonists.dll', out); shutil.copytree(here / 'mod/src', out / 'src')
-(out / 'README.txt').write_text('''Ambry Colonists 1.9.1 (Colony Survival 0.18)
+(out / 'README.txt').write_text('''Ambry Colonists 1.10.0 (Colony Survival 0.18)
+Novinka 1.10: Inventar > Kolonie > Saga kolonie: titul kolonie, milniky s odmenami, rocni obdobi (7 dni),
+krvavy mesic kazdy 7. den (lze vypnout), vypravy do lesa, hor a ruin, statistiky. Pet novych nahodnych udalosti.
 Jmena kolonistu jsou anglicky. Cesky: v names.json nastav "language": "cs".
 Novinky: F3 skryje/ukaze pocitadlo FPS (vpravo dole, jen se zapnutym lepsim obrazem).
 Inventar > Kolonie: prehled kolonie a vypinac adaptivnich priorit vyroby.

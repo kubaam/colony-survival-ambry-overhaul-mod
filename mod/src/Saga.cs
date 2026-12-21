@@ -1,0 +1,550 @@
+using System;
+using System.Collections.Generic;
+using ModLoaderInterfaces;
+using Monsters;
+using NetworkUI;
+using NetworkUI.Items;
+using Newtonsoft.Json.Linq;
+using NPC;
+using Pipliz;
+using Pipliz.Collections;
+using Shared.Notifications;
+using UnityEngine;
+
+namespace AmbryColonists
+{
+    /// <summary>
+    /// The long story of a colony: a title that grows with it, milestones that pay out once, four seasons of seven days
+    /// with their own bonus, and a blood moon on the last day of every week. Kills and losses are counted for good.
+    /// </summary>
+    public class Saga : IOnUpdate, IOnSaveWorldMisc, IOnLoadWorldMisc, IOnConstructInventoryManageColonyUI, IOnPlayerPushedNetworkUIButton, IOnMonsterDied, IOnNPCDied2
+    {
+        private const string SaveKey = "ambrycolonists.saga";
+        private const string Button = "ambrycolonists.saga.";
+        private const int SeasonDays = 7;
+        private const int MoonPeople = 20;
+        private const float MoonHour = 21f;
+        private const float MoonShare = .5f;
+
+        private sealed class State
+        {
+            public double FirstDay = -1;
+            public double GreetedDay = -1;
+            public int Season = -1;
+            public long Kills;
+            public int Lost;
+            public int BestNight;
+            public int NightKills;
+            public HashSet<string> Milestones = new HashSet<string>();
+            public bool Moons = true;
+            public double MoonDay = -1;
+            public bool MoonFighting;
+            public int MoonKills;
+            public int MoonLosses;
+            public int MoonsSurvived;
+            public int Trip = -1;
+            public double TripBack;
+            public int Trips;
+            public int Hunt;
+            public int Hunts;
+        }
+
+        private static readonly string[] TripCz = { "Les", "Hory", "Ruiny" };
+        private static readonly string[] TripEn = { "Forest", "Mountains", "Ruins" };
+        private static readonly int[] TripHours = { 8, 12, 16 };
+
+        /// <summary>A milestone: what is counted, the amount that reaches it, points and a gift "name,amount".</summary>
+        private struct Milestone
+        {
+            public string Key;
+            public string Measure;
+            public long Goal;
+            public int Points;
+            public string Gift;
+            public string Czech;
+            public string English;
+
+            public Milestone(string measure, long goal, int points, string gift, string czech, string english)
+            {
+                Key = measure + goal;
+                Measure = measure;
+                Goal = goal;
+                Points = points;
+                Gift = gift;
+                Czech = czech;
+                English = english;
+            }
+        }
+
+        private static readonly Milestone[] Milestones =
+        {
+            new Milestone("people", 20, 20, "bread,30", "Osada: 20 kolonistů", "Hamlet: 20 colonists"),
+            new Milestone("people", 50, 40, "ambrystreetlamp,6", "Vesnice: 50 kolonistů", "Village: 50 colonists"),
+            new Milestone("people", 100, 60, "ambrymarketstall,2", "Městečko: 100 kolonistů", "Town: 100 colonists"),
+            new Milestone("people", 200, 100, "goldingot,30", "Město: 200 kolonistů", "City: 200 colonists"),
+            new Milestone("people", 400, 150, "steelingot,60", "Velkoměsto: 400 kolonistů", "Metropolis: 400 colonists"),
+            new Milestone("days", 7, 15, "planks,100", "První týden", "The first week"),
+            new Milestone("days", 30, 40, "copperingot,60", "Měsíc kolonie", "A month of the colony"),
+            new Milestone("days", 100, 120, "goldingot,40", "Sto dní", "A hundred days"),
+            new Milestone("kills", 500, 25, "torch,40", "500 padlých monster", "500 monsters fallen"),
+            new Milestone("kills", 2500, 60, "bronzeingot,40", "2 500 padlých monster", "2,500 monsters fallen"),
+            new Milestone("kills", 10000, 150, "steelingot,40", "10 000 padlých monster", "10,000 monsters fallen"),
+            new Milestone("science", 25, 30, "ambrysignpost,4", "25 objevů", "25 discoveries"),
+            new Milestone("science", 60, 80, "goldingot,25", "60 objevů", "60 discoveries"),
+            new Milestone("orders", 10, 40, "ambryberrypie,40", "10 zakázek", "10 orders"),
+            new Milestone("orders", 40, 100, "ambrytrophy,1", "40 zakázek", "40 orders"),
+            new Milestone("wonders", 4, 200, "ambrytrophy,2", "Všechny čtyři divy", "All four wonders"),
+            new Milestone("moons", 1, 30, "ambrytrophy,1", "První krvavý měsíc", "The first blood moon"),
+            new Milestone("moons", 5, 100, "goldingot,40", "Pět krvavých měsíců", "Five blood moons"),
+            new Milestone("hunts", 7, 60, "ambrystreetlamp,6", "Sedm splněných lovů", "Seven hunts done"),
+            new Milestone("trips", 5, 40, "ambryhedge,40", "Pět výprav", "Five expeditions"),
+            new Milestone("night", 150, 50, "ambryscarecrow,4", "150 monster za jednu noc", "150 monsters in one night")
+        };
+
+        private static readonly string[] SeasonCz = { "Jaro", "Léto", "Podzim", "Zima" };
+        private static readonly string[] SeasonEn = { "Spring", "Summer", "Autumn", "Winter" };
+        private static readonly string[] TitleCz = { "Tábor", "Osada", "Vesnice", "Městečko", "Město", "Velkoměsto" };
+        private static readonly string[] TitleEn = { "Camp", "Hamlet", "Village", "Town", "City", "Metropolis" };
+        private static readonly int[] TitlePeople = { 0, 20, 50, 100, 200, 400 };
+
+        private static readonly Dictionary<int, State> states = new Dictionary<int, State>();
+        private static JObject loaded;
+        private long nextRound;
+        private static bool logged;
+
+        public static int SeasonOf(double day)
+        {
+            return (int)(day / SeasonDays) % 4;
+        }
+
+        private static bool IsMoonDay(double day)
+        {
+            return day % SeasonDays == SeasonDays - 1;
+        }
+
+        /// <summary>Spring makes everybody walk five percent faster.</summary>
+        public static float PaceBonus()
+        {
+            return SeasonOf(System.Math.Floor(TimeCycle.TotalHours / 24)) == 0 ? .05f : 0f;
+        }
+
+        public void OnLoadWorldMisc(JObject data)
+        {
+            states.Clear();
+            loaded = data == null ? null : data[SaveKey] as JObject;
+        }
+
+        public void OnSaveWorldMisc(JObject data)
+        {
+            JObject all = loaded == null ? new JObject() : (JObject)loaded.DeepClone();
+            foreach (KeyValuePair<int, State> pair in states)
+            {
+                all[pair.Key.ToString()] = JObject.FromObject(pair.Value);
+            }
+            data[SaveKey] = all;
+        }
+
+        private static State StateOf(ColonyGroup group)
+        {
+            int id = group.ColonyGroupID.Value;
+            State state;
+            if (!states.TryGetValue(id, out state))
+            {
+                JToken saved = loaded == null ? null : loaded[id.ToString()];
+                state = saved == null ? new State() : saved.ToObject<State>();
+                states[id] = state;
+            }
+            return state;
+        }
+
+        [ModLoader.ModCallback("ambrycolonists.saga")]
+        public void OnUpdate()
+        {
+            long now = ServerTime.MillisecondsSinceStart;
+            if (now < nextRound)
+            {
+                return;
+            }
+            nextRound = now + 3000;
+            HashSet<int> visited = new HashSet<int>();
+            Hashmap<ColonyID, Colony>.ValueEnumerator colonies = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator();
+            while (colonies.MoveNext())
+            {
+                ColonyGroup group = colonies.Current.ColonyGroup;
+                if (group != null && group.Colonies.Count > 0 && group.HasOnlineOwners() && visited.Add(group.ColonyGroupID.Value))
+                {
+                    Live(group, StateOf(group));
+                }
+            }
+        }
+
+        private static void Live(ColonyGroup group, State state)
+        {
+            double day = System.Math.Floor(TimeCycle.TotalHours / 24);
+            float hour = TimeCycle.TimeOfDayHours;
+            if (state.FirstDay < 0)
+            {
+                state.FirstDay = day;
+            }
+            if (!logged)
+            {
+                logged = true;
+                Log.Write("Ambry Colonists: saga day " + day + ", hour " + hour.ToString("0.00") + ", season " + SeasonEn[SeasonOf(day)] + ", blood moon in " + (SeasonDays - 1 - day % SeasonDays) + " days");
+            }
+            if (state.GreetedDay < day && hour >= 7.2f && hour < 20f)
+            {
+                state.GreetedDay = day;
+                Morning(group, state, day);
+            }
+            RunMoon(group, state, day, hour);
+            if (state.Trip >= 0 && TimeCycle.TotalHours >= state.TripBack)
+            {
+                ComeBack(group, state);
+            }
+            CheckMilestones(group, state, day);
+        }
+
+        private static int People(ColonyGroup group)
+        {
+            int people = 0;
+            for (int c = 0; c < group.Colonies.Count; c++)
+            {
+                people += group.Colonies[c].FollowerCount;
+            }
+            return people;
+        }
+
+        private static int TitleIndex(int people)
+        {
+            int title = 0;
+            while (title + 1 < TitlePeople.Length && people >= TitlePeople[title + 1])
+            {
+                title++;
+            }
+            return title;
+        }
+
+        /// <summary>A new season with its gift, the best fight of last night, and a warning before a blood moon.</summary>
+        private static void Morning(ColonyGroup group, State state, double day)
+        {
+            if (state.NightKills > state.BestNight)
+            {
+                state.BestNight = state.NightKills;
+            }
+            if (state.Hunt > 0 && state.NightKills >= state.Hunt)
+            {
+                int bounty = 10 + state.Hunt / 5;
+                group.AddColonyPoints(bounty);
+                Chronicle.Give(group, Chronicle.PickGift(Chronicle.TierOf(group)));
+                state.Hunts++;
+                Chronicle.Tell(group, "Noční lov splněn: " + state.NightKills + " z " + state.Hunt + " monster. Odměna: " + bounty + " bodů a dárek.",
+                    "Night hunt done: " + state.NightKills + " of " + state.Hunt + " monsters. Reward: " + bounty + " points and a gift.");
+            }
+            int lastNight = state.NightKills;
+            state.NightKills = 0;
+            state.Hunt = lastNight < 10 ? 0 : Mathf.CeilToInt(lastNight * 1.15f / 5f) * 5;
+            if (state.Hunt > 0)
+            {
+                Chronicle.Tell(group, "Dnešní noční lov: skolit " + state.Hunt + " monster. Odměna: " + (10 + state.Hunt / 5) + " bodů a dárek.",
+                    "Tonight's hunt: bring down " + state.Hunt + " monsters. Reward: " + (10 + state.Hunt / 5) + " points and a gift.");
+            }
+            int season = SeasonOf(day);
+            int people = People(group);
+            if (season != state.Season)
+            {
+                state.Season = season;
+                int share = Mathf.Clamp(people, 20, 250);
+                switch (season)
+                {
+                    case 0:
+                        Chronicle.Give(group, "sapling," + share / 5);
+                        Chronicle.Tell(group, "Přišlo jaro! Týden chodí všichni o 5 % rychleji a sázeči dostali sazenice.", "Spring has come! For a week everybody walks 5% faster, and the planters got saplings.");
+                        break;
+                    case 1:
+                        Chronicle.StartFeast(group, 12);
+                        Chronicle.Tell(group, "Léto! Kolonie slaví slunovrat: 12 hodin chodí všichni o 15 % rychleji.", "Summer! The colony celebrates midsummer: everybody walks 15% faster for 12 hours.");
+                        break;
+                    case 2:
+                        Chronicle.Give(group, "wheat," + share);
+                        Chronicle.Give(group, "berry," + share);
+                        Chronicle.Give(group, "flax," + share / 2);
+                        Chronicle.Tell(group, "Podzim! Sklizeň dožínek přinesla do skladu pšenici, bobule a len.", "Autumn! The harvest festival filled the stockpile with wheat, berries and flax.");
+                        break;
+                    default:
+                        Chronicle.Give(group, "firewood," + share / 2);
+                        Chronicle.Give(group, "coalore," + share / 3);
+                        Chronicle.Tell(group, "Zima! Kolonisté nanosili dříví a uhlí. Krvavé měsíce teď dávají dvojnásobnou odměnu.", "Winter! Colonists stocked firewood and coal. Blood moons now pay double.");
+                        break;
+                }
+            }
+            if (IsMoonDay(day) && state.Moons && people >= MoonPeople)
+            {
+                Chronicle.Tell(group, "Dnes v noci vyjde krvavý měsíc! Ve 21:00 přijde velká vlna navíc. Za každé monstrum je odměna, beze ztrát i trofej.",
+                    "A blood moon rises tonight! A big extra wave comes at 21:00. Every monster pays a bounty, and no losses earn a trophy.");
+            }
+        }
+
+        private static void RunMoon(ColonyGroup group, State state, double day, float hour)
+        {
+            if (!state.MoonFighting && state.Moons && IsMoonDay(day) && state.MoonDay < day && hour >= MoonHour && People(group) >= MoonPeople)
+            {
+                state.MoonDay = day;
+                state.MoonFighting = true;
+                state.MoonKills = 0;
+                state.MoonLosses = 0;
+                float health = Mathf.Max(2000f, Chronicle.Defence(group) * MoonShare) * (1f + .1f * Mathf.Min(state.MoonsSurvived, 10));
+                Colony colony = group.Colonies[0];
+                float boss = Chronicle.Send(colony, health * .4f, true);
+                Chronicle.Send(colony, health - boss, false);
+                Chronicle.Tell(group, "Krvavý měsíc vychází. Monstra se valí ke kolonii!", "The blood moon is up. Monsters pour towards the colony!");
+            }
+            else if (state.MoonFighting && day > state.MoonDay && hour >= 6f && hour < 20f)
+            {
+                state.MoonFighting = false;
+                bool winter = SeasonOf(state.MoonDay) == 3;
+                int points = Mathf.Min(200, 20 + state.MoonKills / 4) * (winter ? 2 : 1);
+                group.AddColonyPoints(points);
+                Chronicle.Give(group, Chronicle.PickGift(Chronicle.TierOf(group) + 3));
+                if (state.MoonLosses == 0)
+                {
+                    state.MoonsSurvived++;
+                    Chronicle.Give(group, "ambrytrophy,1");
+                    Chronicle.Tell(group, "Krvavý měsíc přečkán beze ztrát! Padlo " + state.MoonKills + " monster. Odměna: " + points + " bodů, trofej a dárek.",
+                        "The blood moon passed without losses! " + state.MoonKills + " monsters fell. Reward: " + points + " points, a trophy and a gift.");
+                }
+                else
+                {
+                    Chronicle.Tell(group, "Krvavý měsíc zapadl. Padlo " + state.MoonKills + " monster a " + state.MoonLosses + " kolonistů. Odměna: " + points + " bodů a dárek.",
+                        "The blood moon has set. " + state.MoonKills + " monsters and " + state.MoonLosses + " colonists fell. Reward: " + points + " points and a gift.");
+                }
+            }
+        }
+
+        private static int TripMeals(int people)
+        {
+            return Mathf.Clamp(people / 4, 15, 80);
+        }
+
+        private static void ComeBack(ColonyGroup group, State state)
+        {
+            int trip = state.Trip;
+            state.Trip = -1;
+            state.Trips++;
+            int share = Mathf.Clamp(People(group), 20, 250);
+            switch (trip)
+            {
+                case 0:
+                    Chronicle.Give(group, "logtemperate," + share);
+                    Chronicle.Give(group, "leather," + share / 4);
+                    Chronicle.Give(group, "berry," + share);
+                    Chronicle.Tell(group, "Výprava se vrátila z lesa: dřevo, kůže a bobule jsou ve skladu.", "The expedition came back from the forest: wood, leather and berries are in the stockpile.");
+                    break;
+                case 1:
+                    Chronicle.Give(group, "ironore," + share / 2);
+                    Chronicle.Give(group, "coalore," + share / 2);
+                    Chronicle.Give(group, "goldore," + share / 6);
+                    Chronicle.Tell(group, "Výprava se vrátila z hor: železná ruda, uhlí a zlatá ruda jsou ve skladu.", "The expedition came back from the mountains: iron ore, coal and gold ore are in the stockpile.");
+                    break;
+                default:
+                    if (Pipliz.Random.NextFloat(0f, 1f) < .3f)
+                    {
+                        Chronicle.Tell(group, "Výprava se vrátila z ruin s prázdnou. Příště možná víc štěstí.", "The expedition came back from the ruins empty-handed. Better luck next time.");
+                        break;
+                    }
+                    string[] first = Chronicle.PickGift(Chronicle.TierOf(group) + 4).Split(',');
+                    Chronicle.Give(group, first[0] + "," + first[1]);
+                    Chronicle.Give(group, Chronicle.PickGift(Chronicle.TierOf(group) + 4));
+                    group.AddColonyPoints(40);
+                    Chronicle.Tell(group, "Výprava našla v ruinách poklad! +40 bodů, " + first[1] + "× {0} a další dárek.", "The expedition found a treasure in the ruins! +40 points, " + first[1] + "× {0} and another gift.", first[0]);
+                    break;
+            }
+        }
+
+        private static long Measure(ColonyGroup group, State state, string measure, double day)
+        {
+            switch (measure)
+            {
+                case "people": return People(group);
+                case "days": return (long)(day - state.FirstDay);
+                case "kills": return state.Kills;
+                case "science": return group.ScienceData == null ? 0 : group.ScienceData.CompletedScience.Count;
+                case "orders": return Chronicle.OrdersDone(group);
+                case "wonders": return Chronicle.WondersBuilt(group);
+                case "moons": return state.MoonsSurvived;
+                case "trips": return state.Trips;
+                case "hunts": return state.Hunts;
+                case "night": return System.Math.Max(state.BestNight, state.NightKills);
+                default: return 0;
+            }
+        }
+
+        private static void CheckMilestones(ColonyGroup group, State state, double day)
+        {
+            for (int i = 0; i < Milestones.Length; i++)
+            {
+                Milestone milestone = Milestones[i];
+                if (state.Milestones.Contains(milestone.Key) || Measure(group, state, milestone.Measure, day) < milestone.Goal)
+                {
+                    continue;
+                }
+                state.Milestones.Add(milestone.Key);
+                group.AddColonyPoints(milestone.Points);
+                Chronicle.Give(group, milestone.Gift);
+                string[] gift = milestone.Gift.Split(',');
+                Chronicle.Tell(group, "MILNÍK: " + milestone.Czech + "! Odměna: " + milestone.Points + " bodů a " + gift[1] + "× {0}.",
+                    "MILESTONE: " + milestone.English + "! Reward: " + milestone.Points + " points and " + gift[1] + "× {0}.", gift[0]);
+            }
+        }
+
+        public void OnMonsterDied(IMonster monster)
+        {
+            ColonyGroup group = Smarts.GroupOf(monster);
+            if (group == null)
+            {
+                return;
+            }
+            State state = StateOf(group);
+            state.Kills++;
+            state.NightKills++;
+            if (state.MoonFighting)
+            {
+                state.MoonKills++;
+            }
+        }
+
+        public void OnNPCDied2(NPCBase npc, NPCDeath.EReason reason)
+        {
+            if (npc.Colony == null || npc.Colony.ColonyGroup == null || (reason != NPCDeath.EReason.Monster && reason != NPCDeath.EReason.Banner))
+            {
+                return;
+            }
+            State state = StateOf(npc.Colony.ColonyGroup);
+            state.Lost++;
+            if (state.MoonFighting)
+            {
+                state.MoonLosses++;
+            }
+        }
+
+        [ModLoader.ModCallback("ambrycolonists.saga.screen", 899f)]
+        public void OnConstructInventoryManageColonyUI(Players.Player player, NetworkMenu menu, ValueTuple<Table, Table> tables)
+        {
+            if (player.ActiveColonyGroup == null)
+            {
+                return;
+            }
+            bool cz = Chronicle.IsCzech(player);
+            State state = StateOf(player.ActiveColonyGroup);
+            int title = TitleIndex(People(player.ActiveColonyGroup));
+            tables.Item1.Rows.Add(Chronicle.Row(Chronicle.Text((cz ? TitleCz[title] : TitleEn[title]) + (cz ? ", milníky " : ", milestones ") + state.Milestones.Count + " / " + Milestones.Length, 300),
+                Press("open", cz ? "Sága kolonie" : "Colony Saga", true, 160)));
+        }
+
+        private static ValueTuple<IItem, int> Press(string action, string text, bool enabled, int width)
+        {
+            return new ValueTuple<IItem, int>(new ButtonCallback(Button + action, new LabelData(text, ELabelAlignment.MiddleCenter, 15, LabelData.ELocalizationType.None), width - 4, 28, ButtonCallback.EOnClickActions.None, null, 0f, 0f, enabled), width);
+        }
+
+        private static void Show(Players.Player player)
+        {
+            ColonyGroup group = player.ActiveColonyGroup;
+            State state = StateOf(group);
+            bool cz = Chronicle.IsCzech(player);
+            double day = System.Math.Floor(TimeCycle.TotalHours / 24);
+            int people = People(group);
+            int title = TitleIndex(people);
+            int season = SeasonOf(day);
+            int toMoon = (int)(SeasonDays - 1 - day % SeasonDays);
+            NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 680, ForceClosePopups = true };
+            menu.LocalStorage["header"] = cz ? "Sága kolonie" : "Colony Saga";
+            List<IItem> rows = menu.Items;
+            string next = title + 1 < TitlePeople.Length ? (cz ? " (další titul od " : " (next title at ") + TitlePeople[title + 1] + ")" : "";
+            rows.Add(Chronicle.Heading((cz ? TitleCz[title] : TitleEn[title]) + ", " + people + (cz ? " kolonistů" : " colonists") + next));
+            rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Den kolonie: " : "Colony day: ") + (long)(day - state.FirstDay + 1) + ", " + (cz ? SeasonCz[season] : SeasonEn[season])
+                + (cz ? ", den " : ", day ") + (int)(day % SeasonDays + 1) + "/" + SeasonDays + ". " + SeasonHint(season, cz), 740)));
+            rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Padlých monster: " : "Monsters fallen: ") + state.Kills + (cz ? ", nejlepší noc: " : ", best night: ") + System.Math.Max(state.BestNight, state.NightKills)
+                + (cz ? ", ztracených kolonistů: " : ", colonists lost: ") + state.Lost + (cz ? ", objevů: " : ", discoveries: ") + (group.ScienceData == null ? 0 : group.ScienceData.CompletedScience.Count), 740)));
+            rows.Add(Chronicle.Row(Chronicle.Text(state.Hunt > 0
+                ? (cz ? "Noční lov: " + state.NightKills + " / " + state.Hunt + " monster, splněno lovů: " + state.Hunts : "Night hunt: " + state.NightKills + " / " + state.Hunt + " monsters, hunts done: " + state.Hunts)
+                : (cz ? "Noční lov začne ráno po noci s aspoň 10 padlými monstry." : "A night hunt starts the morning after a night with at least 10 monsters fallen."), 740)));
+            rows.Add(Chronicle.Heading(cz ? "Krvavý měsíc" : "Blood moon"));
+            string moon = state.MoonFighting ? (cz ? "Právě probíhá!" : "Happening now!")
+                : toMoon == 0 ? (cz ? "Dnes ve 21:00." : "Tonight at 21:00.") : (cz ? "Za " + toMoon + " dní." : "In " + toMoon + " days.");
+            rows.Add(Chronicle.Row(Chronicle.Text(moon + (cz ? " Přečkáno beze ztrát: " : " Survived without losses: ") + state.MoonsSurvived + (people < MoonPeople ? (cz ? " (od 20 kolonistů)" : " (from 20 colonists)") : ""), 560),
+                Press("moons", state.Moons ? (cz ? "Zapnuto" : "On") : (cz ? "Vypnuto" : "Off"), !state.MoonFighting, 130)));
+            rows.Add(Chronicle.Heading(cz ? "Výpravy" : "Expeditions"));
+            int meals = TripMeals(people);
+            if (state.Trip >= 0)
+            {
+                int hoursLeft = System.Math.Max(1, (int)System.Math.Ceiling(state.TripBack - TimeCycle.TotalHours));
+                rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Výprava (" + TripCz[state.Trip] + ") se vrátí asi za " + hoursLeft + " h." : "The expedition (" + TripEn[state.Trip] + ") returns in about " + hoursLeft + " h."), 740)));
+            }
+            else
+            {
+                bool food = group.Stockpile.TotalMeals >= meals;
+                rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Cena: " + meals + " jídel. Les: dřevo a kůže. Hory: rudy a uhlí. Ruiny: poklad, ale riziko." : "Cost: " + meals + " meals. Forest: wood and leather. Mountains: ores and coal. Ruins: treasure, but risky."), 740)));
+                rows.Add(Chronicle.Row(Press("trip0", (cz ? TripCz[0] : TripEn[0]) + " " + TripHours[0] + " h", food, 180), Press("trip1", (cz ? TripCz[1] : TripEn[1]) + " " + TripHours[1] + " h", food, 180),
+                    Press("trip2", (cz ? TripCz[2] : TripEn[2]) + " " + TripHours[2] + " h", food, 180)));
+            }
+            rows.Add(Chronicle.Heading((cz ? "Milníky " : "Milestones ") + state.Milestones.Count + " / " + Milestones.Length));
+            for (int i = 0; i < Milestones.Length; i += 2)
+            {
+                rows.Add(Chronicle.Row(Cell(group, state, i, day, cz), Cell(group, state, i + 1, day, cz)));
+            }
+            NetworkMenuManager.SendServerPopup(player, menu);
+        }
+
+        private static ValueTuple<IItem, int> Cell(ColonyGroup group, State state, int index, double day, bool cz)
+        {
+            if (index >= Milestones.Length)
+            {
+                return Chronicle.Text("", 370);
+            }
+            Milestone milestone = Milestones[index];
+            bool done = state.Milestones.Contains(milestone.Key);
+            long have = System.Math.Min(Measure(group, state, milestone.Measure, day), milestone.Goal);
+            return Chronicle.Text((done ? "[x] " : "[ ] ") + (cz ? milestone.Czech : milestone.English) + (done ? "" : " (" + have + "/" + milestone.Goal + ")"), 370);
+        }
+
+        private static string SeasonHint(int season, bool cz)
+        {
+            switch (season)
+            {
+                case 0: return cz ? "Chůze +5 %." : "Walking +5%.";
+                case 1: return cz ? "Začalo slavností." : "Started with a feast.";
+                case 2: return cz ? "Začal sklizní." : "Started with a harvest.";
+                default: return cz ? "Krvavé měsíce platí dvakrát." : "Blood moons pay double.";
+            }
+        }
+
+        [ModLoader.ModCallback("ambrycolonists.saga.button")]
+        public void OnPlayerPushedNetworkUIButton(ButtonPressCallbackData data)
+        {
+            if (data.ButtonIdentifier == null || !data.ButtonIdentifier.StartsWith(Button, StringComparison.Ordinal) || data.Player.ActiveColonyGroup == null)
+            {
+                return;
+            }
+            State state = StateOf(data.Player.ActiveColonyGroup);
+            ColonyGroup group = data.Player.ActiveColonyGroup;
+            string action = data.ButtonIdentifier.Substring(Button.Length);
+            if (action == "moons" && !state.MoonFighting)
+            {
+                state.Moons = !state.Moons;
+            }
+            else if (action.StartsWith("trip", StringComparison.Ordinal) && action.Length == 5 && state.Trip < 0)
+            {
+                int trip = action[4] - '0';
+                int meals = TripMeals(People(group));
+                if (trip >= 0 && trip < TripHours.Length && group.Stockpile.TotalMeals >= meals)
+                {
+                    Chronicle.TakeMeals(group, meals);
+                    state.Trip = trip;
+                    state.TripBack = TimeCycle.TotalHours + TripHours[trip];
+                    Chronicle.Tell(group, "Výprava vyrazila (" + TripCz[trip] + ", " + data.Player.Name + "). Vrátí se asi za " + TripHours[trip] + " hodin.",
+                        "An expedition set out (" + TripEn[trip] + ", " + data.Player.Name + "). It returns in about " + TripHours[trip] + " hours.");
+                }
+            }
+            Show(data.Player);
+        }
+    }
+}

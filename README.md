@@ -27,6 +27,7 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 - 🛡️ **Buildings that do something.** An automatic crossbow, an infirmary, a weapon rack, a tool cart, a scarecrow, market stalls and travel stones.
 - 🧠 **A smarter colony.** Crafting follows what the colony actually lacks. Guards shoot whatever threatens the banner first. An alarm warns you, and a morning advisor tells you what to fix.
 - 📜 **Something to do every day.** Orders, caravans, random events, opt-in night challenges and four wonders to build.
+- 🌙 **A colony with a story.** Seasons, a blood moon every week, night hunts, expeditions, 21 milestones and a title that grows from Camp to Metropolis.
 - 🌌 **A better picture (optional).** A moving Milky Way, a filmic look, denser grass and tool sounds in step with the swing.
 - 🌍 **Multiplayer just works.** Only the server needs the mod. Friends who join download everything automatically.
 
@@ -59,6 +60,7 @@ That's it. Start the game and load your world: **existing worlds work**, nothing
 |---|---|
 | Colony overview and the **adaptive crafting** switch | Inventory → **Colony** tab, top of *Colony Overview* |
 | Orders, caravans, wonders, night forecast, challenges | Inventory → Colony → **Colony Life** |
+| Title, milestones, seasons, blood moon, expeditions | Inventory → Colony → **Colony Saga** |
 | Working buildings and travel stones | Inventory → Colony → **Buildings**, or right-click a stone |
 | The industrial era | Research **1. Steam** after the Lathe, then follow the numbers |
 | FPS counter | **F3** (bottom right, needs the picture add-on) |
@@ -91,7 +93,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.9.1**, English colonist names by default (Czech optional).
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.10.0**, the Colony Saga: seasons, blood moons, expeditions and milestones.
 
 ## ⚖️ License and credits
 

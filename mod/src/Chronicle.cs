@@ -80,9 +80,9 @@ namespace AmbryColonists
             State state;
             if (colony == null || colony.ColonyGroup == null || !states.TryGetValue(colony.ColonyGroup.ColonyGroupID.Value, out state))
             {
-                return 1f;
+                return 1f + Saga.PaceBonus();
             }
-            return 1f + .02f * state.Wonders.Count + (TimeCycle.TotalHours < state.FeastTill ? .15f : 0f);
+            return 1f + .02f * state.Wonders.Count + (TimeCycle.TotalHours < state.FeastTill ? .15f : 0f) + Saga.PaceBonus();
         }
 
         public void OnLoadWorldMisc(JObject data)
@@ -135,6 +135,27 @@ namespace AmbryColonists
                 states[id] = state;
             }
             return state;
+        }
+
+        public static int TierOf(ColonyGroup group)
+        {
+            return TierOf(StateOf(group));
+        }
+
+        public static int OrdersDone(ColonyGroup group)
+        {
+            return StateOf(group).Done;
+        }
+
+        public static int WondersBuilt(ColonyGroup group)
+        {
+            return StateOf(group).Wonders.Count;
+        }
+
+        public static void StartFeast(ColonyGroup group, double hours)
+        {
+            State state = StateOf(group);
+            state.FeastTill = System.Math.Max(state.FeastTill, TimeCycle.TotalHours + hours);
         }
 
         private static int TierOf(State state)
@@ -293,7 +314,7 @@ namespace AmbryColonists
             state.OrderTill[slot] = TimeCycle.TotalHours + OrderHours;
         }
 
-        private static string PickGift(int tier)
+        public static string PickGift(int tier)
         {
             List<string> possible = new List<string>();
             for (int i = 0; i < Gifts.Length; i++)
@@ -319,7 +340,7 @@ namespace AmbryColonists
         }
 
         /// <summary>Adds "name,amount" to the stockpile; things this game does not know are left out.</summary>
-        private static void Give(ColonyGroup group, string gift)
+        public static void Give(ColonyGroup group, string gift)
         {
             string[] parts = gift.Split(',');
             ushort type = TypeOf(parts[0]);
@@ -336,7 +357,7 @@ namespace AmbryColonists
             {
                 return;
             }
-            switch (Pipliz.Random.Next(0, 9))
+            switch (Pipliz.Random.Next(0, 14))
             {
                 case 0:
                     int berries = Mathf.Clamp(people, 20, 200);
@@ -367,6 +388,27 @@ namespace AmbryColonists
                 case 6:
                     Rats(group);
                     break;
+                case 9:
+                    Give(group, "stoneblock," + Mathf.Clamp(people, 40, 200));
+                    Give(group, "planks," + Mathf.Clamp(people / 2, 20, 100));
+                    Tell(group, "U cesty zůstal opuštěný vůz s kamenem a prkny. Kolonisté ho odvezli do skladu.", "An abandoned wagon with stone and planks stood by the road. Colonists brought it to the stockpile.");
+                    break;
+                case 10:
+                    state.FeastTill = System.Math.Max(state.FeastTill, TimeCycle.TotalHours + 4);
+                    group.AddColonyPoints(15);
+                    Tell(group, "Do kolonie zavítali kejklíři a muzikanti: +15 bodů a 4 hodiny chodí všichni o 15 % rychleji.", "Jugglers and musicians visited the colony: +15 points, and everybody walks 15% faster for 4 hours.");
+                    break;
+                case 11:
+                    Give(group, "clay," + Mathf.Clamp(people, 30, 150));
+                    Tell(group, "Kopáči narazili na ložisko hlíny. Do skladu přibyla hlína.", "Diggers hit a clay pit. Clay was added to the stockpile.");
+                    break;
+                case 12:
+                    Give(group, "leather," + Mathf.Clamp(people / 3, 10, 60));
+                    Tell(group, "Lovci se vrátili z výpravy a přinesli kůže.", "Hunters came back from an expedition with leather.");
+                    break;
+                case 13:
+                    Pilgrims(group);
+                    break;
                 default:
                     OfferTrade(group, state);
                     break;
@@ -387,6 +429,47 @@ namespace AmbryColonists
                 }
             }
             Tell(group, "Do skladu se dostaly krysy a sežraly jídla: " + (wanted - left) + ".", "Rats got into the stockpile. Meals eaten: " + (wanted - left) + ".");
+        }
+
+        /// <summary>Takes up to the given number of meals from the stockpile and returns how many it took.</summary>
+        public static int TakeMeals(ColonyGroup group, int wanted)
+        {
+            Stockpile stock = group.Stockpile;
+            int left = wanted;
+            for (int i = stock.ItemCount - 1; i >= 0 && left > 0; i--)
+            {
+                InventoryItem item = stock.GetByIndex(i);
+                if (ItemTypes.GetType(item.Type).ColonyPointsMeal > 0)
+                {
+                    left -= stock.TakeUpTo(item.Type, left);
+                }
+            }
+            return wanted - left;
+        }
+
+        /// <summary>Hungry pilgrims buy up to thirty meals and pay one gold ingot for every three.</summary>
+        private static void Pilgrims(ColonyGroup group)
+        {
+            Stockpile stock = group.Stockpile;
+            int wanted = (int)System.Math.Min(30L, stock.TotalMeals / 20);
+            int left = wanted;
+            for (int i = stock.ItemCount - 1; i >= 0 && left > 0; i--)
+            {
+                InventoryItem item = stock.GetByIndex(i);
+                if (ItemTypes.GetType(item.Type).ColonyPointsMeal > 0)
+                {
+                    left -= stock.TakeUpTo(item.Type, left);
+                }
+            }
+            int sold = wanted - left;
+            if (sold < 3)
+            {
+                Give(group, "goldingot,3");
+                Tell(group, "Poutníci prošli kolonií a nechali 3 zlaté pruty jako díky za nocleh.", "Pilgrims passed through and left 3 gold ingots as thanks for the night's rest.");
+                return;
+            }
+            Give(group, "goldingot," + sold / 3);
+            Tell(group, "Hladoví poutníci koupili " + sold + " jídel a zaplatili " + sold / 3 + " zlatými pruty.", "Hungry pilgrims bought " + sold + " meals and paid " + sold / 3 + " gold ingots.");
         }
 
         private static void OfferTrade(ColonyGroup group, State state)
@@ -456,7 +539,7 @@ namespace AmbryColonists
         }
 
         /// <summary>Plans one boss, or a pack of at least a dozen smaller monsters, worth the given health. Returns the health sent.</summary>
-        private static float Send(Colony colony, float health, bool boss)
+        public static float Send(Colony colony, float health, bool boss)
         {
             NPCType[] kinds = { MonsterSpawner.Monster25000, MonsterSpawner.Monster5000, MonsterSpawner.Monster1500, MonsterSpawner.Monster250, MonsterSpawner.Monster100, MonsterSpawner.Monster25 };
             float[] lives = { 25000f, 5000f, 1500f, 250f, 100f, 25f };
@@ -500,13 +583,14 @@ namespace AmbryColonists
             }
         }
 
-        private static bool IsCzech(Players.Player player)
+        public static bool IsCzech(Players.Player player)
         {
             return player.LastKnownLocale != null && player.LastKnownLocale.StartsWith("cs", StringComparison.OrdinalIgnoreCase);
         }
 
         public static void Tell(ColonyGroup group, string czech, string english, string type = null)
         {
+            Log.Write("Ambry Colonists [" + group.ColonyGroupID.Value + "]: " + english);
             for (int i = 0; i < group.Owners.Count; i++)
             {
                 Players.Player player = group.Owners[i];
@@ -536,7 +620,7 @@ namespace AmbryColonists
             tables.Item1.Rows.Add(Row(Text((cz ? "Zakázky připravené k dodání: " : "Orders ready to deliver: ") + ready, 300), Press("open", cz ? "Dění v kolonii" : "Colony Life", null, true, 160)));
         }
 
-        private static ValueTuple<IItem, int> Text(string text, int width)
+        public static ValueTuple<IItem, int> Text(string text, int width)
         {
             return new ValueTuple<IItem, int>(new Label(new LabelData(text, ELabelAlignment.Default, 15, LabelData.ELocalizationType.None), 28), width);
         }
@@ -556,12 +640,12 @@ namespace AmbryColonists
             return new ValueTuple<IItem, int>(new ButtonCallback(Button + action, new LabelData(text, ELabelAlignment.MiddleCenter, 15, LabelData.ELocalizationType.None), width - 4, 28, ButtonCallback.EOnClickActions.None, payload, 0f, 0f, enabled), width);
         }
 
-        private static IItem Row(params ValueTuple<IItem, int>[] cells)
+        public static IItem Row(params ValueTuple<IItem, int>[] cells)
         {
             return new HorizontalRow(new List<ValueTuple<IItem, int>>(cells), 30);
         }
 
-        private static IItem Heading(string text)
+        public static IItem Heading(string text)
         {
             return new Label(new LabelData(text, ELabelAlignment.Default, 20, LabelData.ELocalizationType.None), 32);
         }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0
+- **Colony Saga** (Inventory → Colony → Colony Saga): the colony title grows from Camp to Metropolis, with days, kills, losses, the best night and discoveries.
+- **Night hunt:** after a busy night, the next one has a kill goal with a reward.
+- **21 milestones** pay colony points and a gift once: population, days, monsters, discoveries, orders, wonders, blood moons, expeditions.
+- **Seasons** of 7 days each. Spring: everybody walks 5 % faster. Summer starts with a feast. Autumn brings a harvest. Winter brings firewood and coal, and blood moons pay double.
+- **Blood moon** on the last day of every week, for colonies of 20 or more: a big extra wave at 21:00, a bounty for every monster, and a trophy for no losses. It can be switched off. With the picture add-on the moon turns red.
+- **Expeditions** to the forest, the mountains or the ruins. They cost meals and come back with wood, ores or a treasure (the ruins can fail).
+- Five new day events: an abandoned wagon, travelling musicians, a clay pit, hunters with leather, and pilgrims who buy meals for gold.
+- Chronicle messages are also written to the server log.
+
 ## 1.9.1
 - Colonist names are English by default. Set `"language": "cs"` in `names.json` for Czech names.
 - Existing colonists named by the mod switch to the chosen language on the next start. Names typed by players stay.

@@ -71,6 +71,19 @@ namespace AmbryColonists
             return best;
         }
 
+        /// <summary>The group whose banner a monster was nearest to at the last check, or null.</summary>
+        public static ColonyGroup GroupOf(IMonster monster)
+        {
+            for (int i = 0; i < threats.Count; i++)
+            {
+                if (threats[i].Monster == monster)
+                {
+                    return threats[i].Group;
+                }
+            }
+            return null;
+        }
+
         /// <summary>Distance of a monster to the nearest banner, or infinity when it is not in the list.</summary>
         public static float ToBanner(IMonster monster)
         {
