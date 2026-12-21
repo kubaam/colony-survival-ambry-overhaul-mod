@@ -1,0 +1,295 @@
+using System.Collections.Generic;
+using Shared;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace AmbryVisuals
+{
+    /// <summary>
+    /// Real blades of grass and a few flowers on the grass blocks around the player. Cells of 8 by 8 columns are built one per
+    /// frame and refreshed in turns; each height level is its own mesh, so that the wind can shear it without moving the roots.
+    /// </summary>
+    public class Meadow
+    {
+        private const int CellSize = 8;
+        private const int Radius = 4;
+        private const int ScanUp = 10;
+        private const int ScanDown = 22;
+        private const int BladesNear = 34;
+        private const int BladesFar = 16;
+        private const float RefreshSeconds = 12f;
+        private const int TerrainLayer = 8;
+
+        /// <summary>Colours of the game's grass blocks (types.json), darkened by the average of their grey texture.</summary>
+        private static readonly string[] GrassTypes = { "grass", "grassdry", "grassfen", "grassheath", "grassheathpurple", "grassmax", "grassmid", "grasswet" };
+        private static readonly uint[] GrassColors = { 0x77a959, 0x749b5c, 0x7ec681, 0xb3d75b, 0xb0808e, 0x549030, 0x77a959, 0x63a53c };
+        private const float TextureLight = .66f;
+        private static readonly Color[] Petals = { new Color(.90f, .88f, .80f), new Color(.90f, .72f, .20f), new Color(.56f, .40f, .78f), new Color(.78f, .26f, .24f) };
+
+        private sealed class Layer
+        {
+            public Mesh Mesh;
+            public int Ground;
+            public MaterialPropertyBlock Light;
+        }
+
+        private sealed class Cell
+        {
+            public readonly List<Layer> Layers = new List<Layer>();
+            public float BuiltAt;
+            public bool Near;
+        }
+
+        private readonly Dictionary<Vector2Int, Cell> cells = new Dictionary<Vector2Int, Cell>();
+        private readonly Dictionary<ushort, Color> tints = new Dictionary<ushort, Color>();
+        private readonly List<Vector2Int> gone = new List<Vector2Int>();
+        private readonly Dictionary<int, Builder> builders = new Dictionary<int, Builder>();
+
+        private sealed class Builder
+        {
+            public readonly List<Vector3> Points = new List<Vector3>();
+            public readonly List<Vector3> Normals = new List<Vector3>();
+            public readonly List<Color32> Colors = new List<Color32>();
+            public readonly List<int> Triangles = new List<int>();
+            public int Sun;
+            public int Shade;
+            public int Samples;
+
+            public void Triangle(Vector3 a, Vector3 b, Vector3 c, Color from, Color to)
+            {
+                Color32 low = from.linear, high = to.linear;               // the shader takes vertex colours as linear light
+                for (int side = 0; side < 2; side++)                      // the game's shader hides back faces
+                {
+                    int o = Points.Count;
+                    Points.Add(a); Points.Add(side == 0 ? b : c); Points.Add(side == 0 ? c : b);
+                    low.a = high.a = 255;
+                    Colors.Add(low); Colors.Add(side == 0 ? low : high); Colors.Add(side == 0 ? high : low);
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Normals.Add(Vector3.up);                         // lit like the ground below, so no blade flickers
+                        Triangles.Add(o + i);
+                    }
+                }
+            }
+        }
+
+        public int Blades { get; private set; }
+
+        public string State
+        {
+            get
+            {
+                string where = "";
+                foreach (KeyValuePair<Vector2Int, Cell> pair in cells)
+                {
+                    foreach (Layer layer in pair.Value.Layers)
+                    {
+                        where = pair.Key + " ground " + layer.Ground + " vertices " + layer.Mesh.vertexCount + " bounds " + layer.Mesh.bounds;
+                    }
+                }
+                return "grass: " + tints.Count + " block kinds, " + cells.Count + " cells, " + Blades + " blades, last " + where;
+            }
+        }
+
+        public void Clear()
+        {
+            foreach (Cell cell in cells.Values)
+            {
+                Free(cell);
+            }
+            cells.Clear();
+            tints.Clear();
+        }
+
+        private static void Free(Cell cell)
+        {
+            foreach (Layer layer in cell.Layers)
+            {
+                Object.Destroy(layer.Mesh);
+            }
+            cell.Layers.Clear();
+        }
+
+        public void Draw(Vector3 eye)
+        {
+            World world = GameManager.WorldContext.World;
+            Material material = TerrainMaterial.GetMeshesMaterial();
+            if (world == null || material == null)
+            {
+                return;
+            }
+            if (tints.Count == 0)
+            {
+                for (int i = 0; i < GrassTypes.Length; i++)
+                {
+                    ItemTypes.ItemType type;
+                    if (ItemTypes.TryGetType(GrassTypes[i], out type))
+                    {
+                        uint rgb = GrassColors[i];
+                        tints[type.ItemIndex] = new Color((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f) * TextureLight;
+                    }
+                }
+            }
+            Vector2Int center = new Vector2Int(Mathf.FloorToInt(eye.x / CellSize), Mathf.FloorToInt(eye.z / CellSize));
+            BuildMostUrgent(world, center, Mathf.RoundToInt(eye.y));
+            float time = Time.time;
+            foreach (KeyValuePair<Vector2Int, Cell> pair in cells)
+            {
+                foreach (Layer layer in pair.Value.Layers)
+                {
+                    Vector3 origin = FloatingOrigin.RealToFake(new Vector3(pair.Key.x * CellSize, layer.Ground + .5f, pair.Key.y * CellSize));
+                    Matrix4x4 place = Matrix4x4.identity;
+                    float gust = .55f + .45f * Mathf.Sin(time * .37f + pair.Key.x * .5f);
+                    place.m01 = gust * .30f * Mathf.Sin(time * 1.9f + pair.Key.x * .9f + pair.Key.y * .6f);
+                    place.m21 = gust * .18f * Mathf.Sin(time * 1.4f + pair.Key.x * .4f - pair.Key.y * .8f);
+                    place.m03 = origin.x;
+                    place.m13 = origin.y;
+                    place.m23 = origin.z;
+                    Graphics.DrawMesh(layer.Mesh, place, material, TerrainLayer, null, 0, layer.Light, ShadowCastingMode.Off, true);
+                }
+            }
+        }
+
+        private void BuildMostUrgent(World world, Vector2Int center, int height)
+        {
+            gone.Clear();
+            foreach (Vector2Int key in cells.Keys)
+            {
+                if (Mathf.Abs(key.x - center.x) > Radius + 1 || Mathf.Abs(key.y - center.y) > Radius + 1)
+                {
+                    gone.Add(key);
+                }
+            }
+            foreach (Vector2Int key in gone)
+            {
+                Free(cells[key]);
+                cells.Remove(key);
+            }
+            Vector2Int best = center;
+            float urgency = 0f;
+            for (int x = -Radius; x <= Radius; x++)
+            {
+                for (int z = -Radius; z <= Radius; z++)
+                {
+                    Vector2Int key = new Vector2Int(center.x + x, center.y + z);
+                    float distance = Mathf.Sqrt(x * x + z * z);
+                    if (distance > Radius + .3f)
+                    {
+                        continue;
+                    }
+                    Cell cell;
+                    float need = !cells.TryGetValue(key, out cell) ? 1000f - distance : cell.Near != distance < 2.2f ? 500f - distance : Time.time - cell.BuiltAt - RefreshSeconds;
+                    if (need > urgency)
+                    {
+                        urgency = need;
+                        best = key;
+                    }
+                }
+            }
+            if (urgency > 0f)
+            {
+                Build(world, best, height, (best - center).magnitude < 2.2f);
+            }
+        }
+
+        private void Build(World world, Vector2Int key, int height, bool near)
+        {
+            builders.Clear();
+            for (int x = 0; x < CellSize; x++)
+            {
+                for (int z = 0; z < CellSize; z++)
+                {
+                    int wx = key.x * CellSize + x, wz = key.y * CellSize + z;
+                    ushort above = 1;
+                    for (int y = height + ScanUp; y > height - ScanDown; y--)
+                    {
+                        ushort type;
+                        if (!world.TryGetTypeAt(new Pipliz.Vector3Int(wx, y, wz), out type))
+                        {
+                            break;
+                        }
+                        Color tint;
+                        if (above == 0 && tints.TryGetValue(type, out tint))
+                        {
+                            Grow(world, wx, y, wz, x, z, tint, near ? BladesNear : BladesFar);
+                            break;
+                        }
+                        above = type;
+                    }
+                }
+            }
+            Cell cell;
+            if (cells.TryGetValue(key, out cell))
+            {
+                Free(cell);
+            }
+            else
+            {
+                cells[key] = cell = new Cell();
+            }
+            cell.BuiltAt = Time.time + Random.value * 3f;
+            cell.Near = near;
+            foreach (KeyValuePair<int, Builder> pair in builders)
+            {
+                Builder builder = pair.Value;
+                Mesh mesh = new Mesh();
+                mesh.SetVertices(builder.Points);
+                mesh.SetNormals(builder.Normals);
+                mesh.SetColors(builder.Colors);
+                mesh.SetTriangles(builder.Triangles, 0);
+                mesh.RecalculateTangents();
+                mesh.UploadMeshData(true);
+                MaterialPropertyBlock light = new MaterialPropertyBlock();
+                int samples = Mathf.Max(1, builder.Samples);
+                light.SetFloat("_Pip_SunAOArray", ((builder.Sun / samples) << 8) | (builder.Shade / samples));
+                cell.Layers.Add(new Layer { Mesh = mesh, Ground = pair.Key, Light = light });
+            }
+        }
+
+        private void Grow(World world, int wx, int y, int wz, int x, int z, Color tint, int count)
+        {
+            Builder builder;
+            if (!builders.TryGetValue(y, out builder))
+            {
+                builders[y] = builder = new Builder();
+            }
+            byte sun, shade;
+            if (world.MeshTracker.TryGetBakedLighting(new Pipliz.Vector3Int(wx, y + 1, wz), out sun, out shade))
+            {
+                builder.Sun += sun;
+                builder.Shade += shade;
+                builder.Samples++;
+            }
+            System.Random random = new System.Random(unchecked(wx * 73856093 ^ wz * 19349663));
+            float lush = .5f + .5f * Mathf.PerlinNoise(wx * .13f + 40f, wz * .13f + 40f);          // meadows have thick and thin spots
+            int blades = Mathf.RoundToInt(count * (.45f + .75f * lush));
+            for (int i = 0; i < blades; i++)
+            {
+                float px = x - .5f + (float)random.NextDouble(), pz = z - .5f + (float)random.NextDouble();
+                float yaw = (float)random.NextDouble() * 6.283f, tall = (.12f + .20f * (float)random.NextDouble()) * (.6f + .7f * lush), wide = .011f + .011f * (float)random.NextDouble();
+                Vector3 root = new Vector3(px, -.01f, pz), side = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)) * wide;
+                Vector3 tip = root + new Vector3(-Mathf.Sin(yaw) * tall * .45f, tall, Mathf.Cos(yaw) * tall * .45f);
+                float tone = .82f + .40f * (float)random.NextDouble(), dry = (float)random.NextDouble() * .22f;
+                Color high = Color.Lerp(tint * tone * 1.22f, new Color(.55f, .52f, .30f), dry);
+                builder.Triangle(root - side, root + side, tip, tint * tone * .78f, high);
+                Blades++;
+            }
+            if (random.NextDouble() < .06 * lush)
+            {
+                Vector3 foot = new Vector3(x - .3f + .6f * (float)random.NextDouble(), 0f, z - .3f + .6f * (float)random.NextDouble());
+                Color petal = Petals[(int)(Mathf.PerlinNoise(wx * .05f, wz * .05f + 9f) * 3.99f)];
+                for (int k = 0; k < 2 + random.Next(3); k++)
+                {
+                    Vector3 root = foot + new Vector3((float)random.NextDouble() - .5f, 0f, (float)random.NextDouble() - .5f) * .35f;
+                    Vector3 head = root + new Vector3(.02f, .20f + .12f * (float)random.NextDouble(), .01f);
+                    builder.Triangle(root - new Vector3(.006f, 0f, 0f), root + new Vector3(.006f, 0f, 0f), head, tint * .7f, tint);
+                    for (int p = 0; p < 5; p++)
+                    {
+                        float a = p * 1.2566f, b = a + .95f;
+                        builder.Triangle(head, head + new Vector3(Mathf.Cos(a) * .034f, .010f, Mathf.Sin(a) * .034f), head + new Vector3(Mathf.Cos(b) * .034f, .010f, Mathf.Sin(b) * .034f), petal * .8f, petal);
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,3 @@
+cd "$(dirname "$0")"
+M="$CS_GAME"/colonyclient_Data/Managed; R=(); for d in mscorlib netstandard System System.Core Assembly-CSharp TimeOfDay Unity.RenderPipelines.Core.Runtime Unity.RenderPipelines.Universal.Runtime Pipliz Unity.Mathematics Unity.InputSystem $(cd $M; ls UnityEngine*.dll | sed 's/.dll//'); do [ -f "$M/$d.dll" ] && R+=("-r:$(cygpath -w "$M/$d.dll")"); done
+/c/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe -nologo -noconfig -nostdlib -nowarn:1701 -target:library -optimize+ -out:AmbryVisuals.dll "${R[@]}" AmbryVisuals.cs Meadow.cs Foley.cs Counter.cs && cp AmbryVisuals.dll AmbryVisuals.cs Meadow.cs Foley.cs Counter.cs install.ps1 ../AmbryColonists/client/
