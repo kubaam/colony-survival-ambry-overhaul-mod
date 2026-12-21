@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+- **The Story:** eight chapters from the first camp to the World Fair. Each opens with a short text, asks for three goals that fit that stage of the game, and pays colony points and a gift.
+- The current chapter, its text and its goals are at the top of the Colony Saga screen. Chapters are written into the chronicle, and an epilogue closes the story.
+- Worlds that are already further along get the chapters they have lived through in one message, with all rewards.
+
 ## 1.12.0
 - **One morning message:** the hunt result, the new hunt, the season, the weather and the blood moon warning come as one chat line instead of a burst.
 - **Seasonal day events:** spring rain and storks, summer swims and wild strawberries, autumn harvest bread and leaf bonfires, winter snowball fights and hunting in the snow.
