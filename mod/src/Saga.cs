@@ -47,7 +47,27 @@ namespace AmbryColonists
             public int Trips;
             public int Hunt;
             public int Hunts;
+            public double FeastReady;
+            public int Feasts;
+            public List<string> History = new List<string>();
         }
+
+        private const int HistoryLength = 6;
+
+        /// <summary>Writes a line into the colony's chronicle on the Saga screen: "day|czech|english", newest first.</summary>
+        public static void Note(ColonyGroup group, string czech, string english)
+        {
+            State state = StateOf(group);
+            long day = (long)(System.Math.Floor(TimeCycle.TotalHours / 24) - System.Math.Max(0, state.FirstDay) + 1);
+            state.History.Insert(0, day + "|" + czech.Replace("|", "/") + "|" + english.Replace("|", "/"));
+            if (state.History.Count > HistoryLength)
+            {
+                state.History.RemoveRange(HistoryLength, state.History.Count - HistoryLength);
+            }
+        }
+
+        private const double FeastPause = 48;
+        private const double FeastHours = 8;
 
         private static readonly string[] TripCz = { "Les", "Hory", "Ruiny" };
         private static readonly string[] TripEn = { "Forest", "Mountains", "Ruins" };
@@ -96,6 +116,7 @@ namespace AmbryColonists
             new Milestone("wonders", 4, 200, "ambrytrophy,2", "Všechny čtyři divy", "All four wonders"),
             new Milestone("moons", 1, 30, "ambrytrophy,1", "První krvavý měsíc", "The first blood moon"),
             new Milestone("moons", 5, 100, "goldingot,40", "Pět krvavých měsíců", "Five blood moons"),
+            new Milestone("feasts", 5, 40, "ambryflowerpot,8", "Pět slavností", "Five feasts"),
             new Milestone("hunts", 7, 60, "ambrystreetlamp,6", "Sedm splněných lovů", "Seven hunts done"),
             new Milestone("trips", 5, 40, "ambryhedge,40", "Pět výprav", "Five expeditions"),
             new Milestone("night", 150, 50, "ambryscarecrow,4", "150 monster za jednu noc", "150 monsters in one night")
@@ -115,6 +136,26 @@ namespace AmbryColonists
         public static int SeasonOf(double day)
         {
             return (int)(day / SeasonDays) % 4;
+        }
+
+        /// <summary>0 clear, 1 cloudy, 2 overcast, 3 morning fog. Must match Visuals.Weather in the client add-on.</summary>
+        public static int WeatherOf(double day)
+        {
+            uint hash = unchecked((uint)(long)day * 0x9E3779B1u);                  // murmur3 finalizer: neighbouring days must differ
+            hash ^= hash >> 16;
+            hash = unchecked(hash * 0x85EBCA6Bu);
+            hash ^= hash >> 13;
+            hash = unchecked(hash * 0xC2B2AE35u);
+            hash ^= hash >> 16;
+            int roll = (int)(hash % 100u);
+            int season = SeasonOf(day);
+            int[] limits = season == 3 ? new[] { 35, 55, 75 } : season == 1 ? new[] { 8, 15, 45 } : new[] { 15, 30, 55 };
+            return roll < limits[0] ? 2 : roll < limits[1] ? 3 : roll < limits[2] ? 1 : 0;
+        }
+
+        private static int FeastMeals(int people)
+        {
+            return Mathf.Clamp(people / 2, 20, 150);
         }
 
         private static bool IsMoonDay(double day)
@@ -253,6 +294,7 @@ namespace AmbryColonists
             if (season != state.Season)
             {
                 state.Season = season;
+                Note(group, "Začalo období: " + SeasonCz[season], "Season began: " + SeasonEn[season]);
                 int share = Mathf.Clamp(people, 20, 250);
                 switch (season)
                 {
@@ -276,6 +318,15 @@ namespace AmbryColonists
                         Chronicle.Tell(group, "Zima! Kolonisté nanosili dříví a uhlí. Krvavé měsíce teď dávají dvojnásobnou odměnu.", "Winter! Colonists stocked firewood and coal. Blood moons now pay double.");
                         break;
                 }
+            }
+            switch (WeatherOf(day))
+            {
+                case 2:
+                    Chronicle.Tell(group, season == 3 ? "Dnes je zataženo a sněží." : "Dnes je zataženo, přijde déšť.", season == 3 ? "Overcast today, with snow." : "Overcast today, rain is coming.");
+                    break;
+                case 3:
+                    Chronicle.Tell(group, "Ráno leží nad krajem hustá mlha. Do desáté se zvedne.", "A thick fog lies over the land this morning. It lifts by ten.");
+                    break;
             }
             if (IsMoonDay(day) && state.Moons && people >= MoonPeople)
             {
@@ -305,6 +356,7 @@ namespace AmbryColonists
                 int points = Mathf.Min(200, 20 + state.MoonKills / 4) * (winter ? 2 : 1);
                 group.AddColonyPoints(points);
                 Chronicle.Give(group, Chronicle.PickGift(Chronicle.TierOf(group) + 3));
+                Note(group, "Krvavý měsíc: " + state.MoonKills + " monster, ztrát " + state.MoonLosses, "Blood moon: " + state.MoonKills + " monsters, " + state.MoonLosses + " lost");
                 if (state.MoonLosses == 0)
                 {
                     state.MoonsSurvived++;
@@ -329,6 +381,7 @@ namespace AmbryColonists
         {
             int trip = state.Trip;
             state.Trip = -1;
+            Note(group, "Výprava se vrátila: " + TripCz[trip], "Expedition returned: " + TripEn[trip]);
             state.Trips++;
             int share = Mathf.Clamp(People(group), 20, 250);
             switch (trip)
@@ -373,6 +426,7 @@ namespace AmbryColonists
                 case "moons": return state.MoonsSurvived;
                 case "trips": return state.Trips;
                 case "hunts": return state.Hunts;
+                case "feasts": return state.Feasts;
                 case "night": return System.Math.Max(state.BestNight, state.NightKills);
                 default: return 0;
             }
@@ -388,6 +442,7 @@ namespace AmbryColonists
                     continue;
                 }
                 state.Milestones.Add(milestone.Key);
+                Note(group, "Milník: " + milestone.Czech, "Milestone: " + milestone.English);
                 group.AddColonyPoints(milestone.Points);
                 Chronicle.Give(group, milestone.Gift);
                 string[] gift = milestone.Gift.Split(',');
@@ -436,7 +491,8 @@ namespace AmbryColonists
             bool cz = Chronicle.IsCzech(player);
             State state = StateOf(player.ActiveColonyGroup);
             int title = TitleIndex(People(player.ActiveColonyGroup));
-            tables.Item1.Rows.Add(Chronicle.Row(Chronicle.Text((cz ? TitleCz[title] : TitleEn[title]) + (cz ? ", milníky " : ", milestones ") + state.Milestones.Count + " / " + Milestones.Length, 300),
+            int season = SeasonOf(System.Math.Floor(TimeCycle.TotalHours / 24));
+            tables.Item1.Rows.Add(Chronicle.Row(Chronicle.Text((cz ? TitleCz[title] : TitleEn[title]) + ", " + (cz ? SeasonCz[season] : SeasonEn[season]) + (cz ? ", milníky " : ", milestones ") + state.Milestones.Count + "/" + Milestones.Length, 300),
                 Press("open", cz ? "Sága kolonie" : "Colony Saga", true, 160)));
         }
 
@@ -455,7 +511,7 @@ namespace AmbryColonists
             int title = TitleIndex(people);
             int season = SeasonOf(day);
             int toMoon = (int)(SeasonDays - 1 - day % SeasonDays);
-            NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 680, ForceClosePopups = true };
+            NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 760, ForceClosePopups = true };
             menu.LocalStorage["header"] = cz ? "Sága kolonie" : "Colony Saga";
             List<IItem> rows = menu.Items;
             string next = title + 1 < TitlePeople.Length ? (cz ? " (další titul od " : " (next title at ") + TitlePeople[title + 1] + ")" : "";
@@ -467,6 +523,12 @@ namespace AmbryColonists
             rows.Add(Chronicle.Row(Chronicle.Text(state.Hunt > 0
                 ? (cz ? "Noční lov: " + state.NightKills + " / " + state.Hunt + " monster, splněno lovů: " + state.Hunts : "Night hunt: " + state.NightKills + " / " + state.Hunt + " monsters, hunts done: " + state.Hunts)
                 : (cz ? "Noční lov začne ráno po noci s aspoň 10 padlými monstry." : "A night hunt starts the morning after a night with at least 10 monsters fallen."), 740)));
+            int feastMeals = FeastMeals(people);
+            double hours = TimeCycle.TotalHours;
+            bool canFeast = hours >= state.FeastReady && group.Stockpile.TotalMeals >= feastMeals;
+            string feastWait = hours >= state.FeastReady ? "" : (cz ? " Další za " : " Next in ") + (int)System.Math.Ceiling(state.FeastReady - hours) + " h.";
+            rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Slavnost: " + feastMeals + " jídel, 8 h o 15 % rychlejší chůze a 10 bodů." : "Feast: " + feastMeals + " meals, 8 h of 15% faster walking and 10 points.") + feastWait, 560),
+                Press("feast", cz ? "Uspořádat" : "Hold", canFeast, 130)));
             rows.Add(Chronicle.Heading(cz ? "Krvavý měsíc" : "Blood moon"));
             string moon = state.MoonFighting ? (cz ? "Právě probíhá!" : "Happening now!")
                 : toMoon == 0 ? (cz ? "Dnes ve 21:00." : "Tonight at 21:00.") : (cz ? "Za " + toMoon + " dní." : "In " + toMoon + " days.");
@@ -485,6 +547,19 @@ namespace AmbryColonists
                 rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Cena: " + meals + " jídel. Les: dřevo a kůže. Hory: rudy a uhlí. Ruiny: poklad, ale riziko." : "Cost: " + meals + " meals. Forest: wood and leather. Mountains: ores and coal. Ruins: treasure, but risky."), 740)));
                 rows.Add(Chronicle.Row(Press("trip0", (cz ? TripCz[0] : TripEn[0]) + " " + TripHours[0] + " h", food, 180), Press("trip1", (cz ? TripCz[1] : TripEn[1]) + " " + TripHours[1] + " h", food, 180),
                     Press("trip2", (cz ? TripCz[2] : TripEn[2]) + " " + TripHours[2] + " h", food, 180)));
+            }
+            rows.Add(Chronicle.Heading(cz ? "Kronika" : "Chronicle"));
+            if (state.History.Count == 0)
+            {
+                rows.Add(Chronicle.Row(Chronicle.Text(cz ? "Zatím se nic nezapsalo." : "Nothing written yet.", 740)));
+            }
+            for (int i = 0; i < state.History.Count; i++)
+            {
+                string[] parts = state.History[i].Split('|');
+                if (parts.Length == 3)
+                {
+                    rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Den " : "Day ") + parts[0], 90), Chronicle.Text(cz ? parts[1] : parts[2], 650)));
+                }
             }
             rows.Add(Chronicle.Heading((cz ? "Milníky " : "Milestones ") + state.Milestones.Count + " / " + Milestones.Length));
             for (int i = 0; i < Milestones.Length; i += 2)
@@ -530,6 +605,16 @@ namespace AmbryColonists
             if (action == "moons" && !state.MoonFighting)
             {
                 state.Moons = !state.Moons;
+            }
+            else if (action == "feast" && TimeCycle.TotalHours >= state.FeastReady && group.Stockpile.TotalMeals >= FeastMeals(People(group)))
+            {
+                Chronicle.TakeMeals(group, FeastMeals(People(group)));
+                Chronicle.StartFeast(group, FeastHours);
+                group.AddColonyPoints(10);
+                state.FeastReady = TimeCycle.TotalHours + FeastPause;
+                state.Feasts++;
+                Note(group, "Slavnost, kterou uspořádal " + data.Player.Name, "Feast held by " + data.Player.Name);
+                Chronicle.Tell(group, data.Player.Name + " pořádá slavnost! 8 hodin chodí všichni o 15 % rychleji.", data.Player.Name + " holds a feast! Everybody walks 15% faster for 8 hours.");
             }
             else if (action.StartsWith("trip", StringComparison.Ordinal) && action.Length == 5 && state.Trip < 0)
             {

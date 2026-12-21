@@ -67,6 +67,7 @@ namespace AmbryColonists
             public int[] OrderPoints = new int[Orders];
             public string[] OrderGift = new string[Orders];
             public double[] OrderTill = new double[Orders];
+            public bool[] OrderUrgent = new bool[Orders];
             public HashSet<string> Wonders = new HashSet<string>();
         }
 
@@ -308,10 +309,14 @@ namespace AmbryColonists
             Recipe pick = possible[Pipliz.Random.Next(0, possible.Count)];
             int amount = Mathf.Clamp(Mathf.RoundToInt(OrderWork * (1f + .15f * tier) / pick.Cooldown * pick.Results[0].Amount), 2, 400);
             state.OrderType[slot] = NameOf(pick.Results[0].Type);
+            // One order in four is urgent: a smaller batch in a day, for double points.
+            bool urgent = Pipliz.Random.NextFloat(0f, 1f) < .25f;
+            amount = urgent ? Mathf.Max(2, amount * 3 / 5) : amount;
+            state.OrderUrgent[slot] = urgent;
             state.OrderAmount[slot] = amount > 20 ? amount / 5 * 5 : amount;
-            state.OrderPoints[slot] = 15 + 5 * tier;
+            state.OrderPoints[slot] = (15 + 5 * tier) * (urgent ? 2 : 1);
             state.OrderGift[slot] = PickGift(tier);
-            state.OrderTill[slot] = TimeCycle.TotalHours + OrderHours;
+            state.OrderTill[slot] = TimeCycle.TotalHours + (urgent ? 24 : OrderHours);
         }
 
         public static string PickGift(int tier)
@@ -531,6 +536,7 @@ namespace AmbryColonists
                 }
                 int points = 30 + 10 * state.Level;
                 group.AddColonyPoints(points);
+                Saga.Note(group, "Výzva " + state.Level + " splněna beze ztrát", "Challenge " + state.Level + " passed without losses");
                 Give(group, PickGift(TierOf(state) + 3));
                 Give(group, "ambrytrophy,1");
                 Tell(group, "Výzva " + state.Level + " splněna beze ztrát! Odměna: " + points + " bodů, trofej a dárek do skladu.", "Challenge " + state.Level + " passed without losses! Reward: " + points + " points, a trophy and a gift.");
@@ -577,6 +583,7 @@ namespace AmbryColonists
             string name = NameOf(results[0].Type);
             if (state.Wonders.Add(name))
             {
+                Saga.Note(job.Owner.ColonyGroup, "Dokončen div kolonie", "A wonder was finished");
                 job.Owner.ColonyGroup.AddColonyPoints(WonderPoints);
                 Tell(job.Owner.ColonyGroup, "Div kolonie je hotový: {0}! Všichni teď chodí trvale o 2 % rychleji a kolonie dostala " + WonderPoints + " bodů.",
                     "A wonder of the colony is finished: {0}! Everybody now walks 2% faster for good, and the colony got " + WonderPoints + " points.", name);
@@ -659,7 +666,7 @@ namespace AmbryColonists
             NetworkMenu menu = new NetworkMenu { TextColor = Color.black, Width = 780, Height = 540, ForceClosePopups = true };
             menu.LocalStorage["header"] = cz ? "Dění v kolonii" : "Colony Life";
             List<IItem> rows = menu.Items;
-            rows.Add(Heading((cz ? "Zakázky, splněno " : "Orders, done ") + state.Done));
+            rows.Add(Heading((cz ? "Zakázky, splněno " : "Orders, done ") + state.Done + (cz ? " (! = spěšná, dvojnásobné body)" : " (! = rush, double points)")));
             for (int i = 0; i < Orders; i++)
             {
                 if (TypeOf(state.OrderType[i]) == 0)
@@ -671,7 +678,7 @@ namespace AmbryColonists
                 string[] gift = state.OrderGift[i].Split(',');
                 int days = System.Math.Max(1, (int)System.Math.Ceiling((state.OrderTill[i] - hours) / 24));
                 rows.Add(Row(Icon(state.OrderType[i]), Thing(state.OrderType[i], 170), Text(System.Math.Min(have, state.OrderAmount[i]) + " / " + state.OrderAmount[i], 80),
-                    Text((cz ? "Za: " : "For: ") + state.OrderPoints[i] + (cz ? " b. + " : " pts + ") + gift[1] + "×", 135), Icon(gift[0]), Text(days + (cz ? " dny" : " days"), 55),
+                    Text((cz ? "Za: " : "For: ") + state.OrderPoints[i] + (cz ? " b. + " : " pts + ") + gift[1] + "×", 135), Icon(gift[0]), Text(state.OrderUrgent[i] ? "!" + System.Math.Max(1, (int)System.Math.Ceiling(state.OrderTill[i] - hours)) + " h" : days + (cz ? " dny" : " days"), 55),
                     Press("deliver", cz ? "Dodat" : "Deliver", i, have >= state.OrderAmount[i], 95), Press("refuse", cz ? "Odmítnout" : "Refuse", i, true, 95)));
             }
             rows.Add(Heading(cz ? "Karavana" : "Caravan"));

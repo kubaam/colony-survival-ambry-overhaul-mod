@@ -75,6 +75,12 @@ namespace AmbryVisuals
 
         public int Blades { get; private set; }
 
+        /// <summary>0 spring: lush with many flowers, 1 summer, 2 autumn: golden, 3 winter: pale and frosted.</summary>
+        public int Season = 1;
+        private static readonly float[] SeasonDry = { .10f, .22f, .70f, .45f };
+        private static readonly float[] SeasonFlowers = { 2.2f, 1f, .35f, 0f };
+        private static readonly Color Frost = new Color(.70f, .74f, .78f);
+
         public string State
         {
             get
@@ -269,12 +275,18 @@ namespace AmbryVisuals
                 float yaw = (float)random.NextDouble() * 6.283f, tall = (.12f + .20f * (float)random.NextDouble()) * (.6f + .7f * lush), wide = .011f + .011f * (float)random.NextDouble();
                 Vector3 root = new Vector3(px, -.01f, pz), side = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)) * wide;
                 Vector3 tip = root + new Vector3(-Mathf.Sin(yaw) * tall * .45f, tall, Mathf.Cos(yaw) * tall * .45f);
-                float tone = .82f + .40f * (float)random.NextDouble(), dry = (float)random.NextDouble() * .22f;
-                Color high = Color.Lerp(tint * tone * 1.22f, new Color(.55f, .52f, .30f), dry);
-                builder.Triangle(root - side, root + side, tip, tint * tone * .78f, high);
+                float tone = .82f + .40f * (float)random.NextDouble(), dry = (float)random.NextDouble() * SeasonDry[Season];
+                Color high = Color.Lerp(tint * tone * 1.22f, new Color(.62f, .52f, .26f), dry);
+                Color low = tint * tone * .78f;
+                if (Season == 3)
+                {
+                    high = Color.Lerp(high, Frost * TextureLight, .35f);
+                    low = Color.Lerp(low, Frost * TextureLight * .8f, .15f);
+                }
+                builder.Triangle(root - side, root + side, tip, low, high);
                 Blades++;
             }
-            if (random.NextDouble() < .06 * lush)
+            if (random.NextDouble() < .06 * lush * SeasonFlowers[Season])
             {
                 Vector3 foot = new Vector3(x - .3f + .6f * (float)random.NextDouble(), 0f, z - .3f + .6f * (float)random.NextDouble());
                 Color petal = Petals[(int)(Mathf.PerlinNoise(wx * .05f, wz * .05f + 9f) * 3.99f)];

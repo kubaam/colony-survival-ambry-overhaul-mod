@@ -48,6 +48,12 @@ namespace AmbryVisuals
         private Color[] plainMoon, redMoon, plainMoonLight, redMoonLight;
         private float plainMoonSize;
         private bool bloodShown;
+        private float plainCoverage = -1f, plainFog = -1f;
+        private int shownSeason = -1, shownWeather = -1;
+
+        /// <summary>Colour temperature and saturation of spring, summer, autumn and winter.</summary>
+        private static readonly float[] SeasonWarmth = { 0f, 3f, 9f, -8f };
+        private static readonly float[] SeasonColour = { 6f, 2f, 4f, -14f };
 
         /// <summary>The server's blood moon rises on the last day of every seven, from evening to the next dawn.</summary>
         private const int MoonEvery = 7;
@@ -85,6 +91,7 @@ namespace AmbryVisuals
                     PrepareCameras();
                     PrepareLight();
                     PrepareMoon();
+                    PrepareWeather();
                 }
                 Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength);
                 Camera eye = PlayerCamera.GetCamera(SeatIndex.Primary);
@@ -149,6 +156,66 @@ namespace AmbryVisuals
             preparedSky = sky;
             Report("sky shader " + space.shader.name + ", textures " + string.Join(",", space.GetTexturePropertyNames()) + ", Milky Way on " + string.Join(",", assigned.ToArray())
                 + ", star size " + sky.Stars.Size + " brightness " + sky.Stars.Brightness + " position " + sky.Stars.Position);
+        }
+
+        public static long Day(TOD_Sky sky)
+        {
+            return sky.Cycle.Ticks / TimeSpan.TicksPerDay;
+        }
+
+        /// <summary>Same as the server's Saga: seven days a season.</summary>
+        public static int Season(long day)
+        {
+            return (int)(day / MoonEvery % 4);
+        }
+
+        /// <summary>0 clear, 1 cloudy, 2 overcast, 3 morning fog. Must match Saga.WeatherOf on the server.</summary>
+        public static int Weather(long day)
+        {
+            uint hash = unchecked((uint)(long)day * 0x9E3779B1u);                  // murmur3 finalizer: neighbouring days must differ
+            hash ^= hash >> 16;
+            hash = unchecked(hash * 0x85EBCA6Bu);
+            hash ^= hash >> 13;
+            hash = unchecked(hash * 0xC2B2AE35u);
+            hash ^= hash >> 16;
+            int roll = (int)(hash % 100u);
+            int[] limits = Season(day) == 3 ? new[] { 35, 55, 75 } : Season(day) == 1 ? new[] { 8, 15, 45 } : new[] { 15, 30, 55 };
+            return roll < limits[0] ? 2 : roll < limits[1] ? 3 : roll < limits[2] ? 1 : 0;
+        }
+
+        /// <summary>Clouds and haze follow the day's weather, smoothly; morning fog lifts by ten.</summary>
+        private void PrepareWeather()
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            if (sky == null || sky.Clouds == null || sky.Atmosphere == null)
+            {
+                return;
+            }
+            if (plainCoverage < 0f)
+            {
+                plainCoverage = sky.Clouds.Coverage;
+                plainFog = sky.Atmosphere.Fogginess;
+                Report("weather base: clouds " + plainCoverage + ", fog " + plainFog);
+            }
+            long day = Day(sky);
+            int weather = Weather(day);
+            float hour = sky.Cycle.Hour;
+            float coverage = weather == 2 ? Mathf.Max(plainCoverage, .85f) : weather == 1 ? Mathf.Min(1f, plainCoverage + .25f) : weather == 0 ? plainCoverage * .7f : plainCoverage;
+            float fog = plainFog + (weather == 2 ? .25f : 0f) + (weather == 3 ? .6f * Mathf.Clamp01((10f - hour) / 4f) * (hour > 4f ? 1f : 0f) : 0f);
+            sky.Clouds.Coverage = Mathf.MoveTowards(sky.Clouds.Coverage, coverage, .01f);
+            sky.Atmosphere.Fogginess = Mathf.MoveTowards(sky.Atmosphere.Fogginess, Mathf.Clamp01(fog), .01f);
+            int season = Season(day);
+            if (season != shownSeason)
+            {
+                shownSeason = season;
+                meadow.Season = season;
+                meadow.Clear();                                                              // regrow the grass in the new season's colours
+            }
+            if (weather != shownWeather || season != shownSeason)
+            {
+                shownWeather = weather;
+                Report("day " + day + ", season " + season + ", weather " + weather);
+            }
         }
 
         private static bool IsBloodNight(TOD_Sky sky)
@@ -310,13 +377,15 @@ namespace AmbryVisuals
             }
             TOD_Sky sky = TOD_Sky.Instance;
             float night = sky == null ? 0f : 1f - sky.LerpValue;
+            int season = sky == null ? 1 : Season(Day(sky));
+            float grey = sky != null && Weather(Day(sky)) == 2 ? -10f : 0f;                   // overcast days look flatter
             foreach (WhiteBalance balance in balances)
             {
-                balance.temperature.Override(Mathf.Lerp(4f, -6f, night));                    // warm days, cool moonlight
+                balance.temperature.Override(Mathf.Lerp(4f + SeasonWarmth[season], -6f, night));    // warm days, cool moonlight
             }
             foreach (ColorAdjustments color in colors)
             {
-                color.saturation.Override(Mathf.Lerp(1f, -2f, night));
+                color.saturation.Override(Mathf.Lerp(1f + SeasonColour[season] + grey, -2f, night));
             }
         }
 

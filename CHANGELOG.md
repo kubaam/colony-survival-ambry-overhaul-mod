@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.11.0
+- **Weather:** every day is clear, cloudy, overcast or foggy in the morning. The server announces grey days, and the picture add-on shows the same weather with clouds and haze.
+- **Seasons you can see** (picture add-on): spring grass full of flowers, golden autumn grass, pale frosted winter grass, and colour grading for each season.
+- **Feasts on demand:** spend meals on the Saga screen for 8 hours of faster walking and 10 points, once every 48 hours.
+- **Rush orders:** one order in four asks for less within 24 hours, for double points.
+- **Chronicle** on the Saga screen: the last six big moments with their colony day.
+- The colony row shows the season. Milestone for five feasts.
+- Morning results of blood moons, hunts and expeditions are tested on a copy of a real world.
+
 ## 1.10.0
 - **Colony Saga** (Inventory → Colony → Colony Saga): the colony title grows from Camp to Metropolis, with days, kills, losses, the best night and discoveries.
 - **Night hunt:** after a busy night, the next one has a kill goal with a reward.

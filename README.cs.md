@@ -18,7 +18,7 @@
 - 🛡️ **Funkční budovy:** automatická kuše, ošetřovna, stojan na zbraně, vozík s nářadím, strašák, tržní stánek a cestovní kameny.
 - 🧠 **Chytřejší kolonie:** výroba podle toho, co opravdu chybí, jídlo na prvním místě. Stráže střílejí nejdřív na to, co ohrožuje prapor. Poplach a ranní rádce.
 - 📜 **Dění v kolonii:** zakázky, karavany, náhodné události, noční výzvy a čtyři divy.
-- 🌙 **Sága kolonie:** roční období, krvavý měsíc každý týden, noční lovy, výpravy, 21 milníků a titul od Tábora po Velkoměsto.
+- 🌙 **Sága kolonie:** roční období a počasí i v obraze, slavnosti, krvavý měsíc každý týden, noční lovy, výpravy, 22 milníků a titul od Tábora po Velkoměsto.
 - 🌌 **Lepší obraz (volitelné):** pohyblivá Mléčná dráha, filmový vzhled, hustší tráva a zvuky nářadí.
 - 🌍 **Multiplayer:** mod stačí mít na serveru, ostatní si vše stáhnou sami.
 

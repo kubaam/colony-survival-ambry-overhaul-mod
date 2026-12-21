@@ -27,7 +27,7 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 - 🛡️ **Buildings that do something.** An automatic crossbow, an infirmary, a weapon rack, a tool cart, a scarecrow, market stalls and travel stones.
 - 🧠 **A smarter colony.** Crafting follows what the colony actually lacks. Guards shoot whatever threatens the banner first. An alarm warns you, and a morning advisor tells you what to fix.
 - 📜 **Something to do every day.** Orders, caravans, random events, opt-in night challenges and four wonders to build.
-- 🌙 **A colony with a story.** Seasons, a blood moon every week, night hunts, expeditions, 21 milestones and a title that grows from Camp to Metropolis.
+- 🌙 **A colony with a story.** Seasons and weather you can see, feasts, a blood moon every week, night hunts, expeditions, 22 milestones and a title that grows from Camp to Metropolis.
 - 🌌 **A better picture (optional).** A moving Milky Way, a filmic look, denser grass and tool sounds in step with the swing.
 - 🌍 **Multiplayer just works.** Only the server needs the mod. Friends who join download everything automatically.
 
@@ -93,7 +93,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.10.0**, the Colony Saga: seasons, blood moons, expeditions and milestones.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.11.0**, weather, seasons you can see, feasts on demand and rush orders.
 
 ## ⚖️ License and credits
 
