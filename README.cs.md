@@ -1,0 +1,44 @@
+<div align="center">
+
+# 🏰 Ambry Colonists
+
+**Velká úprava hry [Colony Survival](https://store.steampowered.com/app/366090/Colony_Survival/) 0.18: ručně dělaní kolonisté, skutečné pracovní animace, průmyslová éra, funkční budovy a kolonie, která si sama plánuje výrobu.**
+
+[**⬇ Stáhnout**](https://github.com/kubaam/ambry-colonists/releases/latest) · [**📖 Wiki**](https://github.com/kubaam/ambry-colonists/wiki) · [**🇬🇧 English**](README.md)
+
+<img src="docs/images/furniture.jpg" alt="Nábytek a pracovní bloky" width="100%">
+
+</div>
+
+## Co mod přináší
+
+- 🧑‍🌾 **Každé povolání vypadá jinak:** muži i ženy s vlastními tvářemi, klobouky, zástěrami a nářadím. Česká jména.
+- 🔨 **Opravdu pracují:** sekají, kovají, sklízejí, sázejí, vaří a střílejí. Nohy stojí na místě, nikdo neklouže.
+- 🏭 **Průmyslová éra ve stávajícím světě:** 13 číslovaných výzkumů od páry po Světovou výstavu.
+- 🛡️ **Funkční budovy:** automatická kuše, ošetřovna, stojan na zbraně, vozík s nářadím, strašák, tržní stánek a cestovní kameny.
+- 🧠 **Chytřejší kolonie:** výroba podle toho, co opravdu chybí, jídlo na prvním místě. Stráže střílejí nejdřív na to, co ohrožuje prapor. Poplach a ranní rádce.
+- 📜 **Dění v kolonii:** zakázky, karavany, náhodné události, noční výzvy a čtyři divy.
+- 🌌 **Lepší obraz (volitelné):** pohyblivá Mléčná dráha, filmový vzhled, hustší tráva a zvuky nářadí.
+- 🌍 **Multiplayer:** mod stačí mít na serveru, ostatní si vše stáhnou sami.
+
+## Instalace
+
+1. Zavři hru i server. Stáhni `AmbryColonists.zip` z [posledního vydání](https://github.com/kubaam/ambry-colonists/releases/latest).
+2. Rozbal ho tak, aby složka `AmbryColonists` byla v `Colony Survival/gamedata/mods/`.
+3. Volitelně spusť ve složce `ZAPNOUT-LEPSI-OBRAZ.cmd`. Každý hráč u sebe.
+
+Funguje i ve stávajícím světě. Než mod odinstaluješ, zazálohuj si svět: bloky průmyslové éry bez něj fungovat nebudou.
+
+## Kde co najdeš
+
+| Co | Kde |
+|---|---|
+| Přehled kolonie a vypínač adaptivní výroby | Inventář → **Kolonie**, nahoře v *Colony Overview* |
+| Zakázky, karavany, divy, výzvy | Inventář → Kolonie → **Dění v kolonii** |
+| Funkční budovy a cestování | Inventář → Kolonie → **Budovy**, nebo pravý klik na kámen |
+| Průmyslová éra | Výzkum **1. Pára** za Soustruhem |
+| Počítadlo FPS | **F3** (vpravo dole) |
+
+Podrobnosti najdeš ve [wiki](https://github.com/kubaam/ambry-colonists/wiki).
+
+Licence [MIT](LICENSE). Colony Survival vytvořilo studio Pipliz. Tento neoficiální fanouškovský mod s ním nemá žádnou spojitost.

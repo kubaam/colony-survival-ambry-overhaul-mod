@@ -1,0 +1,309 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace AmbryVisuals
+{
+    /// <summary>
+    /// Client-side look: a turning Milky Way on the game's own space dome and a filmic picture on the player cameras.
+    /// Registered by client/install.ps1; every failure switches the add-on off and leaves the game as it was.
+    /// </summary>
+    [DefaultExecutionOrder(32000)]
+    public class Visuals : MonoBehaviour
+    {
+        private const string SkyFile = "gamedata/mods/AmbryColonists/client/milkyway.jpg";
+        private const string LogFile = "gamedata/logs/ambry_visuals.txt";
+
+        /// <summary>The game turns its stars 3.5 degrees per hour; a real sky turns 15.</summary>
+        private const float ExtraDegreesPerHour = 11.5f;
+
+        /// <summary>Glow of the galaxy, and how dark the night air is compared to the game (no light pollution).</summary>
+        private const float SkyBrightness = 1.35f;
+        private const float NightAir = .30f;
+
+        /// <summary>The game's shadows are nearly black, its torches glaring and its air perfectly clear.</summary>
+        private const float ShadowLight = 1.18f;
+        private const float TorchStrength = .42f;                                            // the game uses .5
+        private const float Haze = 1.2f;
+
+        private readonly HashSet<int> gradedProfiles = new HashSet<int>();
+        private readonly List<ColorAdjustments> colors = new List<ColorAdjustments>();
+        private readonly List<WhiteBalance> balances = new List<WhiteBalance>();
+        private Cubemap milkyWay;
+        private readonly Meadow meadow = new Meadow();
+        private readonly Foley foley = new Foley();
+        private int grassReports;
+        private float nextGrassReport;
+        private TOD_Scattering[] hazes = new TOD_Scattering[0];
+        private TOD_Sky litSky;
+        private TOD_Sky preparedSky;
+        private Color[] darkAir;
+        private Quaternion lastSpace;
+        private float nextScan;
+        private int reports;
+        private int reportedHour = -1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        public static void Boot()
+        {
+            GameObject host = new GameObject("AmbryVisuals");
+            DontDestroyOnLoad(host);
+            host.AddComponent<Visuals>();
+            host.AddComponent<Counter>();
+        }
+
+        private static void Report(string text)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(LogFile));
+            File.AppendAllText(LogFile, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss ") + text + "\n");
+        }
+
+        private void Start()
+        {
+            Application.onBeforeRender += TurnSky;                                           // after the game has placed its stars for this frame
+            File.Delete(LogFile);
+            Report("started");
+        }
+
+        private void LateUpdate()
+        {
+            try
+            {
+                if (Time.unscaledTime >= nextScan)
+                {
+                    nextScan = Time.unscaledTime + 1f;
+                    PrepareSky();
+                    PrepareCameras();
+                    PrepareLight();
+                }
+                Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength);
+                Camera eye = PlayerCamera.GetCamera(SeatIndex.Primary);
+                if (eye != null && ClientWrapper.IsAlive)
+                {
+                    meadow.Draw(FloatingOrigin.FakeToReal(eye.transform.position));
+                    foley.Update(FloatingOrigin.FakeToReal(eye.transform.position));
+                    if (grassReports < 3 && Time.time > nextGrassReport)
+                    {
+                        grassReports++;
+                        nextGrassReport = Time.time + 20f;
+                        Report(foley.Played + " tool sounds, " + meadow.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                    }
+                }
+                else
+                {
+                    meadow.Clear();
+                    foley.Clear();
+                }
+            }
+            catch (Exception exception)
+            {
+                Report("disabled: " + exception);
+                enabled = false;
+            }
+        }
+
+        private void OnDisable()
+        {
+            Application.onBeforeRender -= TurnSky;
+            meadow.Clear();
+        }
+
+        private void PrepareSky()
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            if (sky != null && sky.Night != null && sky.Night.SkyColor.Colors != null && sky.Night.SkyColor.Colors != darkAir)
+            {
+                darkAir = Dimmed(sky.Night.SkyColor.Colors, NightAir);                              // the game sets its own colours again on every join
+                sky.Night.SkyColor.Colors = darkAir;
+            }
+            if (sky == null || sky == preparedSky || sky.Components == null || sky.Components.SpaceRenderer == null)
+            {
+                return;
+            }
+            if (milkyWay == null)
+            {
+                milkyWay = LoadCube(SkyFile);
+            }
+            Material space = sky.Components.SpaceRenderer.material;
+            List<string> assigned = new List<string>();
+            foreach (string property in space.GetTexturePropertyNames())
+            {
+                if (space.shader.GetPropertyTextureDimension(space.shader.FindPropertyIndex(property)) == TextureDimension.Cube)
+                {
+                    space.SetTexture(property, milkyWay);
+                    assigned.Add(property);
+                }
+            }
+            space.SetFloat("_Brightness", SkyBrightness);
+            sky.Components.Space.SetActive(true);                                            // the game ships this dome switched off
+            preparedSky = sky;
+            Report("sky shader " + space.shader.name + ", textures " + string.Join(",", space.GetTexturePropertyNames()) + ", Milky Way on " + string.Join(",", assigned.ToArray())
+                + ", star size " + sky.Stars.Size + " brightness " + sky.Stars.Brightness + " position " + sky.Stars.Position);
+        }
+
+        private static Color[] Dimmed(Color[] source, float factor)
+        {
+            Color[] result = new Color[source.Length];
+            for (int i = 0; i < source.Length; i++)
+            {
+                result[i] = new Color(source[i].r * factor, source[i].g * factor, source[i].b * factor, source[i].a);
+            }
+            return result;
+        }
+
+        private static Cubemap LoadCube(string path)
+        {
+            Texture2D strip = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            if (!strip.LoadImage(File.ReadAllBytes(path)))
+            {
+                throw new InvalidDataException("cannot read " + path);
+            }
+            int size = strip.height;
+            Cubemap cube = new Cubemap(size, TextureFormat.RGBAHalf, true);
+            for (int face = 0; face < 6; face++)
+            {
+                Color[] source = strip.GetPixels(face * size, 0, size, size);
+                Color[] flipped = new Color[source.Length];
+                for (int i = 0; i < source.Length; i++)
+                {
+                    source[i] = source[i].linear;                                            // the dome's shader reads raw linear light
+                }
+                for (int y = 0; y < size; y++)
+                {
+                    Array.Copy(source, y * size, flipped, (size - 1 - y) * size, size);      // images start at the bottom row, cube faces at the top
+                }
+                cube.SetPixels(flipped, (CubemapFace)face);
+            }
+            cube.filterMode = FilterMode.Trilinear;
+            cube.anisoLevel = 4;
+            cube.Apply(true, true);
+            Destroy(strip);
+            return cube;
+        }
+
+        /// <summary>The game rewrites both rotations whenever its clock moves, so the extra turn is applied once per rewrite.</summary>
+        private void TurnSky()
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            if (sky == null || sky != preparedSky || sky.Stars.Position != TOD_StarsPositionType.Rotating)
+            {
+                return;
+            }
+            Transform space = sky.Components.SpaceTransform;
+            if (space.localRotation == lastSpace)
+            {
+                return;
+            }
+            float hour = sky.Cycle.Hour < 12f ? sky.Cycle.Hour + 24f : sky.Cycle.Hour;
+            lastSpace = space.localRotation * Quaternion.Euler(0f, hour * ExtraDegreesPerHour, 0f);
+            space.localRotation = lastSpace;
+            sky.Components.StarTransform.localRotation = lastSpace;
+            if ((int)hour != reportedHour && reports < 4)
+            {
+                reports++;
+                reportedHour = (int)hour;
+                Report("sky turned at hour " + hour.ToString("0.00") + " by " + (hour * ExtraDegreesPerHour).ToString("0") + " extra degrees");
+            }
+        }
+
+        private void PrepareLight()
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            if (sky != null && sky != litSky)
+            {
+                litSky = sky;
+                sky.Day.AmbientMultiplier *= ShadowLight;
+                                Report("shadow light " + sky.Day.AmbientMultiplier);
+            }
+            foreach (TOD_Scattering haze in FindObjectsByType<TOD_Scattering>(FindObjectsSortMode.None))
+            {
+                if (Array.IndexOf(hazes, haze) < 0)
+                {
+                    Report("haze " + haze.GlobalDensity + " falloff " + haze.HeightFalloff);
+                    haze.GlobalDensity *= Haze;
+                    Array.Resize(ref hazes, hazes.Length + 1);
+                    hazes[hazes.Length - 1] = haze;
+                }
+            }
+        }
+
+        private void PrepareCameras()
+        {
+            foreach (PlayerCamera player in FindObjectsByType<PlayerCamera>(FindObjectsSortMode.None))
+            {
+                VolumeProfile profile = player.GetRuntimeVolumeProfile();
+                if (profile == null || !gradedProfiles.Add(profile.GetInstanceID()))
+                {
+                    continue;
+                }
+                List<string> existing = new List<string>();
+                foreach (VolumeComponent component in profile.components)
+                {
+                    existing.Add(component.GetType().Name + (component.active ? "" : "(off)"));
+                }
+                Grade(profile);
+                Report("camera " + player.name + " effects before: " + string.Join(",", existing.ToArray()));
+            }
+            foreach (PlayerCamera player in FindObjectsByType<PlayerCamera>(FindObjectsSortMode.None))
+            {
+                UniversalAdditionalCameraData data = player.GetComponent<UniversalAdditionalCameraData>();
+                if (data != null && !data.renderPostProcessing)
+                {
+                    data.renderPostProcessing = true;                                        // the game's video menu switches it off with bloom and blur
+                }
+            }
+            TOD_Sky sky = TOD_Sky.Instance;
+            float night = sky == null ? 0f : 1f - sky.LerpValue;
+            foreach (WhiteBalance balance in balances)
+            {
+                balance.temperature.Override(Mathf.Lerp(4f, -6f, night));                    // warm days, cool moonlight
+            }
+            foreach (ColorAdjustments color in colors)
+            {
+                color.saturation.Override(Mathf.Lerp(1f, -2f, night));
+            }
+        }
+
+        private static T Get<T>(VolumeProfile profile) where T : VolumeComponent
+        {
+            T component;
+            if (!profile.TryGet<T>(out component))
+            {
+                component = profile.Add<T>(false);
+            }
+            component.active = true;
+            return component;
+        }
+
+        private void Grade(VolumeProfile profile)
+        {
+            ColorAdjustments color = Get<ColorAdjustments>(profile);
+            color.contrast.Override(color.contrast.value + 14f);
+            color.postExposure.Override(.08f);
+            Tonemapping film = Get<Tonemapping>(profile);
+            film.mode.Override(TonemappingMode.Neutral);
+            // Neon greens and glaring oranges give the game its toy look: calm exactly those hues.
+            Vector2 hues = new Vector2(0f, 1f);
+            ColorCurves curves = Get<ColorCurves>(profile);
+            curves.hueVsSat.Override(new TextureCurve(new[] { new Keyframe(.02f, .46f), new Keyframe(.08f, .43f), new Keyframe(.16f, .45f), new Keyframe(.30f, .42f), new Keyframe(.42f, .43f), new Keyframe(.58f, .50f), new Keyframe(.80f, .48f) }, .5f, true, ref hues));
+            curves.hueVsHue.Override(new TextureCurve(new[] { new Keyframe(.08f, .5f), new Keyframe(.30f, .482f), new Keyframe(.50f, .5f) }, .5f, true, ref hues));
+            LiftGammaGain levels = Get<LiftGammaGain>(profile);
+            levels.lift.Override(new Vector4(1f, 1f, 1.02f, -.004f));
+            levels.gamma.Override(new Vector4(1.01f, 1f, .99f, .02f));
+            FilmGrain grain = Get<FilmGrain>(profile);
+            grain.type.Override(FilmGrainLookup.Thin1);
+            grain.intensity.Override(.10f);
+            colors.Add(color);
+            balances.Add(Get<WhiteBalance>(profile));
+            Vignette vignette = Get<Vignette>(profile);
+            vignette.intensity.Override(.20f);
+            vignette.smoothness.Override(.55f);
+            SplitToning toning = Get<SplitToning>(profile);
+            toning.shadows.Override(new Color(.46f, .50f, .56f));
+            toning.highlights.Override(new Color(.54f, .51f, .46f));
+        }
+    }
+}

@@ -1,0 +1,10 @@
+# build output
+mod/AmbryColonists/
+*.zip
+render/mesh/
+render/an/
+render/t/
+*.log
+types_dump.txt
+__pycache__/
+*.pyc

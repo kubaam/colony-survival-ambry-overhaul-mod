@@ -1,0 +1,16 @@
+{
+  "male": ["Jan", "Petr", "Josef", "Pavel", "Martin", "Tomáš", "Jaroslav", "Miroslav", "Zdeněk", "Václav", "Michal", "František", "Jiří", "Karel", "Milan", "Lukáš", "Jakub", "Ladislav", "Stanislav", "Ondřej", "Vojtěch", "Matěj", "Radek", "Vladimír", "Bohumil", "Antonín", "Marek", "Daniel", "Filip", "Vít", "Oldřich", "Bořivoj", "Přemysl", "Vratislav", "Břetislav", "Svatopluk", "Řehoř", "Šimon", "Kryštof", "Dalibor", "Ctibor", "Hynek", "Matouš", "Kašpar", "Bedřich", "Rostislav", "Zbyněk", "Čeněk", "Alois", "Prokop"],
+  "female": ["Marie", "Jana", "Eva", "Hana", "Anna", "Věra", "Lenka", "Kateřina", "Lucie", "Alena", "Petra", "Jaroslava", "Ludmila", "Martina", "Zdeňka", "Jitka", "Božena", "Tereza", "Veronika", "Michaela", "Barbora", "Eliška", "Markéta", "Dagmar", "Růžena", "Libuše", "Květa", "Drahomíra", "Anežka", "Kristýna", "Adéla", "Klára", "Dorota", "Magdaléna", "Johana", "Zuzana", "Blanka", "Olga", "Milada", "Vlasta", "Luboslava", "Jiřina", "Jarmila", "Apolena", "Ema", "Rozálie", "Viktorie", "Žofie", "Šárka", "Bohdana"],
+  "surnames": [
+    ["Novák", "Nováková"], ["Svoboda", "Svobodová"], ["Novotný", "Novotná"], ["Dvořák", "Dvořáková"], ["Černý", "Černá"], ["Procházka", "Procházková"], ["Kučera", "Kučerová"], ["Veselý", "Veselá"],
+    ["Horák", "Horáková"], ["Němec", "Němcová"], ["Pokorný", "Pokorná"], ["Marek", "Marková"], ["Pospíšil", "Pospíšilová"], ["Hájek", "Hájková"], ["Jelínek", "Jelínková"], ["Král", "Králová"],
+    ["Růžička", "Růžičková"], ["Beneš", "Benešová"], ["Fiala", "Fialová"], ["Sedláček", "Sedláčková"], ["Doležal", "Doležalová"], ["Zeman", "Zemanová"], ["Kolář", "Kolářová"], ["Krejčí", "Krejčí"],
+    ["Navrátil", "Navrátilová"], ["Čermák", "Čermáková"], ["Vaněk", "Vaňková"], ["Urban", "Urbanová"], ["Blažek", "Blažková"], ["Kříž", "Křížová"], ["Kovář", "Kovářová"], ["Bartoš", "Bartošová"],
+    ["Vlček", "Vlčková"], ["Musil", "Musilová"], ["Šimek", "Šimková"], ["Polák", "Poláková"], ["Konečný", "Konečná"], ["Malý", "Malá"], ["Čech", "Čechová"], ["Holub", "Holubová"],
+    ["Štěpánek", "Štěpánková"], ["Staněk", "Staňková"], ["Dostál", "Dostálová"], ["Soukup", "Soukupová"], ["Šťastný", "Šťastná"], ["Mareš", "Marešová"], ["Moravec", "Moravcová"], ["Sýkora", "Sýkorová"],
+    ["Tichý", "Tichá"], ["Valenta", "Valentová"], ["Vávra", "Vávrová"], ["Matoušek", "Matoušková"], ["Bláha", "Bláhová"], ["Říha", "Říhová"], ["Ševčík", "Ševčíková"], ["Hruška", "Hrušková"],
+    ["Mašek", "Mašková"], ["Dušek", "Dušková"], ["Kadlec", "Kadlecová"], ["Havlíček", "Havlíčková"], ["Janda", "Jandová"], ["Žák", "Žáková"], ["Mlynář", "Mlynářová"], ["Tesař", "Tesařová"],
+    ["Bednář", "Bednářová"], ["Sládek", "Sládková"], ["Rybář", "Rybářová"], ["Pekař", "Pekařová"], ["Řezníček", "Řezníčková"], ["Zedník", "Zedníková"], ["Skála", "Skálová"], ["Vrba", "Vrbová"],
+    ["Javůrek", "Javůrková"], ["Kohout", "Kohoutová"], ["Zajíček", "Zajíčková"], ["Medek", "Medková"], ["Hrdlička", "Hrdličková"], ["Strnad", "Strnadová"], ["Jahoda", "Jahodová"], ["Brambora", "Bramborová"]
+  ]
+}
