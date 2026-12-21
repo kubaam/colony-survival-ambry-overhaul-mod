@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0
+- **One morning message:** the hunt result, the new hunt, the season, the weather and the blood moon warning come as one chat line instead of a burst.
+- **Seasonal day events:** spring rain and storks, summer swims and wild strawberries, autumn harvest bread and leaf bonfires, winter snowball fights and hunting in the snow.
+- The Saga screen shows the **closest milestone** with its progress and reward.
+
 ## 1.11.0
 - **Weather:** every day is clear, cloudy, overcast or foggy in the morning. The server announces grey days, and the picture add-on shows the same weather with clouds and haze.
 - **Seasons you can see** (picture add-on): spring grass full of flowers, golden autumn grass, pale frosted winter grass, and colour grading for each season.

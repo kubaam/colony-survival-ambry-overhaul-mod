@@ -5,11 +5,11 @@
 **A full overhaul for [Colony Survival](https://store.steampowered.com/app/366090/Colony_Survival/) 0.18: hand-made colonists, real work animations, an industrial era, working buildings and a colony that plans its own crafting.**
 
 [![Game](https://img.shields.io/badge/Colony%20Survival-0.18.0-5a8f3c?style=for-the-badge)](https://store.steampowered.com/app/366090/Colony_Survival/)
-[![Version](https://img.shields.io/github/v/release/kubaam/ambry-colonists?style=for-the-badge&label=mod&color=c0392b)](https://github.com/kubaam/ambry-colonists/releases/latest)
-[![Multiplayer](https://img.shields.io/badge/multiplayer-ready-2980b9?style=for-the-badge)](https://github.com/kubaam/ambry-colonists/wiki/Multiplayer)
+[![Version](https://img.shields.io/github/v/release/kubaam/colony-survival-ambry-overhaul-mod?style=for-the-badge&label=mod&color=c0392b)](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest)
+[![Multiplayer](https://img.shields.io/badge/multiplayer-ready-2980b9?style=for-the-badge)](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Multiplayer)
 [![License](https://img.shields.io/badge/license-MIT-f39c12?style=for-the-badge)](LICENSE)
 
-[**⬇ Download**](https://github.com/kubaam/ambry-colonists/releases/latest) · [**📖 Wiki**](https://github.com/kubaam/ambry-colonists/wiki) · [**🇨🇿 Česky**](README.cs.md)
+[**⬇ Download**](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest) · [**📖 Wiki**](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki) · [**🇨🇿 Česky**](README.cs.md)
 
 <img src="docs/images/furniture.jpg" alt="Rebuilt furniture and job blocks" width="100%">
 
@@ -42,14 +42,14 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 
 ## 🚀 Install in 3 steps
 
-1. **Close the game and the server.** Download `AmbryColonists.zip` from the [latest release](https://github.com/kubaam/ambry-colonists/releases/latest).
+1. **Close the game and the server.** Download `AmbryColonists.zip` from the [latest release](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest).
 2. **Unzip it** so the `AmbryColonists` folder sits in `Colony Survival/gamedata/mods/`.
 3. **Optional:** run `ZAPNOUT-LEPSI-OBRAZ.cmd` inside that folder (Czech for *enable better picture*) for the sky, light, grass and sounds. Each player runs it on their own PC.
 
 That's it. Start the game and load your world: **existing worlds work**, nothing needs a new map.
 
 > [!TIP]
-> **Playing with friends?** Only the host needs steps 1–2. Joining players get the colonists, blocks, era and sounds from the server automatically. See [Multiplayer](https://github.com/kubaam/ambry-colonists/wiki/Multiplayer).
+> **Playing with friends?** Only the host needs steps 1–2. Joining players get the colonists, blocks, era and sounds from the server automatically. See [Multiplayer](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Multiplayer).
 
 > [!WARNING]
 > **Back up your world before you remove the mod.** Industrial-era blocks stop working without it. To uninstall, run `VYPNOUT-LEPSI-OBRAZ.cmd` and then delete the folder.
@@ -67,17 +67,17 @@ That's it. Start the game and load your world: **existing worlds work**, nothing
 
 ## 📚 Documentation
 
-The **[wiki](https://github.com/kubaam/ambry-colonists/wiki)** covers every system in detail:
-[Installation](https://github.com/kubaam/ambry-colonists/wiki/Installation) ·
-[Colonists & Animations](https://github.com/kubaam/ambry-colonists/wiki/Colonists-and-Animations) ·
-[Industrial Era](https://github.com/kubaam/ambry-colonists/wiki/Industrial-Era) ·
-[Working Buildings](https://github.com/kubaam/ambry-colonists/wiki/Working-Buildings) ·
-[Adaptive Crafting](https://github.com/kubaam/ambry-colonists/wiki/Adaptive-Crafting) ·
-[Colony Life](https://github.com/kubaam/ambry-colonists/wiki/Colony-Life) ·
-[Defence & AI](https://github.com/kubaam/ambry-colonists/wiki/Defence-and-AI) ·
-[Better Picture](https://github.com/kubaam/ambry-colonists/wiki/Better-Picture) ·
-[FAQ](https://github.com/kubaam/ambry-colonists/wiki/FAQ) ·
-[Building from Source](https://github.com/kubaam/ambry-colonists/wiki/Building-from-Source)
+The **[wiki](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki)** covers every system in detail:
+[Installation](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Installation) ·
+[Colonists & Animations](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Colonists-and-Animations) ·
+[Industrial Era](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Industrial-Era) ·
+[Working Buildings](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Working-Buildings) ·
+[Adaptive Crafting](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Adaptive-Crafting) ·
+[Colony Life](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Colony-Life) ·
+[Defence & AI](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Defence-and-AI) ·
+[Better Picture](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Better-Picture) ·
+[FAQ](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/FAQ) ·
+[Building from Source](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Building-from-Source)
 
 ## 🛠️ Repository layout
 
@@ -89,11 +89,11 @@ render/        Python and Blender generators for models, clips, textures and sou
 docs/images/   previews of the models
 ```
 
-Everything visible in the mod (models, animations, textures, sounds) is generated by the scripts in `render/`. See [Building from Source](https://github.com/kubaam/ambry-colonists/wiki/Building-from-Source).
+Everything visible in the mod (models, animations, textures, sounds) is generated by the scripts in `render/`. See [Building from Source](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Building-from-Source).
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.11.0**, weather, seasons you can see, feasts on demand and rush orders.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.12.0**, seasonal events, one morning message and the closest milestone.
 
 ## ⚖️ License and credits
 

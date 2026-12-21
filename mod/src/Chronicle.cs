@@ -362,6 +362,11 @@ namespace AmbryColonists
             {
                 return;
             }
+            if (Pipliz.Random.NextFloat(0f, 1f) < .35f)
+            {
+                Seasonal(group, state, people);
+                return;
+            }
             switch (Pipliz.Random.Next(0, 14))
             {
                 case 0:
@@ -434,6 +439,64 @@ namespace AmbryColonists
                 }
             }
             Tell(group, "Do skladu se dostaly krysy a sežraly jídla: " + (wanted - left) + ".", "Rats got into the stockpile. Meals eaten: " + (wanted - left) + ".");
+        }
+
+        /// <summary>Two events for each season of the Saga, picked at random.</summary>
+        private static void Seasonal(ColonyGroup group, State state, int people)
+        {
+            bool first = Pipliz.Random.Next(0, 2) == 0;
+            switch (Saga.SeasonOf(System.Math.Floor(TimeCycle.TotalHours / 24)))
+            {
+                case 0:
+                    if (first)
+                    {
+                        Give(group, "wheat," + Mathf.Clamp(people, 30, 200));
+                        Tell(group, "Jarní deště prospěly polím. Do skladu přibyla pšenice.", "Spring rain was good for the fields. Wheat was added to the stockpile.");
+                    }
+                    else
+                    {
+                        group.AddColonyPoints(15);
+                        Tell(group, "Vrátili se čápi a usadili se na komíně. Dobré znamení: +15 bodů.", "The storks are back and nest on a chimney. A good sign: +15 points.");
+                    }
+                    break;
+                case 1:
+                    if (first)
+                    {
+                        state.FeastTill = System.Math.Max(state.FeastTill, TimeCycle.TotalHours + 3);
+                        Tell(group, "Horký den: po práci se všichni koupali v řece a mají elán. 3 hodiny chodí o 15 % rychleji.", "A hot day: everybody swam in the river after work. They walk 15% faster for 3 hours.");
+                    }
+                    else
+                    {
+                        Give(group, "berry," + Mathf.Clamp(people, 30, 200));
+                        Tell(group, "V lese dozrály lesní jahody. Sběrači přinesli plné koše.", "Wild strawberries ripened in the woods. The gatherers brought full baskets.");
+                    }
+                    break;
+                case 2:
+                    if (first)
+                    {
+                        Give(group, "bread," + Mathf.Clamp(people / 3, 10, 60));
+                        Tell(group, "Pekaři upekli dožínkové chleby navíc.", "The bakers baked extra harvest bread.");
+                    }
+                    else
+                    {
+                        group.AddColonyPoints(15);
+                        Tell(group, "Děti pálily hromady listí a celá kolonie se sešla u ohně: +15 bodů.", "Children burned piles of leaves and the whole colony gathered at the fire: +15 points.");
+                    }
+                    break;
+                default:
+                    if (first)
+                    {
+                        state.FeastTill = System.Math.Max(state.FeastTill, TimeCycle.TotalHours + 3);
+                        group.AddColonyPoints(10);
+                        Tell(group, "Koulovačka na návsi! +10 bodů a 3 hodiny chodí všichni o 15 % rychleji.", "A snowball fight on the green! +10 points, and everybody walks 15% faster for 3 hours.");
+                    }
+                    else
+                    {
+                        Give(group, "leather," + Mathf.Clamp(people / 3, 10, 60));
+                        Tell(group, "Lovci stopovali zvěř ve sněhu a přinesli kůže.", "Hunters tracked game in the snow and brought back leather.");
+                    }
+                    break;
+            }
         }
 
         /// <summary>Takes up to the given number of meals from the stockpile and returns how many it took.</summary>

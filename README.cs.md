@@ -4,7 +4,7 @@
 
 **Velká úprava hry [Colony Survival](https://store.steampowered.com/app/366090/Colony_Survival/) 0.18: ručně dělaní kolonisté, skutečné pracovní animace, průmyslová éra, funkční budovy a kolonie, která si sama plánuje výrobu.**
 
-[**⬇ Stáhnout**](https://github.com/kubaam/ambry-colonists/releases/latest) · [**📖 Wiki**](https://github.com/kubaam/ambry-colonists/wiki) · [**🇬🇧 English**](README.md)
+[**⬇ Stáhnout**](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest) · [**📖 Wiki**](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki) · [**🇬🇧 English**](README.md)
 
 <img src="docs/images/furniture.jpg" alt="Nábytek a pracovní bloky" width="100%">
 
@@ -24,7 +24,7 @@
 
 ## Instalace
 
-1. Zavři hru i server. Stáhni `AmbryColonists.zip` z [posledního vydání](https://github.com/kubaam/ambry-colonists/releases/latest).
+1. Zavři hru i server. Stáhni `AmbryColonists.zip` z [posledního vydání](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest).
 2. Rozbal ho tak, aby složka `AmbryColonists` byla v `Colony Survival/gamedata/mods/`.
 3. Volitelně spusť ve složce `ZAPNOUT-LEPSI-OBRAZ.cmd`. Každý hráč u sebe.
 
@@ -41,6 +41,6 @@ Funguje i ve stávajícím světě. Než mod odinstaluješ, zazálohuj si svět:
 | Průmyslová éra | Výzkum **1. Pára** za Soustruhem |
 | Počítadlo FPS | **F3** (vpravo dole) |
 
-Podrobnosti najdeš ve [wiki](https://github.com/kubaam/ambry-colonists/wiki).
+Podrobnosti najdeš ve [wiki](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki).
 
 Licence [MIT](LICENSE). Colony Survival vytvořilo studio Pipliz. Tento neoficiální fanouškovský mod s ním nemá žádnou spojitost.

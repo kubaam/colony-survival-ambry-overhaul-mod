@@ -54,6 +54,19 @@ namespace AmbryColonists
 
         private const int HistoryLength = 6;
 
+        /// <summary>Lines of one morning, sent as a single chat message instead of a burst.</summary>
+        private sealed class News
+        {
+            public readonly List<string> Czech = new List<string>();
+            public readonly List<string> English = new List<string>();
+
+            public void Add(string czech, string english)
+            {
+                Czech.Add(czech);
+                English.Add(english);
+            }
+        }
+
         /// <summary>Writes a line into the colony's chronicle on the Saga screen: "day|czech|english", newest first.</summary>
         public static void Note(ColonyGroup group, string czech, string english)
         {
@@ -268,6 +281,7 @@ namespace AmbryColonists
         /// <summary>A new season with its gift, the best fight of last night, and a warning before a blood moon.</summary>
         private static void Morning(ColonyGroup group, State state, double day)
         {
+            News news = new News();
             if (state.NightKills > state.BestNight)
             {
                 state.BestNight = state.NightKills;
@@ -278,7 +292,7 @@ namespace AmbryColonists
                 group.AddColonyPoints(bounty);
                 Chronicle.Give(group, Chronicle.PickGift(Chronicle.TierOf(group)));
                 state.Hunts++;
-                Chronicle.Tell(group, "Noční lov splněn: " + state.NightKills + " z " + state.Hunt + " monster. Odměna: " + bounty + " bodů a dárek.",
+                news.Add("Noční lov splněn: " + state.NightKills + " z " + state.Hunt + " monster. Odměna: " + bounty + " bodů a dárek.",
                     "Night hunt done: " + state.NightKills + " of " + state.Hunt + " monsters. Reward: " + bounty + " points and a gift.");
             }
             int lastNight = state.NightKills;
@@ -286,7 +300,7 @@ namespace AmbryColonists
             state.Hunt = lastNight < 10 ? 0 : Mathf.CeilToInt(lastNight * 1.15f / 5f) * 5;
             if (state.Hunt > 0)
             {
-                Chronicle.Tell(group, "Dnešní noční lov: skolit " + state.Hunt + " monster. Odměna: " + (10 + state.Hunt / 5) + " bodů a dárek.",
+                news.Add("Dnešní noční lov: skolit " + state.Hunt + " monster. Odměna: " + (10 + state.Hunt / 5) + " bodů a dárek.",
                     "Tonight's hunt: bring down " + state.Hunt + " monsters. Reward: " + (10 + state.Hunt / 5) + " points and a gift.");
             }
             int season = SeasonOf(day);
@@ -300,38 +314,42 @@ namespace AmbryColonists
                 {
                     case 0:
                         Chronicle.Give(group, "sapling," + share / 5);
-                        Chronicle.Tell(group, "Přišlo jaro! Týden chodí všichni o 5 % rychleji a sázeči dostali sazenice.", "Spring has come! For a week everybody walks 5% faster, and the planters got saplings.");
+                        news.Add("Přišlo jaro! Týden chodí všichni o 5 % rychleji a sázeči dostali sazenice.", "Spring has come! For a week everybody walks 5% faster, and the planters got saplings.");
                         break;
                     case 1:
                         Chronicle.StartFeast(group, 12);
-                        Chronicle.Tell(group, "Léto! Kolonie slaví slunovrat: 12 hodin chodí všichni o 15 % rychleji.", "Summer! The colony celebrates midsummer: everybody walks 15% faster for 12 hours.");
+                        news.Add("Léto! Kolonie slaví slunovrat: 12 hodin chodí všichni o 15 % rychleji.", "Summer! The colony celebrates midsummer: everybody walks 15% faster for 12 hours.");
                         break;
                     case 2:
                         Chronicle.Give(group, "wheat," + share);
                         Chronicle.Give(group, "berry," + share);
                         Chronicle.Give(group, "flax," + share / 2);
-                        Chronicle.Tell(group, "Podzim! Sklizeň dožínek přinesla do skladu pšenici, bobule a len.", "Autumn! The harvest festival filled the stockpile with wheat, berries and flax.");
+                        news.Add("Podzim! Sklizeň dožínek přinesla do skladu pšenici, bobule a len.", "Autumn! The harvest festival filled the stockpile with wheat, berries and flax.");
                         break;
                     default:
                         Chronicle.Give(group, "firewood," + share / 2);
                         Chronicle.Give(group, "coalore," + share / 3);
-                        Chronicle.Tell(group, "Zima! Kolonisté nanosili dříví a uhlí. Krvavé měsíce teď dávají dvojnásobnou odměnu.", "Winter! Colonists stocked firewood and coal. Blood moons now pay double.");
+                        news.Add("Zima! Kolonisté nanosili dříví a uhlí. Krvavé měsíce teď dávají dvojnásobnou odměnu.", "Winter! Colonists stocked firewood and coal. Blood moons now pay double.");
                         break;
                 }
             }
             switch (WeatherOf(day))
             {
                 case 2:
-                    Chronicle.Tell(group, season == 3 ? "Dnes je zataženo a sněží." : "Dnes je zataženo, přijde déšť.", season == 3 ? "Overcast today, with snow." : "Overcast today, rain is coming.");
+                    news.Add(season == 3 ? "Dnes je zataženo a sněží." : "Dnes je zataženo, přijde déšť.", season == 3 ? "Overcast today, with snow." : "Overcast today, rain is coming.");
                     break;
                 case 3:
-                    Chronicle.Tell(group, "Ráno leží nad krajem hustá mlha. Do desáté se zvedne.", "A thick fog lies over the land this morning. It lifts by ten.");
+                    news.Add("Ráno leží nad krajem hustá mlha. Do desáté se zvedne.", "A thick fog lies over the land this morning. It lifts by ten.");
                     break;
             }
             if (IsMoonDay(day) && state.Moons && people >= MoonPeople)
             {
-                Chronicle.Tell(group, "Dnes v noci vyjde krvavý měsíc! Ve 21:00 přijde velká vlna navíc. Za každé monstrum je odměna, beze ztrát i trofej.",
+                news.Add("Dnes v noci vyjde krvavý měsíc! Ve 21:00 přijde velká vlna navíc. Za každé monstrum je odměna, beze ztrát i trofej.",
                     "A blood moon rises tonight! A big extra wave comes at 21:00. Every monster pays a bounty, and no losses earn a trophy.");
+            }
+            if (news.Czech.Count > 0)
+            {
+                Chronicle.Tell(group, "Ráno v kolonii: " + string.Join(" ", news.Czech.ToArray()), "Colony morning: " + string.Join(" ", news.English.ToArray()));
             }
         }
 
@@ -561,7 +579,28 @@ namespace AmbryColonists
                     rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Den " : "Day ") + parts[0], 90), Chronicle.Text(cz ? parts[1] : parts[2], 650)));
                 }
             }
+            int closest = -1;
+            float best = -1f;
+            for (int i = 0; i < Milestones.Length; i++)
+            {
+                if (state.Milestones.Contains(Milestones[i].Key))
+                {
+                    continue;
+                }
+                float share = Measure(group, state, Milestones[i].Measure, day) / (float)Milestones[i].Goal;
+                if (share > best)
+                {
+                    best = share;
+                    closest = i;
+                }
+            }
             rows.Add(Chronicle.Heading((cz ? "Milníky " : "Milestones ") + state.Milestones.Count + " / " + Milestones.Length));
+            if (closest >= 0)
+            {
+                Milestone near = Milestones[closest];
+                rows.Add(Chronicle.Row(Chronicle.Text((cz ? "Nejblíž: " + near.Czech : "Closest: " + near.English) + " (" + System.Math.Min(Measure(group, state, near.Measure, day), near.Goal) + "/" + near.Goal
+                    + (cz ? "), odměna " + near.Points + " bodů" : "), reward " + near.Points + " points"), 740)));
+            }
             for (int i = 0; i < Milestones.Length; i += 2)
             {
                 rows.Add(Chronicle.Row(Cell(group, state, i, day, cz), Cell(group, state, i + 1, day, cz)));
