@@ -240,6 +240,44 @@ def picture(key):
         m.tube((0, -.22, 0), (0, -.04, 0), .30, .40, (.80, .55, .28), 24, [(.96, .08, .025, (.88, .64, .34))]); m.tube((0, -.04, 0), (0, -.02, 0), .36, .36, (.30, .16, .42), 24)
         for k in range(16): m.ball((.30 * math.cos(k * 2.4) * (k / 16) ** .5, -.005, .30 * math.sin(k * 2.4) * (k / 16) ** .5), .042, (.26, .22, .55), 8, 5)
         for d in (-.2, 0, .2): m.box((d - .025, .015, -.33), (d + .025, .04, .33), (.90, .68, .38), .006); m.box((-.33, .035, d - .025), (.33, .06, d + .025), (.90, .68, .38), .006)
+    elif key == 'healingsalve':
+        m.tube((0, -.34, 0), (0, .02, 0), .26, .30, (.80, .74, .62), 22, [(.12, .05, .014, (.62, .50, .36)), (.9, .05, .014, (.62, .50, .36))]); m.tube((0, .02, 0), (0, .05, 0), .27, .27, (.46, .70, .34), 22); m.ball((.03, .06, .02), (.17, .07, .15), (.56, .78, .42), 14, 7)
+        m.box((-.10, -.21, .275), (.10, -.15, .30), RED, .004); m.box((-.03, -.28, .275), (.03, -.08, .30), RED, .004)
+    elif key == 'smokeherbs':
+        for k in range(15):
+            a = k * 2.4; r = .035 * k ** .5; x, z = r * math.cos(a), r * math.sin(a); m.tube((x * .8, -.40, z * .8), (x * 1.5, .10, z * 1.5), .016, .012, (.34, .44, .18), 6); m.ball((x * 2.1, .20 + .03 * (k % 3), z * 2.1), (.055, .085, .055), ((.38, .28, .52), (.46, .36, .60), (.30, .42, .20))[k % 3], 8, 5)
+        m.tube((0, -.17, 0), (0, -.08, 0), .16, .17, CREAM, 14)
+    elif key == 'barleybeer':
+        m.tube((0, -.36, 0), (0, .18, 0), .25, .23, (.60, .42, .24), 14, [(.14, .06, .012, IRON), (.84, .06, .012, IRON)]); m.ball((0, .22, 0), (.24, .10, .24), (.98, .96, .88), 16, 7)
+        for k in range(6): m.ball((.17 * math.cos(k * 1.05), .25, .17 * math.sin(k * 1.05)), .075, (.96, .93, .84), 8, 5)
+        for a, b in (((.23, .10, 0), (.40, .04, 0)), ((.40, .04, 0), (.40, -.20, 0)), ((.40, -.20, 0), (.24, -.26, 0))): m.tube(a, b, .035, .035, WOOD, 8)
+    elif key == 'berrywine':
+        glass = (.30, .10, .26); m.tube((0, -.42, 0), (0, .06, 0), .16, .16, glass, 18); m.tube((0, .06, 0), (0, .18, 0), .16, .06, glass, 18); m.tube((0, .18, 0), (0, .38, 0), .055, .05, glass, 12); m.tube((0, .38, 0), (0, .45, 0), .045, .045, (.70, .52, .34), 10); m.tube((0, -.24, 0), (0, -.04, 0), .165, .165, CREAM, 18)
+        for k in range(5): m.ball((.26 + .06 * (k % 2), -.38 + .05 * (k // 2), .04 * k - .08), .055, (.28, .20, .56), 8, 5)
+    elif key == 'clockwork':
+        m.box((-.30, -.36, -.10), (.30, -.29, .16), BRASS, .01)
+        for x, y, z, r, c in ((-.10, -.02, 0, .25, BRASS), (.22, .16, .06, .16, STEEL), (.20, -.16, .04, .11, COPPER)):
+            m.tube((x, y, z), (x, y, z + .05), r, r, c, 22); m.tube((x, y, z + .05), (x, y, z + .09), r * .22, r * .22, DARK, 10)
+            for k in range(12): a = k * math.pi / 6; m.box((x + r * math.cos(a) - .024, y + r * math.sin(a) - .024, z), (x + r * math.cos(a) + .024, y + r * math.sin(a) + .024, z + .05), c, .004)
+    elif key == 'pocketwatch':
+        gold = (.90, .70, .22); m.tube((0, -.08, -.05), (0, -.08, .04), .32, .32, gold, 28); m.tube((0, -.08, .04), (0, -.08, .05), .27, .27, (.96, .95, .90), 28); m.tube((0, .24, 0), (0, .33, 0), .05, .05, gold, 10); m.ball((0, .37, 0), .05, gold, 10, 6)
+        for k in range(12): a = k * math.pi / 6; m.box((.23 * math.cos(a) - .012, -.08 + .23 * math.sin(a) - .012, .05), (.23 * math.cos(a) + .012, -.08 + .23 * math.sin(a) + .012, .058), BLACK, .001)
+        m.tube((0, -.08, .058), (0, .09, .058), .012, .008, BLACK, 6); m.tube((0, -.08, .058), (.12, -.02, .058), .014, .010, BLACK, 6)
+    elif key == 'herbaltea':
+        m.tube((-.10, -.24, 0), (-.10, .06, 0), .15, .24, (.86, .84, .78), 22, [(.8, .04, .008, (.30, .48, .62))]); m.tube((-.10, .045, 0), (-.10, .065, 0), .22, .22, (.62, .40, .16), 22); m.tube((-.10, -.27, 0), (-.10, -.24, 0), .30, .33, (.86, .84, .78), 24)
+        m.tube((.30, -.24, .10), (.30, -.19, .10), .13, .13, (.84, .62, .34), 16); m.tube((.33, -.19, .06), (.33, -.14, .06), .12, .12, (.88, .67, .38), 16); m.ball((-.14, .08, .05), (.05, .015, .04), (.82, .30, .50), 8, 4)
+    elif key == 'barleybread':
+        m.ball((0, -.08, 0), (.44, .22, .26), (.60, .36, .15), 22, 10)
+        for x in (-.22, -.02, .18): m.box((x - .022, .09, -.13), (x + .022, .145, .13), (.90, .72, .44), .01)
+        for k in range(14): m.ball((.36 * math.cos(k * 2.4) * (k / 14) ** .5, .13 - .10 * (k / 14), .20 * math.sin(k * 2.4) * (k / 14) ** .5), (.022, .012, .014), (.93, .82, .58), 6, 4)
+    elif key == 'sandwich':
+        for y, c, h, r in ((-.24, (.80, .58, .32), .08, .36), (-.15, (.42, .62, .24), .04, .39), (-.10, (.62, .28, .20), .06, .35), (-.03, (.95, .80, .36), .025, .37), (.01, (.42, .62, .24), .035, .39), (.05, (.84, .62, .35), .10, .36)): m.box((-r, y, -r * .7), (r, y + h, r * .7), c, min(.03, h * .4))
+        m.tube((.08, .12, 0), (.08, .34, 0), .010, .010, WOOD, 6); m.ball((.08, .35, 0), .035, RED, 8, 5)
+    elif key == 'fruitcake':
+        m.tube((0, -.32, 0), (0, -.29, 0), .44, .44, WHITE, 28); m.tube((0, -.29, 0), (0, -.08, 0), .36, .36, (.74, .48, .26), 26, [(.5, .05, .008, (.97, .92, .84))]); m.tube((0, -.08, 0), (0, -.03, 0), .375, .36, (.98, .94, .88), 26)
+        m.tube((0, -.03, 0), (0, .12, 0), .23, .23, (.74, .48, .26), 22); m.tube((0, .12, 0), (0, .16, 0), .245, .23, (.98, .94, .88), 22)
+        for k in range(10): a = k * math.pi / 5; m.ball((.30 * math.cos(a), 0, .30 * math.sin(a)), .045, ((.30, .20, .56), (.80, .12, .18))[k % 2], 8, 5)
+        for k in range(6): a = k * math.pi / 3; m.ball((.15 * math.cos(a), .19, .15 * math.sin(a)), .042, ((.80, .12, .18), (.30, .20, .56))[k % 2], 8, 5)
     elif key == 'steelpipe':
         for y, z in ((-.18, -.13), (-.18, .13), (.04, 0)): m.tube((-.40, y, z), (.40, y, z), .10, .10, STEEL, 16, [(.04, .06, .018, IRON), (.96, .06, .018, IRON)]); m.tube((.424, y, z), (.427, y, z), .07, .07, BLACK, 16); m.tube((-.427, y, z), (-.424, y, z), .07, .07, BLACK, 16)
     elif key == 'steamengine':
@@ -491,7 +529,130 @@ def travelstone():
     return m
 
 
-STATIONS = {'autocrossbow': autocrossbow, 'infirmary': infirmary, 'weaponrack': weaponrack, 'toolcart': toolcart, 'travelstone': travelstone, 'signpost': signpost, 'woodpile': woodpile, 'scarecrow': scarecrow, 'marketstall': marketstall, 'trophy': trophy, 'wonderwell': wonderwell, 'wonderfountain': wonderfountain, 'wonderstatue': wonderstatue, 'wonderclock': wonderclock, 'gardenbench': gardenbench, 'flowerpot': flowerpot, 'barrel': barrel, 'streetlamp': streetlamp, 'machineshop': machineshop, 'concretemixer': concretemixer, 'electricshop': electricshop, 'chemlab': chemlab, 'armoury': armoury, 'radio': radio, 'fridge': fridge, 'television': television,
+def bakehouse():
+    m = Model(); bench(m, (.72, .54, .34), DWOOD); brick, dough = (.62, .34, .24), (.93, .85, .68)
+    m.box((-.34, TOP, .10), (.34, .16, .48), CONC, .01); m.ball((0, .16, .29), (.33, .30, .19), brick, 18, 10); m.tube((0, .40, .33), (0, .62, .33), .07, .065, brick, 12, [(.92, .05, .014, DARK)])   # domed oven, open to both sides
+    for sx in (-1, 1): m.box((sx * .24, .17, .20), (sx * .335, .32, .38), BLACK, .02); m.box((sx * .30, .17, .22), (sx * .34, .20, .36), (1.0, .52, .14), .01); m.box((sx * .325, .31, .18), (sx * .35, .35, .40), CONC, .008)
+    m.ball((-.05, .115, -.06), (.13, .05, .11), dough, 14, 7); m.tube((.24, .108, -.20), (.24, .108, .02), .026, .026, WOOD, 10)
+    for z in (-.42, -.31): m.ball((-.18, .125, z), (.12, .052, .05), (.66, .40, .18), 12, 6); m.ball((.14, .125, z), (.12, .052, .05), (.72, .46, .22), 12, 6)
+    m.ball((.05, -.22, -.18), (.17, .13, .15), CREAM, 12, 7); m.ball((-.12, -.23, .18), (.16, .12, .15), (.84, .78, .62), 12, 7)
+    return m
+
+
+def brewery():
+    m = Model(); bench(m, WOOD, DWOOD, IRON); hoop = lambda t: (t, .03, .010, BRASS)
+    m.tube((0, TOP, .24), (0, .44, .24), .20, .20, COPPER, 22, [hoop(.08), hoop(.92)]); m.tube((0, .44, .24), (0, .62, .24), .20, .05, COPPER, 22); m.tube((0, .62, .24), (0, .80, .24), .045, .04, COPPER, 12)      # copper kettle
+    for a, b in (((0, .76, .24), (0, .76, -.02)), ((0, .76, -.02), (0, .42, -.16))): m.tube(a, b, .026, .026, COPPER, 10)
+    m.tube((-.24, .28, -.30), (.24, .28, -.30), .15, .15, WOOD, 16, [(q, .035, .010, IRON) for q in (.12, .88)]); m.box((-.20, TOP, -.42), (-.13, .19, -.18), DWOOD); m.box((.13, TOP, -.42), (.20, .19, -.18), DWOOD)
+    for sx in (-1, 1): m.tube((sx * .24, .24, -.30), (sx * .31, .24, -.30), .016, .016, BRASS, 8); m.tube((sx * .20, .24, .24), (sx * .25, .24, .24), .035, .035, BRASS, 10); m.tube((sx * .33, TOP, -.12), (sx * .33, .19, -.12), .045, .04, (.72, .52, .30), 10); m.ball((sx * .33, .195, -.12), (.043, .02, .043), WHITE, 8, 5)
+    for z in (-.26, .02, .28): m.ball((0, -.24, z), (.17, .11, .12), (.80, .66, .36), 10, 6)
+    return m
+
+
+def herbalisttable():
+    m = Model(); bench(m, (.60, .46, .30), GREEN)
+    for z in (-.45, .45): m.box((-.03, TOP, z - .025), (.03, .72, z + .025), DWOOD)
+    m.tube((0, .69, -.46), (0, .69, .46), .022, .022, WOOD, 8)
+    for k in range(7):                                                                                                                   # herbs hung to dry
+        z = -.36 + .12 * k; c = ((.34, .48, .20), (.52, .34, .60), (.78, .30, .46), (.44, .54, .24))[k % 4]; m.tube((0, .67, z), (0, .60, z), .014, .022, CREAM, 6); m.tube((0, .61, z), (0, .44, z), .022, .058, (.32, .42, .18), 8); m.ball((0, .43, z), (.062, .05, .058), c, 9, 6)
+    m.tube((-.08, TOP, .02), (-.08, .19, .02), .06, .10, (.70, .68, .64), 16); m.tube((-.08, .16, .02), (.03, .33, -.02), .022, .016, (.82, .80, .76), 8)
+    for x, z, c in ((.28, -.36, (.46, .70, .34)), (.28, -.22, (.82, .62, .24)), (-.28, .36, (.36, .52, .70)), (-.28, .22, (.70, .34, .40))): m.tube((x, TOP, z), (x, .22, z), .05, .05, c, 12); m.tube((x, .22, z), (x, .25, z), .04, .04, (.66, .50, .32), 10)
+    m.tube((.12, TOP, .30), (.12, .15, .30), .08, .13, (.62, .42, .26), 16); m.ball((.12, .16, .30), (.11, .03, .11), (.36, .54, .22), 12, 5); m.box((-.12, -.33, -.32), (.16, -.14, .02), WOOD); m.tube((0, -.33, .22), (0, -.10, .22), .12, .15, (.64, .44, .28), 14)
+    return m
+
+
+def clockface(m, x, y, z, r, sg):
+    m.tube((x, y, z), (x + sg * .012, y, z), r, r, BRASS, 22); m.tube((x + sg * .012, y, z), (x + sg * .018, y, z), r * .86, r * .86, (.96, .94, .87), 22)
+    for k in range(12): a = k * math.pi / 6; m.box((x + sg * .018, y + r * .72 * math.sin(a) - r * .04, z + r * .72 * math.cos(a) - r * .04), (x + sg * .023, y + r * .72 * math.sin(a) + r * .04, z + r * .72 * math.cos(a) + r * .04), BLACK, .001)
+    m.tube((x + sg * .022, y, z), (x + sg * .022, y + r * .60, z + r * .10), r * .045, r * .03, BLACK, 6); m.tube((x + sg * .022, y, z), (x + sg * .022, y + r * .12, z - r * .42), r * .055, r * .04, BLACK, 6)
+
+
+def clockbench():
+    m = Model(); bench(m, DWOOD, (.40, .27, .16)); m.box((-.07, TOP, .10), (.07, .56, .46), WOOD, .012); m.box((-.09, .55, .08), (.09, .59, .48), DWOOD, .008); m.tube((0, .59, .28), (0, .70, .28), .10, .02, DWOOD, 4)
+    for sg in (-1, 1): clockface(m, sg * .07, .41, .28, .115, sg); m.box((sg * .07, .13, .18), (sg * .078, .27, .38), (.30, .20, .12), .003); m.tube((sg * .082, .27, .28), (sg * .082, .19, .28), .006, .006, BRASS, 6); m.tube((sg * .078, .18, .28), (sg * .088, .18, .28), .030, .030, BRASS, 14)
+    m.box((-.20, TOP, -.20), (.20, TOP + .012, .06), GREEN, .003)
+    for x, z, r, c in ((-.10, -.10, .07, BRASS), (.03, -.02, .05, STEEL), (.12, -.13, .04, COPPER)):
+        m.tube((x, TOP + .012, z), (x, TOP + .026, z), r, r, c, 16); m.tube((x, TOP + .026, z), (x, TOP + .04, z), r * .25, r * .25, DARK, 8)
+        for k in range(10): a = k * math.pi / 5; m.box((x + r * math.cos(a) - .008, TOP + .012, z + r * math.sin(a) - .008), (x + r * math.cos(a) + .008, TOP + .026, z + r * math.sin(a) + .008), c, .002)
+    m.tube((0, TOP, -.38), (0, TOP + .02, -.38), .09, .09, IRON, 14); m.tube((0, TOP + .02, -.38), (0, .36, -.38), .012, .012, BRASS, 8); m.tube((0, .36, -.38), (0, .40, -.24), .012, .012, BRASS, 8); m.tube((0, .40, -.24), (0, .33, -.21), .03, .09, BRASS, 14)
+    for z in (-.30, 0, .30): m.box((-.16, -.33, z - .10), (.16, -.20, z + .10), WOOD, .01); m.tube((.16, -.26, z), (.18, -.26, z), .014, .014, BRASS, 8); m.tube((-.18, -.26, z), (-.16, -.26, z), .014, .014, BRASS, 8)
+    return m
+
+
+def ballista():
+    m = Model()
+    for x in (-.30, .30): m.tube((x, -.5, -.30), (x * .2, -.04, 0), .045, .045, DWOOD, 8); m.tube((x, -.5, .30), (x * .2, -.04, 0), .045, .045, DWOOD, 8)
+    m.box((-.32, -.42, -.03), (.32, -.36, .03), WOOD); m.tube((0, -.08, 0), (0, .04, 0), .16, .16, IRON, 18, [(.5, .03, .014, BRASS)]); m.box((-.46, .05, -.07), (.46, .15, .07), WOOD, .014); m.box((-.44, .15, -.022), (.46, .165, .022), STEEL, .003)
+    for sg in (-1, 1):
+        m.box((.20, -.02, sg * .10), (.32, .32, sg * .20), DWOOD, .012); m.tube((.26, -.04, sg * .15), (.26, .34, sg * .15), .040, .040, (.82, .72, .52), 12, [(.04, .04, .014, IRON), (.96, .04, .014, IRON)])          # twisted rope springs
+        m.tube((.26, .16, sg * .15), (.10, .165, sg * .46), .034, .022, WOOD, 8); m.tube((.10, .165, sg * .455), (-.24, .18, 0), .008, .008, CREAM, 5); m.tube((-.32, .10, sg * .07), (-.32, .10, sg * .15), .10, .10, BRASS, 16)
+        for k in range(8): a = k * math.pi / 4; m.box((-.32 + .10 * math.cos(a) - .014, .10 + .10 * math.sin(a) - .014, sg * .115), (-.32 + .10 * math.cos(a) + .014, .10 + .10 * math.sin(a) + .014, sg * .15), BRASS, .003)
+    m.box((.20, .32, -.21), (.32, .37, .21), IRON, .01); m.tube((-.24, .185, 0), (.46, .185, 0), .016, .016, WOOD, 8); m.tube((.46, .185, 0), (.58, .185, 0), .036, .002, STEEL, 8)
+    for a in (0, 2.094, 4.189): m.box((-.24, .185 + .035 * math.cos(a) - .012, .035 * math.sin(a) - .012), (-.12, .185 + .035 * math.cos(a) + .012, .035 * math.sin(a) + .012), RED, .002)
+    return m
+
+
+def teslacoil():
+    m = Model(); m.box((-.30, -.5, -.30), (.30, -.38, .30), DARK, .02); m.box((-.24, -.38, -.24), (.24, -.22, .24), STEEL, .015)
+    for sg in (-1, 1): m.box((sg * .24, -.34, -.08), (sg * .252, -.26, .08), YELLOW, .002)
+    for x in (-.20, .20):
+        for z in (-.20, .20): m.tube((x, -.22, z), (x, -.10, z), .035, .025, CREAM, 10, [(.3, .02, .012, CREAM), (.7, .02, .012, CREAM)])
+    m.tube((0, -.22, 0), (0, -.14, 0), .19, .19, COPPER, 24, [(q, .012, .012, COPPER) for q in (.15, .5, .85)]); m.coil((0, -.12, 0), (0, .48, 0), .095, 16, COPPER); m.tube((0, .48, 0), (0, .56, 0), .05, .04, CREAM, 12)
+    for k in range(16):                                                                                                                  # the ring on top
+        a, b = k * math.pi / 8, (k + 1) * math.pi / 8; m.tube((.20 * math.cos(a), .62, .20 * math.sin(a)), (.20 * math.cos(b), .62, .20 * math.sin(b)), .07, .07, STEEL, 10)
+    m.tube((0, .57, 0), (0, .66, 0), .16, .16, STEEL, 18); m.ball((0, .74, 0), .065, (.72, .88, 1.0), 12, 8)
+    for q in ([(.24, .66, .06), (.32, .74, .10), (.30, .80, .16), (.40, .88, .18)], [(-.22, .66, -.10), (-.30, .76, -.12), (-.27, .82, -.20), (-.36, .92, -.24)]):
+        for a, b in zip(q, q[1:]): m.tube(a, b, .010, .006, (.70, .88, 1.0), 5)
+    return m
+
+
+def smokebrazier():
+    m = Model()
+    for k in range(3): a = k * 2.094; m.tube((.24 * math.cos(a), -.5, .24 * math.sin(a)), (.13 * math.cos(a), -.10, .13 * math.sin(a)), .020, .020, IRON, 8)
+    m.tube((0, -.34, 0), (0, -.32, 0), .17, .17, IRON, 16); m.tube((0, -.14, 0), (0, .04, 0), .12, .24, (.30, .30, .32), 18, [(.96, .05, .014, IRON)])
+    for k in range(9): a = k * 2.4; r = .062 * k ** .5; m.ball((r * math.cos(a), .05, r * math.sin(a)), .048, ((.95, .42, .10), (.18, .15, .13), (1.0, .66, .20))[k % 3], 7, 5)
+    for k in range(5): a = k * 1.26 + .5; m.tube((.12 * math.cos(a), .06, .12 * math.sin(a)), (.05 * math.cos(a + 1), .22, .05 * math.sin(a + 1)), .016, .010, (.36, .46, .22), 6)
+    for y, r, c, dx in ((.24, .065, .50, .01), (.35, .085, .58, .05), (.48, .105, .66, .02), (.63, .12, .74, .09)): m.ball((dx, y, dx * .6 - .02), (r, r * .8, r), (c, c, c * 1.03), 10, 7)
+    return m
+
+
+def tavern():
+    m = Model(); m.box((-.30, -.5, -.48), (.30, .02, .48), DWOOD, .012); m.box((-.36, .02, -.5), (.36, .08, .5), WOOD, .012)
+    for sg in (-1, 1):
+        for z in (-.32, 0, .32): m.box((sg * .30, -.40, z - .13), (sg * .312, -.08, z + .13), WOOD, .006)
+        m.tube((sg * .27, .08, sg * .44), (sg * .27, .92, sg * .44), .028, .028, DWOOD, 8); m.tube((-sg * .27, .08, sg * .44), (-sg * .27, .92, sg * .44), .028, .028, DWOOD, 8)
+    for k in range(5): z = -.4 + .2 * k; c = ((.66, .16, .14), CREAM)[k % 2]; m.box((-.42, .92, z - .1), (0, .97, z + .1), c, .008); m.box((0, .92, z - .1), (.42, .97, z + .1), c, .008); m.box((-.44, .84, z - .09), (-.415, .95, z + .09), c, .006); m.box((.415, .84, z - .09), (.44, .95, z + .09), c, .006)
+    for z in (-.26, .26):
+        m.tube((-.17, .25, z), (.17, .25, z), .135, .135, WOOD, 16, [(q, .03, .010, IRON) for q in (.12, .88)]); m.box((-.12, .08, z - .12), (.12, .15, z + .12), DWOOD, .01)
+        for sg in (-1, 1): m.tube((sg * .17, .20, z), (sg * .23, .20, z), .015, .015, BRASS, 8)
+    for x, z in ((.26, .02), (.24, -.09), (-.26, -.02), (-.24, .10)): m.tube((x, .08, z), (x, .18, z), .042, .038, (.72, .52, .30), 10); m.ball((x, .185, z), (.041, .022, .041), WHITE, 8, 5)
+    m.tube((0, .92, 0), (0, .80, 0), .008, .008, IRON, 6); m.box((-.05, .66, -.05), (.05, .80, .05), GLOW, .01); m.box((-.06, .79, -.06), (.06, .82, .06), DARK, .006)
+    return m
+
+
+def noticeboard():
+    m = Model(); cork = (.70, .52, .32)
+    for z in (-.40, .40): m.box((-.035, -.5, z - .035), (.035, .52, z + .035), DWOOD, .008)
+    m.box((-.025, -.14, -.40), (.025, .42, .40), cork, .004)
+    for y in (-.17, .40): m.box((-.045, y, -.44), (.045, y + .05, .44), WOOD, .008)
+    m.box((-.15, .50, -.50), (0, .54, .50), DWOOD, .008); m.box((0, .50, -.50), (.15, .54, .50), DWOOD, .008); m.box((-.05, .54, -.50), (.05, .57, .50), DWOOD, .008)
+    for sg in (-1, 1):
+        for y, z, h, w, c in ((.12, -.24, .20, .15, CREAM), (.20, .02, .15, .19, (.95, .92, .82)), (.08, .26, .24, .16, CREAM), (-.09, -.08, .13, .22, (.96, .86, .60)), (-.10, -.30, .16, .12, (.90, .88, .80))):
+            m.box((sg * .026, y, z - w / 2), (sg * .031, y + h, z + w / 2), c, .001); m.ball((sg * .034, y + h - .02, z), .014, RED, 7, 5)
+            for k in range(3): m.box((sg * .031, y + h - .055 - .03 * k, z - w * .36), (sg * .033, y + h - .047 - .03 * k, z + w * (.36 - .12 * (k == 2))), (.30, .26, .22), .0005)
+    return m
+
+
+def grandclock():
+    m = Model(); case = (.42, .24, .13); m.box((-.17, -.5, -.23), (.17, -.38, .23), DWOOD, .012); m.box((-.12, -.38, -.17), (.12, .36, .17), case, .012); m.box((-.15, .36, -.21), (.15, .80, .21), case, .014); m.box((-.17, .80, -.24), (.17, .85, .24), DWOOD, .010)
+    m.tube((0, .85, -.10), (0, .97, 0), .035, .03, DWOOD, 8); m.tube((0, .85, .10), (0, .97, 0), .035, .03, DWOOD, 8); m.ball((0, .98, 0), .045, BRASS, 10, 7)
+    for sg in (-1, 1):
+        clockface(m, sg * .15, .58, 0, .165, sg); m.box((sg * .12, -.28, -.11), (sg * .127, .28, .11), (.16, .12, .10), .004); m.tube((sg * .132, .28, 0), (sg * .132, -.08, .03), .007, .007, BRASS, 6); m.tube((sg * .127, -.12, .033), (sg * .142, -.12, .033), .055, .055, BRASS, 18)
+        for z in (-.07, .08): m.tube((sg * .134, .28, z), (sg * .134, .06, z), .004, .004, BRASS, 5); m.tube((sg * .134, .06, z), (sg * .134, -.04, z), .018, .018, BRASS, 8)
+    return m
+
+
+STATIONS = {'bakehouse': bakehouse, 'brewery': brewery, 'herbalisttable': herbalisttable, 'clockbench': clockbench, 'ballista': ballista, 'teslacoil': teslacoil, 'smokebrazier': smokebrazier, 'tavern': tavern, 'noticeboard': noticeboard, 'grandclock': grandclock, 'autocrossbow': autocrossbow, 'infirmary': infirmary, 'weaponrack': weaponrack, 'toolcart': toolcart, 'travelstone': travelstone, 'signpost': signpost, 'woodpile': woodpile, 'scarecrow': scarecrow, 'marketstall': marketstall, 'trophy': trophy, 'wonderwell': wonderwell, 'wonderfountain': wonderfountain, 'wonderstatue': wonderstatue, 'wonderclock': wonderclock, 'gardenbench': gardenbench, 'flowerpot': flowerpot, 'barrel': barrel, 'streetlamp': streetlamp, 'machineshop': machineshop, 'concretemixer': concretemixer, 'electricshop': electricshop, 'chemlab': chemlab, 'armoury': armoury, 'radio': radio, 'fridge': fridge, 'television': television,
             'rifleman': lambda: post(False), 'gunner': lambda: post(True)}
 
 

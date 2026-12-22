@@ -24,7 +24,8 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 - 🧑‍🌾 **Every job looks different.** Male and female colonists with their own faces, hats, aprons and tools. You see who is the cook, the smith or the guard at a glance.
 - 🔨 **They really work.** Clips for chopping, hammering, harvesting, planting, cooking and shooting. Feet stay planted, nobody slides across the floor.
 - 🏭 **An industrial era in your existing world.** Thirteen numbered research steps from steam to the World Fair: concrete, electricity, chemistry, rifles, machine guns, power tools and appliances.
-- 🛡️ **Buildings that do something.** An automatic crossbow, an infirmary, a weapon rack, a tool cart, a scarecrow, market stalls and travel stones.
+- 🥖 **Crafts and techniques.** A Baker, a Brewer, a Herbalist and a Clockmaker long before the first steam engine, and six permanent techniques to research.
+- 🛡️ **Buildings that do something.** An automatic crossbow, a ballista, a Tesla coil, a smoke brazier, a tavern, an infirmary, a weapon rack, a tool cart, a scarecrow, market stalls and travel stones.
 - 🧠 **A smarter colony.** Crafting follows what the colony actually lacks. Guards shoot whatever threatens the banner first. An alarm warns you, and a morning advisor tells you what to fix.
 - 📜 **Something to do every day.** Orders, caravans, random events, opt-in night challenges and four wonders to build.
 - 📖 **A story from start to finish.** Eight chapters lead you from the first camp through bronze, iron, gunpowder and steel to the industrial World Fair.
@@ -40,6 +41,8 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 | **Furniture and job blocks** rebuilt in detail | **Crops and trees** in every growth stage |
 | <img src="docs/images/buildings_icons.png" alt="Functional buildings"> | <img src="docs/images/content_icons.png" alt="Meals, decorations and wonders"> |
 | **Working buildings**: crossbow, infirmary, rack, cart, stone | **New meals, decorations and the four wonders** |
+
+<img src="docs/images/crafts.jpg" alt="Baker, Brewer, Herbalist and Clockmaker with their workshops, goods and new blocks" width="100%">
 
 ## 🚀 Install in 3 steps
 
@@ -63,6 +66,7 @@ That's it. Start the game and load your world: **existing worlds work**, nothing
 | Orders, caravans, wonders, night forecast, challenges | Inventory → Colony → **Colony Life** |
 | Title, milestones, seasons, blood moon, expeditions | Inventory → Colony → **Colony Saga** |
 | Working buildings and travel stones | Inventory → Colony → **Buildings**, or right-click a stone |
+| Crafts and techniques | Research **Crafts 1. Baking** after Bread and Chicken Meals; techniques start after Archery |
 | The industrial era | Research **1. Steam** after the Lathe, then follow the numbers |
 | FPS counter | **F3** (bottom right, needs the picture add-on) |
 
@@ -94,7 +98,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.14.0**, endless legends after the story.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.15.0**, four new professions, new defences and permanent techniques.
 
 ## ⚖️ License and credits
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.15.0
+- **Four new professions** with their own outfits, tools and work animations: Baker, Brewer, Herbalist and Clockmaker. They come before the industrial age, in a research line called Crafts 1 to 5.
+- **New goods:** barley loaf, sandwich, fruit cake (7 points, the best meal in the game), herbal tea, beer, wine, healing salve, smoke herbs, clockwork and pocket watches. The merchant buys beer, wine and watches.
+- **New working buildings:** the Ballista (26 blocks, also hits zombies next to the target), the Tesla Coil (lightning at up to four zombies), the Smoke Brazier (zombies walk 40% slower), the Tavern (beer for points every evening and a quicker step until morning) and the Notice Board (opens Colony Life with a right-click).
+- **Healing salve:** a badly wounded colonist takes one from the stockpile and heals at once.
+- **Six permanent techniques** to research: Night Drill, Thrifty Workshop, Crop Rotation, Field Medicine, Careful Aim and Merchants' Guild.
+- **New blocks:** polished marble, blue mosaic, herringbone parquet, terracotta tiles and a grandfather clock.
+- Three new quests lead through the crafts. The night forecast and the uncovered banner warning count the new weapons.
+
 ## 1.14.0
 - **Legends:** after the World Fair the story goes on without end. Each legend asks for 50 more colonists, two more blood moons without losses and 3,000 more fallen monsters, and pays 250 points and a gift.
 - The Colony Saga window is shorter and scrolls, so it fits on smaller screens.

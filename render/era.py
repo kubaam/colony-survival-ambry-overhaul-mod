@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 P = 'ambry'                                                    # prefix of every new block, item, recipe and research
 TAB = 'ambryera'                                               # own tab in the stockpile
+CRAFTTAB = 'ambrycrafts'                                       # tab of the crafts that come before the industrial age
 
 # key: (Czech, English, what it is for CZ, EN)
 ITEMS = {
@@ -22,6 +23,12 @@ ITEMS = {
     'rifleammo': ('Puškové náboje', 'Rifle Rounds', 'Střelivo Střelců i Kulometčíků. Vyrábí Zbrojíř.', 'Ammunition of Riflemen and Machine Gunners. Made by the Armourer.'),
     'rifle': ('Opakovací puška', 'Repeating Rifle', 'Výzbroj Střelce; můžeš s ní střílet i ty. Vyrábí Zbrojíř.', 'Weapon of the Rifleman; you can fire it too. Made by the Armourer.'),
     'machinegun': ('Kulomet', 'Machine Gun', 'Výzbroj Kulometčíka. Vyrábí Zbrojíř.', 'Weapon of the Machine Gunner. Made by the Armourer.'),
+    'healingsalve': ('Hojivá mast', 'Healing Salve', 'Těžce zraněný kolonista si ji sám vezme ze skladu a hned se uzdraví. Vyrábí Bylinkář.', 'A badly wounded colonist takes it from the stockpile and heals at once. Made by the Herbalist.'),
+    'smokeherbs': ('Kouřové byliny', 'Smoke Herbs', 'Palivo Kouřového koše, který zpomaluje zombie. Vyrábí Bylinkář.', 'Fuel of the Smoke Brazier that slows zombies. Made by the Herbalist.'),
+    'barleybeer': ('Ječné pivo', 'Barley Beer', 'Hospoda ho večer nalévá za body, kupec ho vykoupí. Vyrábí Sládek.', 'The Tavern serves it for points every evening; the merchant buys it. Made by the Brewer.'),
+    'berrywine': ('Borůvkové víno', 'Berry Wine', 'Zboží pro kupce. Vyrábí Sládek z bobulí.', 'Goods for the merchant. Made by the Brewer from berries.'),
+    'clockwork': ('Hodinový strojek', 'Clockwork', 'Díl do balisty, hodinek a stojacích hodin. Vyrábí Hodinář.', 'Part of the ballista, watches and grandfather clocks. Made by the Clockmaker.'),
+    'pocketwatch': ('Kapesní hodinky', 'Pocket Watch', 'Drahé zboží pro kupce. Vyrábí Hodinář.', 'Valuable goods for the merchant. Made by the Clockmaker.'),
     'powertools': ('Elektrické nářadí', 'Power Tools', 'Nejrychlejší nářadí: 2× rychlejší než ocelové. Kolonisté si ho berou sami. Vyrábí Elektrikář.', 'The fastest tools: twice the speed of steel. Colonists take them on their own. Made by the Electrician.'),
 }
 # key: (Czech, English, use CZ, use EN)
@@ -31,12 +38,20 @@ MEALS = {                                                      # ... and the foo
     'fishstew': ('Rybí guláš', 'Fish Stew', 'Syté jídlo z ryb a zelí. Vaří Kuchař.', 'Filling food of fish and cabbage. Made by the Cook.', 4),
     'meatpie': ('Masový koláč', 'Meat Pie', 'Vydatné jídlo z masa, mouky a zelí. Peče Kuchař.', 'Hearty food of meat, flour and cabbage. Baked by the Cook.', 6),
     'berrypie': ('Borůvkový koláč', 'Berry Pie', 'Sladké jídlo z mouky a bobulí. Peče Kuchař.', 'Sweet food of flour and berries. Baked by the Cook.', 5),
+    'herbaltea': ('Bylinkový čaj se sušenkou', 'Herbal Tea and Biscuit', 'Lehké jídlo z topolovky a mouky. Připravuje Bylinkář.', 'Light food of hollyhock and flour. Made by the Herbalist.', 3),
+    'barleybread': ('Ječný bochník', 'Barley Loaf', 'Vydatný chléb z ječmene. Peče Pekař.', 'Filling bread of barley. Baked by the Baker.', 4),
+    'sandwich': ('Obložený chléb', 'Sandwich', 'Chléb s masem a zelím. Připravuje Pekař.', 'Bread with meat and cabbage. Made by the Baker.', 6),
+    'fruitcake': ('Ovocný dort', 'Fruit Cake', 'Nejlepší jídlo v kolonii. Peče Pekař z mouky a bobulí.', 'The best food in the colony. Baked by the Baker from flour and berries.', 7),
 }
 HOME = {                                                       # full blocks
     'cobbleroad': ('Dlážděná cesta', 'Cobbled Road', 'Kolonisté po ní chodí rychleji. Vyrábí Kameník ze sutě.', 'Colonists walk faster on it. Made by the Stonemason from rubble.'),
     'timberframe': ('Hrázděná stěna', 'Timber Frame', 'Světlá stěna s trámy na domky. Vyrábí Dřevorubec.', 'Pale wall with beams for houses. Made by the Woodcutter.'),
     'checkerfloor': ('Šachovnicová podlaha', 'Checkered Floor', 'Podlaha do síní a obchodů. Vyrábí Kameník.', 'Floor for halls and shops. Made by the Stonemason.'),
     'carpetred': ('Červený koberec', 'Red Carpet', 'Blok s kobercem, chodí se po něm rychleji. Vyrábí Krejčí.', 'Carpeted block, colonists walk faster on it. Made by the Tailor.'),
+    'marble': ('Leštěný mramor', 'Polished Marble', 'Světlé žilkované desky do síní. Vyrábí Kameník.', 'Pale veined slabs for halls. Made by the Stonemason.'),
+    'mosaicblue': ('Modrá mozaika', 'Blue Mosaic', 'Zdobná dlažba s hvězdou. Vyrábí Kameník.', 'Ornamental tiles with a star. Made by the Stonemason.'),
+    'herringbone': ('Parkety', 'Herringbone Parquet', 'Dřevěná podlaha se vzorem rybí kosti. Vyrábí Dřevorubec.', 'Wooden floor in a herringbone pattern. Made by the Woodcutter.'),
+    'terracotta': ('Terakota', 'Terracotta Tiles', 'Teplá pálená dlažba. Vyrábí Hrnčíř.', 'Warm fired tiles. Made by the Potter.'),
     'hedge': ('Živý plot', 'Hedge', 'Hustý zelený plot do zahrad a k cestám. Vyrábí Kompostář.', 'Dense green fence for gardens and roads. Made by the Composter.'),
 }
 DECOR = {
@@ -48,6 +63,12 @@ DECOR = {
     'weaponrack': ('Stojan na zbraně', 'Weapon Rack', 'Stráže do 6 bloků dávají o 25 % větší zranění. Vyrábí Kovotepec mědi.', 'Guards within 6 blocks deal 25% more damage. Made by the Coppersmith.'),
     'toolcart': ('Nářaďový vozík', 'Tool Cart', 'Dílny do 6 bloků mají 15% šanci na kus navíc. Vyrábí Kovotepec mědi.', 'Workshops within 6 blocks have a 15% chance of an extra product. Made by the Coppersmith.'),
     'travelstone': ('Cestovní kámen', 'Travel Stone', 'Postav aspoň dva. Pravým klikem na jeden se přesuneš k jinému. Vyrábí Kameník.', 'Place at least two. Right-click one to travel to another. Made by the Stonemason.'),
+    'ballista': ('Balista', 'Ballista', 'Těžká zbraň bez obsluhy: 26 bloků, zasáhne i zombie vedle cíle. Bere šipky do kuše. Vyrábí Hodinář.', 'Heavy weapon without a crew: 26 blocks, also hits zombies next to the target. Takes crossbow bolts. Made by the Clockmaker.'),
+    'teslacoil': ('Teslova cívka', 'Tesla Coil', 'Blesk zasáhne až 4 zombie do 14 bloků. Jedna baterie vydrží 20 výbojů. Vyrábí Elektrikář.', 'Lightning hits up to 4 zombies within 14 blocks. One battery lasts 20 discharges. Made by the Electrician.'),
+    'smokebrazier': ('Kouřový koš', 'Smoke Brazier', 'Zombie do 9 bloků jdou o 40 % pomaleji. Pálí kouřové byliny, jen když je koho brzdit. Vyrábí Bylinkář.', 'Zombies within 9 blocks walk 40% slower. Burns smoke herbs only while there is somebody to slow. Made by the Herbalist.'),
+    'tavern': ('Hospoda', 'Tavern', 'V 18 hodin nalije pivo každému desátému kolonistovi: 3 body za pivo a do rána rychlejší krok. Vyrábí Stavitel dílen.', 'At 18:00 it serves beer to every tenth colonist: 3 points a beer and a quicker step until morning. Made by the Job Block Crafter.'),
+    'noticeboard': ('Vývěska', 'Notice Board', 'Pravým klikem otevřeš zakázky, karavany a výzvy bez inventáře. Vyrábí Stavitel dílen.', 'Right-click it for orders, caravans and challenges without the inventory. Made by the Job Block Crafter.'),
+    'grandclock': ('Stojací hodiny', 'Grandfather Clock', 'Ozdoba do síně. Vyrábí Hodinář.', 'For the hall. Made by the Clockmaker.'),
     'signpost': ('Rozcestník', 'Signpost', 'Ozdoba ke křižovatkám. Vyrábí Dřevorubec.', 'For crossroads. Made by the Woodcutter.'),
     'woodpile': ('Hranice dřeva', 'Wood Pile', 'Ozdoba ke kamnům a chalupám. Vyrábí Dřevorubec.', 'For stoves and cottages. Made by the Woodcutter.'),
     'scarecrow': ('Strašák', 'Scarecrow', 'Pole do 10 bloků dají při sklizni o 20 % víc. Vyrábí Krejčí.', 'Fields within 10 blocks yield 20% more. Made by the Tailor.'),
@@ -70,12 +91,17 @@ BLOCKS = {
 }
 # workstations: key: (block CZ, EN, job CZ, EN, use CZ, EN)
 SHOPS = {
+    'bakehouse': ('Pekárna', 'Bakehouse', 'Pekař', 'Baker', 'baker', 'Pracoviště Pekaře: ječný chléb, obložené chleby, ovocné dorty.', 'Workplace of the Baker: barley loaves, sandwiches, fruit cakes.'),
+    'brewery': ('Pivovar', 'Brewery', 'Sládek', 'Brewer', 'brewer', 'Pracoviště Sládka: pivo a víno.', 'Workplace of the Brewer: beer and wine.'),
+    'herbalisttable': ('Bylinkárna', "Herbalist's Table", 'Bylinkář', 'Herbalist', 'herbalist', 'Pracoviště Bylinkáře: hojivá mast, čaj, kouřové byliny.', 'Workplace of the Herbalist: healing salve, tea, smoke herbs.'),
+    'clockbench': ('Hodinářský stůl', "Clockmaker's Bench", 'Hodinář', 'Clockmaker', 'clockmaker', 'Pracoviště Hodináře: strojky, hodinky, balista.', 'Workplace of the Clockmaker: clockwork, watches, the ballista.'),
     'machineshop': ('Strojírna', 'Machine Shop', 'Strojník', 'Machinist', 'machinist', 'Pracoviště Strojníka: trubky, parní stroje, ocelové pláty.', 'Workplace of the Machinist: pipes, steam engines, steel plates.'),
     'concretemixer': ('Betonárka', 'Concrete Mixer', 'Betonář', 'Concrete Worker', 'concreteworker', 'Pracoviště Betonáře: cement, beton, asfalt, obklady.', 'Workplace of the Concrete Worker: cement, concrete, asphalt, tiles.'),
     'electricshop': ('Elektrodílna', 'Electric Workshop', 'Elektrikář', 'Electrician', 'electrician', 'Pracoviště Elektrikáře: dráty, žárovky, motory, baterie, nářadí, spotřebiče.', 'Workplace of the Electrician: wires, bulbs, motors, batteries, tools, appliances.'),
     'chemlab': ('Chemická laboratoř', 'Chemical Laboratory', 'Chemik', 'Chemist', 'chemist', 'Pracoviště Chemika: plasty.', 'Workplace of the Chemist: plastics.'),
     'armoury': ('Zbrojovka', 'Arms Factory', 'Zbrojíř', 'Armourer', 'armourer', 'Pracoviště Zbrojíře: pušky, kulomety, náboje a stanoviště stráží.', 'Workplace of the Armourer: rifles, machine guns, rounds and guard posts.'),
 }
+CRAFTS = {'bakehouse', 'brewery', 'herbalisttable', 'clockbench', 'healingsalve', 'smokeherbs', 'barleybeer', 'berrywine', 'clockwork', 'pocketwatch'}     # shown in CRAFTTAB
 # furniture: rotatable things to place and to sell
 GOODS = {
     'radio': ('Rádio', 'Radio', 'Ozdoba do domu, kupec ho vykoupí za body. Vyrábí Elektrikář.', 'Furniture; the merchant buys it for points. Made by the Electrician.'),
@@ -106,6 +132,21 @@ for i in range(1, FAIRS + 1):
     SCIENCE.append((f'fair{i}', f'{8 + i}. Světová výstava {i}', f'{8 + i}. World Fair {i}', f'Kupec zaplatí za spotřebiče o {i * 20} % víc než na začátku.', f'The merchant pays {i * 20} % more for appliances than at the start.',
                     50000 + 25000 * i, {'chestresource': 150 * i, 'chestluxury': 50 * i, P + 'radio': 20 * i, P + 'television': 10 * i}, ['appliances' if i == 1 else f'fair{i - 1}'], 'television'))
 
+# Crafts and techniques: older than steam and independent of it, only the Tesla Coil needs both lines.
+SCIENCE += [
+    ('baking', 'Řemesla 1. Pekařství', 'Crafts 1. Baking', 'Odemkne Pekárnu a tři nová jídla včetně ovocného dortu za 7 bodů.', 'Unlocks the Bakehouse and three new meals, among them the fruit cake worth 7 points.', 500, {'bread': 15, 'barley': 60}, ['pipliz.bread', 'pipliz.chickenmeal'], 'fruitcake'),
+    ('brewing', 'Řemesla 2. Pivovarnictví', 'Crafts 2. Brewing', 'Odemkne Pivovar, pivo, víno a Hospodu.', 'Unlocks the Brewery, beer, wine and the Tavern.', 1000, {'barley': 150, 'potempty': 15, 'copperingot': 30}, ['baking'], 'barleybeer'),
+    ('herbalism', 'Řemesla 3. Bylinkářství', 'Crafts 3. Herbalism', 'Odemkne Bylinkárnu, hojivou mast, čaj a Kouřový koš proti zombie.', "Unlocks the Herbalist's Table, healing salve, tea and the Smoke Brazier against zombies.", 2500, {'alkanet': 25, 'hollyhock': 25, 'linen': 15}, ['brewing', 'pipliz.dyeing'], 'healingsalve'),
+    ('clockmaking', 'Řemesla 4. Hodinářství', 'Crafts 4. Clockmaking', 'Odemkne Hodinářský stůl, strojky, hodinky a Balistu.', "Unlocks the Clockmaker's Bench, clockwork, watches and the Ballista.", 5000, {'brassparts': 30, 'glasspiece': 15, 'goldingot': 10}, ['herbalism', 'pipliz.brass', 'pipliz.glassblower', 'pipliz.crossbow'], 'clockwork'),
+    ('tesla', 'Řemesla 5. Teslova cívka', 'Crafts 5. Tesla Coil', 'Odemkne Teslovu cívku, elektrickou obranu bez obsluhy.', 'Unlocks the Tesla Coil, an electric defence without a crew.', 30000, {'chestresource': 60, P + 'battery': 30, P + 'copperwire': 150, P + 'clockwork': 20}, ['clockmaking', 'chemistry'], 'teslacoil'),
+    ('tech_drill', 'Technika: Noční výcvik', 'Technique: Night Drill', 'Natrvalo: všechny stráže dávají o 10 % větší zranění.', 'For good: all guards deal 10% more damage.', 250, {'copperarrow': 200, 'bow': 5}, ['pipliz.archery'], 'weaponrack'),
+    ('tech_thrift', 'Technika: Šetrná dílna', 'Technique: Thrifty Workshop', 'Natrvalo: každá dílna má 5% šanci na kus navíc.', 'For good: every workshop has a 5% chance of an extra product.', 500, {'coppertools': 5, 'planks': 300}, ['pipliz.anvil'], 'toolcart'),
+    ('tech_rotation', 'Technika: Střídání plodin', 'Technique: Crop Rotation', 'Natrvalo: všechna pole dají při sklizni o 10 % víc.', 'For good: all fields yield 10% more.', 800, {'wheat': 300, 'barley': 100, 'cabbage': 100}, ['baking'], 'scarecrow'),
+    ('tech_medicine', 'Technika: Polní medicína', 'Technique: Field Medicine', 'Natrvalo: zranění kolonisté se pomalu uzdravují kdekoli, i bez ošetřovny.', 'For good: wounded colonists slowly heal anywhere, even without an infirmary.', 4000, {P + 'healingsalve': 25, 'linen': 25}, ['herbalism'], 'infirmary'),
+    ('tech_volley', 'Technika: Úsporná střelba', 'Technique: Careful Aim', 'Natrvalo: automatické kuše, balisty a cívky ušetří třetinu střeliva.', 'For good: automatic crossbows, ballistas and coils save a third of their ammunition.', 8000, {'crossbowbolt': 300, P + 'clockwork': 10}, ['clockmaking', 'tech_drill'], 'ballista'),
+    ('tech_guild', 'Technika: Kupecký cech', "Technique: Merchants' Guild", 'Natrvalo: stánky i hospody vydělají o polovinu víc bodů.', 'For good: stalls and taverns earn half as many points again.', 1500, {P + 'barleybeer': 40, 'earthenware': 5}, ['brewing', 'tech_thrift'], 'marketstall'),
+]
+
 # recipes: job: [(result, amount, seconds, limit, {ingredients}, research)]
 A = P
 RECIPES = {
@@ -115,10 +156,11 @@ RECIPES = {
         ('meatpie', 3, 70, 50, {'rawmeat': 1, 'potflour': 1, 'cabbage': 3, 'firewood': 1}, 'pipliz.bread'),
         ('berrypie', 3, 60, 50, {'berry': 8, 'potflour': 1, 'firewood': 1}, 'pipliz.bread')],
     'pipliz.fletcher': [('autocrossbow', 1, 120, 5, {'planks': 10, 'copperingot': 8, 'bow': 1}, 'pipliz.archery')],
-    'pipliz.stonemason': [('travelstone', 1, 150, 2, {'stonerubble': 20, 'copperingot': 5}, 'pipliz.stonemason'), ('checkerfloor', 4, 60, 10, {'stonerubble': 4, 'clay': 2}, 'pipliz.stonemason'), ('cobbleroad', 5, 60, 20, {'stonerubble': 5}, 'pipliz.stonemason')],
+    'pipliz.stonemason': [('travelstone', 1, 150, 2, {'stonerubble': 20, 'copperingot': 5}, 'pipliz.stonemason'), ('checkerfloor', 4, 60, 10, {'stonerubble': 4, 'clay': 2}, 'pipliz.stonemason'), ('marble', 4, 70, 0, {'stonerubble': 6, 'sand': 2}, 'pipliz.stonemason'), ('mosaicblue', 4, 70, 0, {'stonerubble': 3, 'clay': 2, 'alkanet': 1}, 'pipliz.dyeing'), ('cobbleroad', 5, 60, 20, {'stonerubble': 5}, 'pipliz.stonemason')],
     'pipliz.woodcutter': [
         ('timberframe', 4, 50, 5, {'planks': 3, 'clay': 2}, 'pipliz.furnace'),
         ('signpost', 1, 50, 2, {'planks': 3}, 'pipliz.furnace'),
+        ('herringbone', 4, 50, 0, {'planks': 4}, 'pipliz.furnace'),
         ('woodpile', 1, 40, 2, {'firewood': 6}, 'pipliz.furnace'),
         ('gardenbench', 1, 60, 3, {'planks': 4}, 'pipliz.furnace'),
         ('barrel', 1, 60, 3, {'planks': 5}, 'pipliz.furnace')],
@@ -128,11 +170,17 @@ RECIPES = {
         ('scarecrow', 1, 90, 2, {'straw': 6, 'linen': 1, 'planks': 2}, '@tailorshop'),
         ('marketstall', 1, 150, 2, {'planks': 8, 'linen': 3}, '@tailorshop')],
     'pipliz.jobblockcrafter': [
+        ('noticeboard', 1, 120, 1, {'planks': 6, 'linen': 1}, 'pipliz.tailoring'),
+        ('bakehouse', 1, 240, 1, {'stonebricks': 10, 'planks': 10, 'copperingot': 5}, 'baking'),
+        ('brewery', 1, 240, 1, {'planks': 20, 'copperingot': 15, 'potempty': 5}, 'brewing'),
+        ('tavern', 1, 300, 1, {'planks': 30, 'copperingot': 10, 'barleybeer*': 10}, 'brewing'),
+        ('herbalisttable', 1, 240, 1, {'planks': 15, 'linen': 3, 'potempty': 5}, 'herbalism'),
+        ('clockbench', 1, 300, 1, {'planks': 15, 'brassparts': 8, 'glasspiece': 3}, 'clockmaking'),
         ('wonderwell', 1, 900, 1, {'stonebricks': 40, 'planks': 200, 'potwater': 20}, 'pipliz.trading'),
         ('wonderfountain', 1, 1200, 1, {'stonebricks': 80, 'copperingot': 250, 'candle': 100}, 'pipliz.trading'),
         ('wonderstatue', 1, 1500, 1, {'goldingot': 150, 'stonebricks': 60, 'copperingot': 100}, 'pipliz.trading')],
     'pipliz.composter': [('hedge', 4, 30, 5, {'leavestemperate': 10}, '@composter')],
-    'pipliz.potter': [('flowerpot', 1, 90, 3, {'clay': 4, 'planks': 1, 'berry': 1}, 'pipliz.pottery')],
+    'pipliz.potter': [('terracotta', 4, 60, 0, {'clay': 4, 'planks': 1}, 'pipliz.pottery'), ('flowerpot', 1, 90, 3, {'clay': 4, 'planks': 1, 'berry': 1}, 'pipliz.pottery')],
     'pipliz.coppersmith': [('weaponrack', 1, 120, 3, {'planks': 6, 'copperingot': 10}, '@coppersmith'), ('toolcart', 1, 120, 3, {'planks': 8, 'copperingot': 8, 'coppertools': 1}, '@coppersmith'), ('streetlamp', 1, 90, 3, {'copperingot': 2, 'torch': 2, 'planks': 1}, '@coppersmith')],
     'pipliz.jobblockcrafteradvanced': [
         ('wonderclock', 1, 1800, 1, {'steelingot': 100, 'brassparts': 40, 'goldingot': 60, 'glasspiece': 30}, 'pipliz.chestresource'),
@@ -141,6 +189,23 @@ RECIPES = {
         ('electricshop', 1, 600, 1, {'steamengine*': 2, 'brassparts': 8, 'copperingot': 20, 'planks': 20}, 'electricity'),
         ('chemlab', 1, 600, 1, {'tileswhite*': 20, 'glasspiece': 30, 'steelpipe*': 10, 'vialempty': 10}, 'chemistry'),
         ('armoury', 1, 600, 1, {'steamengine*': 1, 'steelplate*': 10, 'electricmotor*': 2, 'steelparts': 10}, 'modernarms')],
+    'baker': [
+        ('barleybread', 3, 45, 50, {'barley': 4, 'potflour': 1, 'firewood': 1}, 'baking'),
+        ('sandwich', 4, 50, 50, {'bread': 2, 'cookedmeat': 2, 'cabbage': 4}, 'baking'),
+        ('fruitcake', 3, 80, 50, {'berry': 10, 'potflour': 2, 'firewood': 1}, 'baking')],
+    'brewer': [
+        ('barleybeer', 6, 90, 60, {'barley': 6, 'potwater': 2, 'firewood': 1}, 'brewing'),
+        ('berrywine', 4, 120, 20, {'berry': 20, 'potempty': 2}, 'brewing')],
+    'herbalist': [
+        ('healingsalve', 3, 60, 50, {'alkanet': 2, 'hollyhock': 2, 'potempty': 1}, 'herbalism'),
+        ('smokeherbs', 5, 60, 50, {'wolfsbane': 3, 'straw': 2, 'charcoal': 1}, 'herbalism'),
+        ('herbaltea', 4, 45, 30, {'hollyhock': 1, 'potflour': 1, 'potwater': 1, 'firewood': 1}, 'herbalism'),
+        ('smokebrazier', 1, 120, 2, {'smokeherbs*': 5, 'copperingot': 8, 'stonerubble': 5}, 'herbalism')],
+    'clockmaker': [
+        ('clockwork', 1, 60, 20, {'brassparts': 2, 'copperingot': 2}, 'clockmaking'),
+        ('pocketwatch', 1, 150, 10, {'clockwork*': 1, 'glasspiece': 1, 'goldingot': 1}, 'clockmaking'),
+        ('ballista', 1, 240, 2, {'clockwork*': 4, 'planks': 20, 'crossbow': 2, 'ironwrought': 6}, 'clockmaking'),
+        ('grandclock', 1, 180, 1, {'clockwork*': 2, 'planks': 10, 'glasspiece': 2}, 'clockmaking')],
     'machinist': [
         ('steelpipe', 2, 20, 100, {'steelingot': 1}, 'steam'),
         ('steamengine', 1, 90, 10, {'steelpipe*': 4, 'steelparts': 3, 'metalgear': 3, 'brassparts': 2}, 'steam'),
@@ -159,6 +224,7 @@ RECIPES = {
         ('ceilinglight', 2, 30, 20, {'lightbulb*': 2, 'glasspiece': 2, 'steelparts': 1}, 'electricity'),
         ('battery', 2, 30, 50, {'leadingot': 2, 'vialsulphuricacid': 1, 'plastic*': 1}, 'chemistry'),
         ('powertools', 1, 60, 25, {'electricmotor*': 1, 'battery*': 1, 'plastic*': 2, 'steelparts': 1}, 'powertools'),
+        ('teslacoil', 1, 300, 2, {'copperwire*': 40, 'battery*': 5, 'steelplate*': 6, 'clockwork*': 2}, 'tesla'),
         ('radio', 1, 90, 5, {'battery*': 1, 'lightbulb*': 2, 'copperwire*': 10, 'plastic*': 4}, 'appliances'),
         ('fridge', 1, 120, 5, {'electricmotor*': 2, 'steelplate*': 4, 'plastic*': 8}, 'appliances'),
         ('television', 1, 180, 5, {'glasspiece': 8, 'lightbulb*': 6, 'copperwire*': 20, 'plastic*': 10}, 'appliances')],
@@ -170,7 +236,7 @@ RECIPES = {
         ('machinegun', 1, 240, 3, {'steelpipe*': 6, 'steelparts': 8, 'metalgear': 4, 'plastic*': 4}, 'machineguns'),
         ('gunnernightjob', 1, 180, 2, {'machinegun*': 1, 'concrete*': 10}, 'machineguns'), ('gunnerdayjob', 1, 180, 0, {'machinegun*': 1, 'concrete*': 10}, 'machineguns')],
 }
-TRADE = {'flowerpot': (35, 'pipliz.pottery'), 'barrel': (25, 'pipliz.trading')}     # points the merchant pays from the start
+TRADE = {'barleybeer': (5, P + '.brewing'), 'berrywine': (18, P + '.brewing'), 'pocketwatch': (140, P + '.clockmaking'), 'flowerpot': (35, 'pipliz.pottery'), 'barrel': (25, 'pipliz.trading')}     # points the merchant pays from the start
 PRICES = {'radio': 400, 'fridge': 900, 'television': 1600}
 # quests that lead through the age: (title CZ, EN, text CZ, EN, conditions, reward)
 made = lambda item, n: {'type': 'craftedItemCount', 'item': P + item, 'amount': n}
@@ -199,6 +265,12 @@ HOME_QUESTS = [
      [made('toolcart', 2), made('scarecrow', 2), made('travelstone', 2)], {P + 'travelstone': 1, P + 'toolcart': 1}, 'toolcart', 'foodsource'),
     ('market', 'Tržiště', 'The Market', ['Vyrob 3 tržní stánky a 2 rozcestníky.', 'Vyrob 20 šachovnicových podlah.'], ['Make 3 market stalls and 2 signposts.', 'Make 20 checkered floors.'],
      [made('marketstall', 3), made('signpost', 2), made('checkerfloor', 20)], {P + 'marketstall': 2, P + 'carpetred': 40}, 'marketstall', 'foodsource'),
+    ('masters', 'Mistři řemesel', 'Masters of the Crafts', ['Vyzkoumej Řemesla 1 a zaměstnej Pekaře.', 'Upeč 30 ovocných dortů.', 'Zaměstnej Sládka a uvař 60 piv.', 'Postav Hospodu.'], ['Research Crafts 1 and hire a Baker.', 'Bake 30 fruit cakes.', 'Hire a Brewer and make 60 beers.', 'Build a Tavern.'],
+     [hired('baker'), made('fruitcake', 30), made('barleybeer', 60), made('tavern', 1)], {P + 'barleybeer': 40, P + 'fruitcake': 40}, 'fruitcake', 'foodsource'),
+    ('healers', 'Mast a kouř', 'Salve and Smoke', ['Vyzkoumej Řemesla 3 a zaměstnej Bylinkáře.', 'Vyrob 30 hojivých mastí.', 'Vyrob 2 kouřové koše a postav je před hradby.'], ['Research Crafts 3 and hire a Herbalist.', 'Make 30 healing salves.', 'Make 2 smoke braziers and place them in front of the walls.'],
+     [hired('herbalist'), made('healingsalve', 30), made('smokebrazier', 2)], {P + 'healingsalve': 30, P + 'smokeherbs': 50}, 'healingsalve', 'foodsource'),
+    ('clocks', 'Přesný stroj', 'Precision', ['Vyzkoumej Řemesla 4 a zaměstnej Hodináře.', 'Vyrob 10 kapesních hodinek pro kupce.', 'Vyrob 2 balisty.'], ['Research Crafts 4 and hire a Clockmaker.', 'Make 10 pocket watches for the merchant.', 'Make 2 ballistas.'],
+     [hired('clockmaker'), made('pocketwatch', 10), made('ballista', 2)], {'crossbowbolt': 300, P + 'grandclock': 2}, 'pocketwatch', 'foodsource'),
     ('wonders', 'Divy kolonie', 'Wonders of the Colony', ['Postav Studnu přání.', 'Postav Měděnou kašnu.', 'Postav Zlatého zakladatele.', 'Postav Ocelový orloj.'], ['Build the Wishing Well.', 'Build the Copper Fountain.', 'Build the Golden Founder.', 'Build the Steel Clock.'],
      [made('wonderwell', 1), made('wonderfountain', 1), made('wonderstatue', 1), made('wonderclock', 1)], {P + 'streetlamp': 50, P + 'trophy': 1}, 'wonderstatue', 'foodsource'),
 ]

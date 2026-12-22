@@ -19,6 +19,7 @@
 - 🧠 **Chytřejší kolonie:** výroba podle toho, co opravdu chybí, jídlo na prvním místě. Stráže střílejí nejdřív na to, co ohrožuje prapor. Poplach a ranní rádce.
 - 📜 **Dění v kolonii:** zakázky, karavany, náhodné události, noční výzvy a čtyři divy.
 - 📖 **Příběh od začátku do konce:** osm kapitol od prvního tábora přes bronz, železo, střelný prach a ocel až po Světovou výstavu.
+- 🥖 **Řemesla a techniky:** Pekař, Sládek, Bylinkář a Hodinář dávno před párou, balista, Teslova cívka, kouřový koš, hospoda a šest trvalých technik.
 - 🌙 **Sága kolonie:** roční období a počasí i v obraze, slavnosti, krvavý měsíc každý týden, noční lovy, výpravy, 22 milníků a titul od Tábora po Velkoměsto.
 - 🌌 **Lepší obraz (volitelné):** pohyblivá Mléčná dráha, filmový vzhled, hustší tráva a zvuky nářadí.
 - 🌍 **Multiplayer:** mod stačí mít na serveru, ostatní si vše stáhnou sami.
@@ -39,6 +40,7 @@ Funguje i ve stávajícím světě. Než mod odinstaluješ, zazálohuj si svět:
 | Zakázky, karavany, divy, výzvy | Inventář → Kolonie → **Dění v kolonii** |
 | Titul, milníky, období, krvavý měsíc, výpravy | Inventář → Kolonie → **Sága kolonie** |
 | Funkční budovy a cestování | Inventář → Kolonie → **Budovy**, nebo pravý klik na kámen |
+| Řemesla a techniky | Výzkum **Řemesla 1. Pekařství** po chlebu a kuřecím jídle, techniky od lukostřelby |
 | Průmyslová éra | Výzkum **1. Pára** za Soustruhem |
 | Počítadlo FPS | **F3** (vpravo dole) |
 

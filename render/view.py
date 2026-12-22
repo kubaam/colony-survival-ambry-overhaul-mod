@@ -1,4 +1,4 @@
-import bpy,sys,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import glb, numpy as np
+import bpy,os,sys,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import glb, numpy as np
 a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; cols=int(a[1]); ang=float(a[2]); names=a[3:]
 bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
 m=bpy.data.materials.new('v'); m.use_nodes=True; nt=m.node_tree; b=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'][0]

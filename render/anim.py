@@ -355,7 +355,7 @@ MOTION.update(chickenfarmer='feed', composter='shovel', beekeeper='craft', fores
               printingpress='write', cottonengine='craft', waterpump='pump', watergatherer='haul', constructor='hammer', jobblockcrafter='saw', jobblockcrafteradvanced='saw', chestmaker='saw', stonemason='hammer',
               fletcher='craft', roper='craft', tailor='sew', dyer='craft', tanner='saw', potter='craft', papermaker='write', artist='paint', jeweller='craft', alchemist='pour', researcher='pour', scribe='write',
               writer='write', sanctifier='pray', trader='feed', miner='dig', bowguard='bow', crossbowguard='crossbow', musketguard='musket', handcannonguard='handcannon', slingguard='sling',
-              grenadelauncherguard='throw', poisonguard='throw', machinist='wrench', concreteworker='shovel', electrician='wrench', chemist='pour', armourer='hammer', rifleman='repeat', gunner='burst')
+              grenadelauncherguard='throw', poisonguard='throw', baker='craft', brewer='stir', herbalist='pour', clockmaker='sew', machinist='wrench', concreteworker='shovel', electrician='wrench', chemist='pour', armourer='hammer', rifleman='repeat', gunner='burst')
 COOLDOWN = {}
 for _block in (GAME + 'baseconfig/generateblocks_guards.json',):
     def _scan(o):
@@ -616,7 +616,7 @@ def job_clip(mesh, suffix):
 
 
 # What a tool sounds like when it strikes or strokes.
-TOOL_SOUND = dict(hammer='ambrywood', axe='woodCut', pickaxe='ambrystone', saw='ambrysaw', knife='ambrysaw', scissors='ambrysnip', sickle='ambryswish', shovel='ambrydig', fork='ambrydig', hoe='ambrydig', wrench='ambryratchet',
+TOOL_SOUND = dict(pin='ambryrustle', tweezers='ambryratchet', hammer='ambrywood', axe='woodCut', pickaxe='ambrystone', saw='ambrysaw', knife='ambrysaw', scissors='ambrysnip', sickle='ambryswish', shovel='ambrydig', fork='ambrydig', hoe='ambrydig', wrench='ambryratchet',
                   quill='ambryscratch', brush='ambryscratch', seal='ambrywood', rag='ambryrustle', ladle='ambrypour', vial='ambrypour', pail='ambrypour', tongs='ambrymetalsmall', blowpipe='ambryrustle', pistol='ambrymetalsmall')
 ITEM_SOUND = dict(basket='ambryrustle', flask='ambrypour', pail='ambrypour', book='ambryscratch', sheets='ambryscratch', scroll='ambryscratch', spool='ambryrustle', hide='ambrysaw', rope='ambryrustle', pot='ambryrustle', gem='ambrymetalsmall', gear='ambryratchet', sack='ambryrustle')
 METAL = ('coppersmith', 'machinist', 'armourer', 'blastfurnace', 'bloomery', 'metallathe', 'tinkerer')

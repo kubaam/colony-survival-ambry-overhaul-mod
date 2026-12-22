@@ -8,3 +8,7 @@ render/t/
 types_dump.txt
 __pycache__/
 *.pyc
+render/tex/
+render/era/
+render/trees/
+render/snd/

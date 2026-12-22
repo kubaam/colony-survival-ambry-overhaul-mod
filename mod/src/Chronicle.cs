@@ -81,9 +81,9 @@ namespace AmbryColonists
             State state;
             if (colony == null || colony.ColonyGroup == null || !states.TryGetValue(colony.ColonyGroup.ColonyGroupID.Value, out state))
             {
-                return 1f + Saga.PaceBonus();
+                return 1f + Saga.PaceBonus() + (colony == null ? 0f : Buildings.CheerOf(colony.ColonyGroup));
             }
-            return 1f + .02f * state.Wonders.Count + (TimeCycle.TotalHours < state.FeastTill ? .15f : 0f) + Saga.PaceBonus();
+            return 1f + .02f * state.Wonders.Count + (TimeCycle.TotalHours < state.FeastTill ? .15f : 0f) + Saga.PaceBonus() + Buildings.CheerOf(colony.ColonyGroup);
         }
 
         public void OnLoadWorldMisc(JObject data)
@@ -720,7 +720,7 @@ namespace AmbryColonists
             return new Label(new LabelData(text, ELabelAlignment.Default, 20, LabelData.ELocalizationType.None), 32);
         }
 
-        private static void Show(Players.Player player)
+        public static void Show(Players.Player player)
         {
             ColonyGroup group = player.ActiveColonyGroup;
             State state = StateOf(group);

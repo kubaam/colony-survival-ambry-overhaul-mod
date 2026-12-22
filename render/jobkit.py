@@ -67,6 +67,10 @@ KIT.update(
     slingguard=('kettle', LEATHER, 'sling', None, None, None),
     grenadelauncherguard=('kettle', (.12, .17, .10), None, 'bomb', None, None),
     poisonguard=('cowl', (.08, .20, .07), None, 'flask', (.45, .06, .70), None),
+    baker=('toque', (.92, .84, .68), 'pin', 'loaf', None, (.80, .72, .58)),
+    brewer=('flatcap', (.48, .30, .07), 'ladle', 'pail', (.82, .50, .08), (.30, .13, .05)),
+    herbalist=('cowl', (.20, .36, .16), None, 'flask', (.30, .62, .18), (.62, .56, .40)),
+    clockmaker=('goggles', (.46, .32, .09), 'tweezers', 'gear', GOLD, (.16, .10, .20)),
     machinist=('flatcap', (.10, .12, .16), 'wrench', 'gear', STEEL, (.10, .16, .30)),
     concreteworker=('hardhat', (.88, .62, .04), 'shovel', 'sack', (.60, .58, .52), None),
     electrician=('hardhat', (.08, .22, .55), 'wrench', 'spool', (.62, .24, .09), None),
@@ -75,7 +79,7 @@ KIT.update(
     rifleman=('kettle', (.13, .19, .09), 'rifle', None, None, None),
     gunner=('kettle', (.30, .28, .16), 'machinegun', None, None, None))
 # Professions of the industrial age and the game's model whose clothes they start from.
-NEW = dict(machinist='metallathe', concreteworker='constructor', electrician='engineer', chemist='researcher', armourer='gunsmith', rifleman='musketguard', gunner='handcannonguard')
+NEW = dict(baker='cook', brewer='coppersmith', herbalist='forester', clockmaker='tinkerer', machinist='metallathe', concreteworker='constructor', electrician='engineer', chemist='researcher', armourer='gunsmith', rifleman='musketguard', gunner='handcannonguard')
 
 
 def A(*c):
@@ -337,6 +341,8 @@ def right(m, kind, z, side='R', col=None):
             r(-.02 + i * .012, -.050 + i * .012, .085, -.040 + i * .020, .016, A(.82, .76, .62) * (1 - .09 * (i % 2)), t=.050 - i * .006, dz=(i - 1.5) * .014)
     elif kind == 'vial':
         r(-.065, 0, .045, 0, .020, (.95, .55, .10), t=.020); r(.040, 0, .075, 0, .0205, (.70, .84, .88), t=.0205); r(.075, 0, .115, 0, .010, (.70, .84, .88), t=.010); r(.115, 0, .120, 0, .014, (.80, .90, .92), t=.014)
+    elif kind == 'pin':                                        # rolling pin, held in the middle
+        r(-.105, 0, .105, 0, .027, A(WOOD) * 1.7, t=.027); r(-.165, 0, -.105, 0, .011, DWOOD, t=.011); r(.105, 0, .165, 0, .011, DWOOD, t=.011)
     elif kind == 'mug':
         r(-.055, 0, .060, 0, .040, A(WOOD) * 1.3, t=.040); r(.056, 0, .064, 0, .034, (.72, .46, .14), t=.034)
         for u in (-.035, .040):
@@ -507,6 +513,10 @@ def left(m, kind, z, side='L', col=None):
         B((x + .07, -.172, z), (.120, .008, .075), A(WOOD) * 2.0)
         for i in range(5):
             m.blob(b, (x - .01 + i * .038, -.148, z + .022 * (-1) ** i), (.024, .018, .024), A((.14, .46, .07) if i % 2 else (.86, .34, .05)) * (1 + .1 * (i % 3)), seg=6, rows=3)
+    elif kind == 'loaf':
+        m.blob(b, (x + .05, -.195, z), (.105, .048, .060), A(.62, .32, .10), seg=10, rows=5)
+        for i in range(3):
+            B((x + .005 + i * .045, -.151, z), (.007, .004, .036), (.88, .64, .32), rz=.12 * (1 - i), ry=.5)
     elif kind == 'ring':
         B((x + .05, -.172, z), (.060, .010, .050), (.16, .03, .10))
         for i in range(10):

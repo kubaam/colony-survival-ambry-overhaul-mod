@@ -17,6 +17,7 @@ FPS = 24
 
 # second set of things in the hands: job -> (right tool, left item, colour, motion with them, closing motion)
 SECOND = dict(
+    baker=('knife', 'loaf', None, 'slice', 'taste'), brewer=('mug', 'jar', (.85, .52, .08), 'drink', 'inspect'), herbalist=('knife', 'greens', None, 'slice', 'inspect'), clockmaker=('wrench', 'gear', jobkit.GOLD, 'wrench', 'inspect'),
     machinist=('hammer', 'gear', jobkit.STEEL, 'hammer', 'inspect'), electrician=('wrench', 'gear', jobkit.GOLD, 'craft', 'inspect'), chemist=(None, 'flask', (.70, .12, .40), 'pour', 'inspect'), armourer=('wrench', 'gear', jobkit.STEEL, 'wrench', 'inspect'),
     coppersmith=('rag', 'pot', (.62, .24, .09), 'polish', 'inspect'), stonemason=('rag', 'bricks', (.45, .45, .43), 'polish', 'inspect'),
     cook=('knife', 'greens', None, 'slice', 'taste'), firepit=('knife', 'fish', None, 'slice', 'brow'),
