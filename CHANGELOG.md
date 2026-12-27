@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.0
+- **Five hemp strains**, each a field of its own with its own look, strength, growing time and yield: Northern Lights (18% THC), White Widow (21%), Amnesia Haze (24%), Gorilla Glue (28%) and Charlotte's Web (17% CBD). They grow on any arable ground and in three stages. Command Tool → Hemp Strains.
+- **Grow Box:** grows hemp by itself, without a farmer or a field. Right-click it to choose the strain. Every harvest takes 2 water and 1 coal from the stockpile.
+- **Hemp Workshop** with a Hemp Crafter: joints (a stronger strain gives more), CBD oil, hemp tea, space cake (7 points), hempcrete and grow boxes.
+- **Live rosin** of every strain. The extract is stronger than the flower (62 to 81%) and the merchant pays by its strength.
+- **CBD oil:** a wounded colonist takes it from the stockpile and heals 40% of health.
+- **New hemp plants**, the game's own field hemp included: serrated leaves with veins, flowers with calyxes, pistils and resin, painted on a texture of their own with a normal map. New icons for hemp and hemp fibre.
+- Four researches (Hemp 1 to 4) after the game's Hemp, their own stockpile tab and one quest.
+
 ## 1.15.0
 - **Four new professions** with their own outfits, tools and work animations: Baker, Brewer, Herbalist and Clockmaker. They come before the industrial age, in a research line called Crafts 1 to 5.
 - **New goods:** barley loaf, sandwich, fruit cake (7 points, the best meal in the game), herbal tea, beer, wine, healing salve, smoke herbs, clockwork and pocket watches. The merchant buys beer, wine and watches.

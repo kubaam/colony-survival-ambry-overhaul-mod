@@ -71,7 +71,7 @@ for k, v in blocks.items():
     if v.get('albedo') in have['albedo']:
         assert v['normal'] in have['normal'] and v['height'] in have['heightSmoothnessSpecularity'], k
         mapping[k] = v
-shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME]})
+shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME, era.SHEET]})
 save(out / 'texturemapping.json', mapping); print(len(mapping) - 1, 'block materials')
 table = {}
 for q in sorted((here / 'render/mesh').glob('table*.json')): table.update(load(q))
@@ -84,10 +84,11 @@ save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()
 for q in ('client/AmbryVisuals.dll', 'client/install.ps1', 'client/AmbryVisuals.cs', 'client/Meadow.cs', 'client/Foley.cs'): shutil.copy(here / 'mod' / q, out / 'client')
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
-save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.15.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
+save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.16.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
     'dllpath': 'AmbryColonists.dll', 'jsonFiles': [{'fileType': 'addOrReplaceNPCTypes', 'relativePath': 'npctypes.json'}, {'fileType': 'addOrOverrideTextureMappingEntries', 'relativePath': 'texturemapping.json'}, {'fileType': 'addOrReplaceAudio', 'relativePath': 'audio/audioFiles.json'}] + era_files + files}])
 shutil.copy(here / 'mod/AmbryColonists.dll', out); shutil.copytree(here / 'mod/src', out / 'src')
-(out / 'README.txt').write_text('''Ambry Colonists 1.15.0 (Colony Survival 0.18)
+(out / 'README.txt').write_text('''Ambry Colonists 1.16.0 (Colony Survival 0.18)
+Novinka 1.16: konopi: 5 odrud s % THC/CBD na vlastnich polich, growbox bez farmare, live rosin, jointy, CBD olej, space cake.
 Novinka 1.15: remesla (Pekar, Sladek, Bylinkar, Hodinar), 6 trvalych technik, balista, Teslova civka, kourovy kos, hospoda, vyveska.
 Novinka 1.14: po Svetove vystave nekonecne legendy, kazda chce vic.
 Novinka 1.13: Pribeh kolonie, 8 kapitol od prvniho tabora po Svetovou vystavu (nahore v Saze kolonie).

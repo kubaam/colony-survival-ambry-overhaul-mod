@@ -9,6 +9,22 @@ HERE = Path(__file__).resolve().parent
 P = 'ambry'                                                    # prefix of every new block, item, recipe and research
 TAB = 'ambryera'                                               # own tab in the stockpile
 CRAFTTAB = 'ambrycrafts'                                       # tab of the crafts that come before the industrial age
+HEMPTAB = 'ambryhemp'                                          # tab of the hemp strains and everything made of them
+
+# Hemp strains. key: name, THC %, CBD %, hours from seed to harvest, flowers per plant, chance of one more, flowers per grow box, research,
+# (tints of leaf, flower and pistils on the hemp sheet, height), character CZ, EN
+STRAINS = {
+    'northernlights': ('Northern Lights', 18, .5, 20, 1, 0, 6, 'hempstrains', ('4f8a45', 'a98cc6', 'f0a050', 1.45), 'Nízká fialová indika, dozrává nejrychleji.', 'Short purple indica, ripens fastest.'),
+    'whitewidow': ('White Widow', 21, .5, 30, 1, .35, 8, 'hempstrains', ('5d9a4a', 'eef2e2', 'f0b468', 1.75), 'Bílá pryskyřicí, vyvážený výnos.', 'White with resin, balanced yield.'),
+    'charlottesweb': ("Charlotte's Web", .3, 17, 24, 1, .20, 7, 'hempstrains', ('74b45e', 'b9dda4', 'fbe6b8', 1.9), 'Léčivá odrůda bez opojení, surovina na CBD olej.', 'Healing strain without a high, the source of CBD oil.'),
+    'amnesiahaze': ('Amnesia Haze', 24, .3, 48, 2, .25, 12, 'hempbreeding', ('6cae48', 'cfe26c', 'ff8f30', 2.2), 'Vysoká sativa, roste dlouho, dá nejvíc květů.', 'Tall sativa, slow to grow, gives the most flowers.'),
+    'gorillaglue': ('Gorilla Glue', 28, .1, 44, 1, .60, 9, 'hempbreeding', ('3f7a40', '8fb262', 'd87840', 1.4), 'Nejsilnější odrůda, plná lepivé pryskyřice.', 'The strongest strain, full of sticky resin.'),
+}
+SHEET = 'hempplant'                                            # texture shared by every hemp model, painted by hemptex.py
+number = lambda v, i: f'{v:g}'.replace('.', ',' if i == 0 else '.')
+strength = lambda s, i: f'{number(s[1], i)} % THC' if s[1] > s[2] else f'{number(s[2], i)} % CBD'
+rosin_percent = lambda s: round(65 + (s[1] - 18) * 1.6) if s[1] > s[2] else 62      # a richer flower gives a richer extract
+rosin_price = lambda s: (rosin_percent(s) - 50) * 2 + (4 if s[1] < s[2] else 0)
 
 # key: (Czech, English, what it is for CZ, EN)
 ITEMS = {
@@ -30,7 +46,14 @@ ITEMS = {
     'clockwork': ('Hodinový strojek', 'Clockwork', 'Díl do balisty, hodinek a stojacích hodin. Vyrábí Hodinář.', 'Part of the ballista, watches and grandfather clocks. Made by the Clockmaker.'),
     'pocketwatch': ('Kapesní hodinky', 'Pocket Watch', 'Drahé zboží pro kupce. Vyrábí Hodinář.', 'Valuable goods for the merchant. Made by the Clockmaker.'),
     'powertools': ('Elektrické nářadí', 'Power Tools', 'Nejrychlejší nářadí: 2× rychlejší než ocelové. Kolonisté si ho berou sami. Vyrábí Elektrikář.', 'The fastest tools: twice the speed of steel. Colonists take them on their own. Made by the Electrician.'),
+    'joint': ('Joint', 'Joint', 'Zboží pro kupce. Čím silnější odrůda, tím víc kusů ze stejných květů. Balí Konopář.', 'Goods for the merchant. The stronger the strain, the more pieces from the same flowers. Rolled by the Hemp Crafter.'),
+    'cbdoil': ('CBD olej', 'CBD Oil', 'Zraněný kolonista si ho sám vezme ze skladu a vyléčí si 40 % zdraví. Vyrábí Konopář.', 'A wounded colonist takes it from the stockpile and heals 40% of health. Made by the Hemp Crafter.'),
 }
+for k, s in STRAINS.items():
+    n = [f'{strength(s, i)}' for i in (0, 1)]
+    ITEMS[k] = (f'{s[0]} ({n[0]})', f'{s[0]} ({n[1]})', f'Květy. {s[9]} THC {number(s[1], 0)} %, CBD {number(s[2], 0)} %. Z pole Pěstitele konopí nebo z growboxu.', f'Flowers. {s[10]} THC {number(s[1], 1)}%, CBD {number(s[2], 1)}%. From a Hemp Farmer field or a grow box.')
+    c = 'THC' if s[1] > s[2] else 'CBD'
+    ITEMS['rosin' + k] = (f'Live rosin {s[0]} ({rosin_percent(s)} % {c})', f'Live Rosin {s[0]} ({rosin_percent(s)} % {c})', f'Extrakt z čerstvých květů bez rozpouštědel: ledová voda, sítko, lis. Kupec dá {rosin_price(s)} bodů. Lisuje Konopář.', f'Solventless extract of fresh flowers: ice water, sieve, press. The merchant pays {rosin_price(s)} points. Pressed by the Hemp Crafter.')
 # key: (Czech, English, use CZ, use EN)
 # Things for every age of the colony, made at workplaces the game already has. They sit in the game's own stockpile tabs.
 MEALS = {                                                      # ... and the food points of one portion
@@ -41,6 +64,8 @@ MEALS = {                                                      # ... and the foo
     'herbaltea': ('Bylinkový čaj se sušenkou', 'Herbal Tea and Biscuit', 'Lehké jídlo z topolovky a mouky. Připravuje Bylinkář.', 'Light food of hollyhock and flour. Made by the Herbalist.', 3),
     'barleybread': ('Ječný bochník', 'Barley Loaf', 'Vydatný chléb z ječmene. Peče Pekař.', 'Filling bread of barley. Baked by the Baker.', 4),
     'sandwich': ('Obložený chléb', 'Sandwich', 'Chléb s masem a zelím. Připravuje Pekař.', 'Bread with meat and cabbage. Made by the Baker.', 6),
+    'hemptea': ('Konopný čaj', 'Hemp Tea', 'Lehký teplý nápoj z listů. Vaří Konopář.', 'Light warm drink of leaves. Made by the Hemp Crafter.', 3),
+    'spacecake': ('Space cake', 'Space Cake', 'Čokoládové řezy s White Widow. Peče Konopář.', 'Brownies with White Widow. Baked by the Hemp Crafter.', 7),
     'fruitcake': ('Ovocný dort', 'Fruit Cake', 'Nejlepší jídlo v kolonii. Peče Pekař z mouky a bobulí.', 'The best food in the colony. Baked by the Baker from flour and berries.', 7),
 }
 HOME = {                                                       # full blocks
@@ -52,6 +77,7 @@ HOME = {                                                       # full blocks
     'mosaicblue': ('Modrá mozaika', 'Blue Mosaic', 'Zdobná dlažba s hvězdou. Vyrábí Kameník.', 'Ornamental tiles with a star. Made by the Stonemason.'),
     'herringbone': ('Parkety', 'Herringbone Parquet', 'Dřevěná podlaha se vzorem rybí kosti. Vyrábí Dřevorubec.', 'Wooden floor in a herringbone pattern. Made by the Woodcutter.'),
     'terracotta': ('Terakota', 'Terracotta Tiles', 'Teplá pálená dlažba. Vyrábí Hrnčíř.', 'Warm fired tiles. Made by the Potter.'),
+    'hempcrete': ('Konopný beton', 'Hempcrete', 'Teplá stěna z pazdeří a jílu. Vyrábí Konopář.', 'Warm wall of hemp hurds and clay. Made by the Hemp Crafter.'),
     'hedge': ('Živý plot', 'Hedge', 'Hustý zelený plot do zahrad a k cestám. Vyrábí Kompostář.', 'Dense green fence for gardens and roads. Made by the Composter.'),
 }
 DECOR = {
@@ -68,6 +94,7 @@ DECOR = {
     'smokebrazier': ('Kouřový koš', 'Smoke Brazier', 'Zombie do 9 bloků jdou o 40 % pomaleji. Pálí kouřové byliny, jen když je koho brzdit. Vyrábí Bylinkář.', 'Zombies within 9 blocks walk 40% slower. Burns smoke herbs only while there is somebody to slow. Made by the Herbalist.'),
     'tavern': ('Hospoda', 'Tavern', 'V 18 hodin nalije pivo každému desátému kolonistovi: 3 body za pivo a do rána rychlejší krok. Vyrábí Stavitel dílen.', 'At 18:00 it serves beer to every tenth colonist: 3 points a beer and a quicker step until morning. Made by the Job Block Crafter.'),
     'noticeboard': ('Vývěska', 'Notice Board', 'Pravým klikem otevřeš zakázky, karavany a výzvy bez inventáře. Vyrábí Stavitel dílen.', 'Right-click it for orders, caravans and challenges without the inventory. Made by the Job Block Crafter.'),
+    'growbox': ('Growbox', 'Grow Box', 'Pěstuje konopí sám, bez farmáře i pole. Pravým klikem vybereš odrůdu. Na sklizeň bere 2 vody a 1 uhlí ze skladu. Vyrábí Konopář.', 'Grows hemp by itself, without a farmer or a field. Right-click to choose the strain. Takes 2 water and 1 coal per harvest. Made by the Hemp Crafter.'),
     'grandclock': ('Stojací hodiny', 'Grandfather Clock', 'Ozdoba do síně. Vyrábí Hodinář.', 'For the hall. Made by the Clockmaker.'),
     'signpost': ('Rozcestník', 'Signpost', 'Ozdoba ke křižovatkám. Vyrábí Dřevorubec.', 'For crossroads. Made by the Woodcutter.'),
     'woodpile': ('Hranice dřeva', 'Wood Pile', 'Ozdoba ke kamnům a chalupám. Vyrábí Dřevorubec.', 'For stoves and cottages. Made by the Woodcutter.'),
@@ -95,6 +122,7 @@ SHOPS = {
     'brewery': ('Pivovar', 'Brewery', 'Sládek', 'Brewer', 'brewer', 'Pracoviště Sládka: pivo a víno.', 'Workplace of the Brewer: beer and wine.'),
     'herbalisttable': ('Bylinkárna', "Herbalist's Table", 'Bylinkář', 'Herbalist', 'herbalist', 'Pracoviště Bylinkáře: hojivá mast, čaj, kouřové byliny.', 'Workplace of the Herbalist: healing salve, tea, smoke herbs.'),
     'clockbench': ('Hodinářský stůl', "Clockmaker's Bench", 'Hodinář', 'Clockmaker', 'clockmaker', 'Pracoviště Hodináře: strojky, hodinky, balista.', 'Workplace of the Clockmaker: clockwork, watches, the ballista.'),
+    'hempworkshop': ('Konopná dílna', 'Hemp Workshop', 'Konopář', 'Hemp Crafter', 'hempworker', 'Pracoviště Konopáře: jointy, CBD olej, live rosin, space cake, growboxy.', 'Workplace of the Hemp Crafter: joints, CBD oil, live rosin, space cakes, grow boxes.'),
     'machineshop': ('Strojírna', 'Machine Shop', 'Strojník', 'Machinist', 'machinist', 'Pracoviště Strojníka: trubky, parní stroje, ocelové pláty.', 'Workplace of the Machinist: pipes, steam engines, steel plates.'),
     'concretemixer': ('Betonárka', 'Concrete Mixer', 'Betonář', 'Concrete Worker', 'concreteworker', 'Pracoviště Betonáře: cement, beton, asfalt, obklady.', 'Workplace of the Concrete Worker: cement, concrete, asphalt, tiles.'),
     'electricshop': ('Elektrodílna', 'Electric Workshop', 'Elektrikář', 'Electrician', 'electrician', 'Pracoviště Elektrikáře: dráty, žárovky, motory, baterie, nářadí, spotřebiče.', 'Workplace of the Electrician: wires, bulbs, motors, batteries, tools, appliances.'),
@@ -102,6 +130,7 @@ SHOPS = {
     'armoury': ('Zbrojovka', 'Arms Factory', 'Zbrojíř', 'Armourer', 'armourer', 'Pracoviště Zbrojíře: pušky, kulomety, náboje a stanoviště stráží.', 'Workplace of the Armourer: rifles, machine guns, rounds and guard posts.'),
 }
 CRAFTS = {'bakehouse', 'brewery', 'herbalisttable', 'clockbench', 'healingsalve', 'smokeherbs', 'barleybeer', 'berrywine', 'clockwork', 'pocketwatch'}     # shown in CRAFTTAB
+HEMP = {'hempworkshop', 'growbox', 'hempcrete', 'joint', 'cbdoil', *STRAINS, *('rosin' + k for k in STRAINS)}     # shown in HEMPTAB
 # furniture: rotatable things to place and to sell
 GOODS = {
     'radio': ('Rádio', 'Radio', 'Ozdoba do domu, kupec ho vykoupí za body. Vyrábí Elektrikář.', 'Furniture; the merchant buys it for points. Made by the Electrician.'),
@@ -114,7 +143,7 @@ GUARDS = {
     'gunnerday': ('Denní Kulometčík', 'Day Machine Gunner', 'Night', 700, 2.0, 30), 'gunnernight': ('Noční Kulometčík', 'Night Machine Gunner', 'Day', 700, 2.0, 30),
 }
 # npc type: (outfit in jobkit, Czech, English)
-NPCS = {v[4]: (v[4], v[2], v[3]) for v in SHOPS.values()} | {k: ('rifleman' if 'rifle' in k else 'gunner', v[0], v[1]) for k, v in GUARDS.items()}
+NPCS = {v[4]: ('chemist' if v[4] == 'hempworker' else v[4], v[2], v[3]) for v in SHOPS.values()} | {k: ('rifleman' if 'rifle' in k else 'gunner', v[0], v[1]) for k, v in GUARDS.items()}
 
 # research, one clear line: key: (CZ, EN, text CZ, text EN, points, items, after, icon)
 SCIENCE = [
@@ -147,6 +176,13 @@ SCIENCE += [
     ('tech_guild', 'Technika: Kupecký cech', "Technique: Merchants' Guild", 'Natrvalo: stánky i hospody vydělají o polovinu víc bodů.', 'For good: stalls and taverns earn half as many points again.', 1500, {P + 'barleybeer': 40, 'earthenware': 5}, ['brewing', 'tech_thrift'], 'marketstall'),
 ]
 
+SCIENCE += [
+    ('hempstrains', 'Konopí 1. Odrůdy', 'Hemp 1. Strains', "Odemkne pole Northern Lights, White Widow a Charlotte's Web (Příkazový nástroj, Odrůdy konopí), Konopnou dílnu, jointy, CBD olej a space cake.", "Unlocks fields of Northern Lights, White Widow and Charlotte's Web (Command Tool, Hemp Strains), the Hemp Workshop, joints, CBD oil and space cakes.", 100, {'hemp': 30}, ['pipliz.hemp'], 'whitewidow'),
+    ('hempgrow', 'Konopí 2. Growbox', 'Hemp 2. Grow Box', 'Odemkne Growbox: konopí roste samo, bez farmáře a pole.', 'Unlocks the Grow Box: hemp grows by itself, without a farmer or a field.', 800, {P + 'northernlights': 40, 'copperingot': 20}, ['hempstrains'], 'growbox'),
+    ('hemprosin', 'Konopí 3. Live rosin', 'Hemp 3. Live Rosin', 'Odemkne lisování live rosinu, nejdražšího konopného zboží.', 'Unlocks pressing live rosin, the most valuable hemp goods.', 1500, {P + 'whitewidow': 60, P + 'joint': 20}, ['hempstrains'], 'rosinwhitewidow'),
+    ('hempbreeding', 'Konopí 4. Šlechtění', 'Hemp 4. Breeding', 'Odemkne nejsilnější odrůdy: Amnesia Haze (24 % THC) a Gorilla Glue (28 % THC), na pole i do growboxu.', 'Unlocks the strongest strains: Amnesia Haze (24% THC) and Gorilla Glue (28% THC), for fields and grow boxes.', 3000, {P + 'northernlights': 80, P + 'whitewidow': 80, P + 'rosinwhitewidow': 10}, ['hempgrow', 'hemprosin'], 'gorillaglue'),
+]
+
 # recipes: job: [(result, amount, seconds, limit, {ingredients}, research)]
 A = P
 RECIPES = {
@@ -170,6 +206,7 @@ RECIPES = {
         ('scarecrow', 1, 90, 2, {'straw': 6, 'linen': 1, 'planks': 2}, '@tailorshop'),
         ('marketstall', 1, 150, 2, {'planks': 8, 'linen': 3}, '@tailorshop')],
     'pipliz.jobblockcrafter': [
+        ('hempworkshop', 1, 180, 1, {'planks': 15, 'copperingot': 5, 'hemp': 5}, 'hempstrains'),
         ('noticeboard', 1, 120, 1, {'planks': 6, 'linen': 1}, 'pipliz.tailoring'),
         ('bakehouse', 1, 240, 1, {'stonebricks': 10, 'planks': 10, 'copperingot': 5}, 'baking'),
         ('brewery', 1, 240, 1, {'planks': 20, 'copperingot': 15, 'potempty': 5}, 'brewing'),
@@ -236,7 +273,18 @@ RECIPES = {
         ('machinegun', 1, 240, 3, {'steelpipe*': 6, 'steelparts': 8, 'metalgear': 4, 'plastic*': 4}, 'machineguns'),
         ('gunnernightjob', 1, 180, 2, {'machinegun*': 1, 'concrete*': 10}, 'machineguns'), ('gunnerdayjob', 1, 180, 0, {'machinegun*': 1, 'concrete*': 10}, 'machineguns')],
 }
+# What follows '#' only keeps the names of recipes with the same product apart.
+RECIPES['hempworker'] = [
+    ('hemptea', 4, 40, 20, {'hemp': 1, 'potwater': 1, 'firewood': 1}, 'hempstrains'),
+    ('spacecake', 3, 60, 30, {'whitewidow*': 2, 'potflour': 1, 'firewood': 1}, 'hempstrains'),
+    ('cbdoil', 3, 60, 40, {'charlottesweb*': 5, 'potempty': 1}, 'hempstrains'),
+    ('hempcrete', 5, 45, 10, {'hemp': 3, 'clay': 2, 'stonerubble': 1}, 'hempstrains'),
+    ('growbox', 1, 180, 2, {'planks': 8, 'copperingot': 10, 'glasspiece': 4, 'linen': 2}, 'hempgrow'),
+    *((f'joint#{k}', round(s[1] / 5), 45, 40, {k + '*': 3, 'hemp': 1}, s[7]) for k, s in STRAINS.items() if s[1] > s[2]),
+    *((f'rosin{k}', 1, 90, 10, {k + '*': 10, 'potwater': 2, 'linen': 1}, 'hempbreeding' if s[7] == 'hempbreeding' else 'hemprosin') for k, s in STRAINS.items())]
 TRADE = {'barleybeer': (5, P + '.brewing'), 'berrywine': (18, P + '.brewing'), 'pocketwatch': (140, P + '.clockmaking'), 'flowerpot': (35, 'pipliz.pottery'), 'barrel': (25, 'pipliz.trading')}     # points the merchant pays from the start
+TRADE['joint'] = (5, P + '.hempstrains')
+TRADE.update({'rosin' + k: (rosin_price(s), P + ('.hempbreeding' if s[7] == 'hempbreeding' else '.hemprosin')) for k, s in STRAINS.items()})
 PRICES = {'radio': 400, 'fridge': 900, 'television': 1600}
 # quests that lead through the age: (title CZ, EN, text CZ, EN, conditions, reward)
 made = lambda item, n: {'type': 'craftedItemCount', 'item': P + item, 'amount': n}
@@ -271,6 +319,8 @@ HOME_QUESTS = [
      [hired('herbalist'), made('healingsalve', 30), made('smokebrazier', 2)], {P + 'healingsalve': 30, P + 'smokeherbs': 50}, 'healingsalve', 'foodsource'),
     ('clocks', 'Přesný stroj', 'Precision', ['Vyzkoumej Řemesla 4 a zaměstnej Hodináře.', 'Vyrob 10 kapesních hodinek pro kupce.', 'Vyrob 2 balisty.'], ['Research Crafts 4 and hire a Clockmaker.', 'Make 10 pocket watches for the merchant.', 'Make 2 ballistas.'],
      [hired('clockmaker'), made('pocketwatch', 10), made('ballista', 2)], {'crossbowbolt': 300, P + 'grandclock': 2}, 'pocketwatch', 'foodsource'),
+    ('hemp', 'Zelené zlato', 'Green Gold', ['Vyzkoumej Konopí 1 a zaměstnej Konopáře v Konopné dílně.', 'Příkazovým nástrojem založ pole odrůdy a ubal 30 jointů.', 'Vyrob growbox, postav ho a pravým klikem vyber odrůdu.', 'Vylisuj 5 live rosinů White Widow.'], ['Research Hemp 1 and hire a Hemp Crafter at a Hemp Workshop.', 'Lay out a field of a strain with the Command Tool and roll 30 joints.', 'Make a grow box, place it and right-click it to choose a strain.', 'Press 5 White Widow live rosins.'],
+     [hired('hempworker'), made('joint', 30), made('growbox', 1), made('rosinwhitewidow', 5)], {P + 'growbox': 1, P + 'cbdoil': 30}, 'whitewidow', 'foodsource'),
     ('wonders', 'Divy kolonie', 'Wonders of the Colony', ['Postav Studnu přání.', 'Postav Měděnou kašnu.', 'Postav Zlatého zakladatele.', 'Postav Ocelový orloj.'], ['Build the Wishing Well.', 'Build the Copper Fountain.', 'Build the Golden Founder.', 'Build the Steel Clock.'],
      [made('wonderwell', 1), made('wonderfountain', 1), made('wonderstatue', 1), made('wonderclock', 1)], {P + 'streetlamp': 50, P + 'trophy': 1}, 'wonderstatue', 'foodsource'),
 ]
