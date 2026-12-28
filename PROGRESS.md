@@ -12,6 +12,12 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 2. `test/HempLive.cs` passes (planting, leaf, harvest, workshop). It used to pick the field nearest the banner, which in the owner's world is dead: its box `[339:167:711]-[343:167:715]` lies one block underground, so no farmer comes. The test now takes the nearest field that holds a crop. Run it with 330 seconds.
 3. Then: build, install once the game is closed (back up to `world_backups/`), release.
 
+## Detailed plant (client add-on), 2026-12-28
+- `render/hempreal.py` writes one ripe plant (Gorilla Glue, about 200,000 triangles: too many for whole fields, cut after the look is agreed) and a 2K sheet; `mod/client/HempLook.cs` swaps `Mesh`, `Material` and `MeshUV2` of the game's `WorldRenderer.MeshedBlockListRenderer`. In the test copy the log says "hemp 1 of 1 plants detailed".
+- **Not yet seen in the game.** Photos of the test copy show no block models at all, the game's own included, with the old add-on too. Tried without effect: waiting for the client to enter the world, teleporting again, at least 8 rendered frames. The game hands models over only when `PlayerCamera.lastRenderFrame` is the frame before (`ShouldSubmitImmediateDraws`). The photo tools carry these attempts; they are unproven.
+- Only a Blender preview exists (scratchpad `prev.py`), not shown to the owner as the game.
+- Something tall near the banner of the owner's world throws a large shadow on the photo stage: move the stage before taking the picture to show.
+
 ## Facts about the client, measured in the game
 - Block models: UV from the mesh is used (`s`/`t` in PLY, `TEXCOORD_0` in GLB), texture chosen by the type's `sideall`, vertex colours multiply it.
 - `customData.useNormalMap` and `useHeightMap` work; the height map gives strong relief.

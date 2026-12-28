@@ -35,6 +35,7 @@ namespace AmbryVisuals
         private Cubemap milkyWay;
         private readonly Meadow meadow = new Meadow();
         private readonly Foley foley = new Foley();
+        private readonly HempLook hemp = new HempLook();
         private int grassReports;
         private float nextGrassReport;
         private TOD_Scattering[] hazes = new TOD_Scattering[0];
@@ -99,11 +100,12 @@ namespace AmbryVisuals
                 {
                     meadow.Draw(FloatingOrigin.FakeToReal(eye.transform.position));
                     foley.Update(FloatingOrigin.FakeToReal(eye.transform.position));
+                    hemp.Update();
                     if (grassReports < 3 && Time.time > nextGrassReport)
                     {
                         grassReports++;
                         nextGrassReport = Time.time + 20f;
-                        Report(foley.Played + " tool sounds, " + meadow.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
                     }
                 }
                 else
