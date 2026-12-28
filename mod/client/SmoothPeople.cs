@@ -112,18 +112,32 @@ namespace AmbryVisuals
         private void Read(AnimationManager.MeshData people)
         {
             Mesh mesh = people.StaticMesh;
-            if (!mesh.isReadable || mesh.vertexCount > Most || mesh.GetIndexCount(0) > Most || mesh.GetVertexBufferStride(0) != Stride || mesh.indexFormat != IndexFormat.UInt16 || mesh.GetVertexAttributeFormat(VertexAttribute.Normal) != VertexAttributeFormat.Float16)
+            if (!mesh.isReadable || mesh.subMeshCount != 1 || mesh.GetVertexBufferStride(0) != Stride || mesh.indexFormat != IndexFormat.UInt16 || mesh.GetVertexAttributeFormat(VertexAttribute.Normal) != VertexAttributeFormat.Float16)
             {
                 foreign++;
                 return;
             }
-            Work work = idle.Pop();
-            work.Mesh = mesh;
-            work.Ragdoll = people.Bones != null && people.Bones.Length == 16 ? people.SkinnedMesh : null;                                       // only bodies of 16 bones can fall
+            Work work;
             using (Mesh.MeshDataArray data = Mesh.AcquireReadOnlyMeshData(mesh))
             {
                 NativeArray<Vertex> source = data[0].GetVertexData<Vertex>();
                 NativeArray<ushort> corners = data[0].GetIndexData<ushort>();
+                if (source.Length > Most || corners.Length > Most || corners.Length % 3 != 0)          // the lengths that are copied, not what the mesh says about itself
+                {
+                    foreign++;
+                    return;
+                }
+                for (int i = 0; i < corners.Length; i++)
+                {
+                    if (corners[i] >= source.Length)
+                    {
+                        foreign++;
+                        return;
+                    }
+                }
+                work = idle.Pop();
+                work.Mesh = mesh;
+                work.Ragdoll = people.Bones != null && people.Bones.Length == 16 ? people.SkinnedMesh : null;                                   // only bodies of 16 bones can fall
                 work.VertexCount = source.Length;
                 work.IndexCount = corners.Length;
                 NativeArray<Vertex>.Copy(source, 0, work.Vertices, 0, source.Length);
