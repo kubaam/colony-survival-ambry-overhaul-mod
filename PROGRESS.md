@@ -14,8 +14,9 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 
 ## Detailed plant (client add-on), 2026-12-28
 - `render/hempreal.py` writes one ripe plant (Gorilla Glue, about 200,000 triangles: too many for whole fields, cut after the look is agreed) and a 2K sheet; `mod/client/HempLook.cs` swaps `Mesh`, `Material` and `MeshUV2` of the game's `WorldRenderer.MeshedBlockListRenderer`. In the test copy the log says "hemp 1 of 1 plants detailed".
-- **Not yet seen in the game.** Photos of the test copy show no block models at all, the game's own included, with the old add-on too. Tried without effect: waiting for the client to enter the world, teleporting again, at least 8 rendered frames. The game hands models over only when `PlayerCamera.lastRenderFrame` is the frame before (`ShouldSubmitImmediateDraws`). The photo tools carry these attempts; they are unproven.
-- Only a Blender preview exists (scratchpad `prev.py`), not shown to the owner as the game.
+- Seen in the game on 2026-12-28 (test copy, `test/photo.sh` then `run.sh Photo.cs 600`). The owner has the picture next to real plants and has not answered yet.
+- Why photos showed no block models: the game puts the camera back to the middle of its parent every frame and picks the models to draw from there, and with culling switched off the model renderer gets an empty map of visible chunks. `PhotoClient.cs` now gives the camera a parent at the place of the picture and leaves culling on; `Photo.cs` waits for the client's `in_world` file before it teleports. All cameras of `cams.txt` work now.
+- Asked by the owner on 2026-12-28: real size, at most 2 blocks tall, growth in stages, no flowers at once. Plan: four stages (seedling, leafy bush, early flower, ripe).
 - Something tall near the banner of the owner's world throws a large shadow on the photo stage: move the stage before taking the picture to show.
 
 ## Facts about the client, measured in the game

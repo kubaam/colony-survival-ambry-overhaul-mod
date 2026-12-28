@@ -220,7 +220,7 @@ def blade(r, w, h, teeth, frost):
     col = dark + (mid - dark) * (mottle * .75 + grain * .25)[..., None]
     col = col * (1 - .10 * quilt[..., None]) + (pale - col) * np.clip(vein * .85 + net * .28, 0, 1)[..., None]
     high = .55 - .42 * vein - .12 * net + .30 * (1 - quilt) * .5 + .05 * grain
-    gloss = .34 + .10 * grain - .10 * vein
+    gloss = .16 + .08 * grain - .06 * vein
     if frost:                                                     # resin heads, thickest near the flower
         x = np.linspace(0, 1, w)[None]; dots = (r.rand(h, w) < .10 * (1.15 - x) * frost).astype(float)
         dots = np.asarray(Image.fromarray((dots * 255).astype('u1')).filter(ImageFilter.GaussianBlur(.7)), float) / 255 * 2.6
@@ -239,12 +239,12 @@ def sheet(look):
         x, y, w, h = REGION[region]; c, h_, g = blade(r, w, h, TEETH[region], frost); put(region, np.clip(c * (tint if not frost else tint * .5 + .5), 0, 1), h_, g)
     x, y, w, h = REGION['calyx']                                # flower skin: ribbed green, crowded with resin heads
     ribs = .5 + .5 * np.sin(np.linspace(0, 150, w)[None] + fractal(r, (w, h), (10, 10)) * 9); mott = fractal(r, (w, h), (14, 14))
-    c = (bud * np.array((.92, .98, .66)))[None, None] * (.74 + .36 * mott[..., None]) * (1 - .12 * ribs[..., None])
+    c = (bud * np.array((.50, .66, .34)))[None, None] * (.74 + .36 * mott[..., None]) * (1 - .12 * ribs[..., None])
     c = c + (np.array((.42, .30, .52)) - c) * np.clip(fractal(r, (w, h), (5, 5)) - .62, 0, 1)[..., None] * 1.2   # a little purple in places
     dots = np.zeros((h, w)); n = 11000; px, py = r.randint(2, w - 2, n), r.randint(2, h - 2, n); dots[py, px] = 1
     big = np.asarray(Image.fromarray((dots * 255).astype('u1')).filter(ImageFilter.GaussianBlur(1.1)), float) / 255 * 5.5; big = np.clip(big, 0, 1)
-    c = c + (np.array((.90, .92, .80)) - c) * big[..., None] * .55
-    put('calyx', np.clip(c, 0, 1), .45 + .10 * ribs + .45 * big, .40 + .40 * big)
+    c = c + (np.array((.78, .84, .62)) - c) * big[..., None] * .40
+    put('calyx', np.clip(c, 0, 1), .45 + .10 * ribs + .45 * big, .18 + .30 * big)
     x, y, w, h = REGION['stem']                                 # fibrous stem, ridged along its length
     ridge = .5 + .5 * np.sin(np.linspace(0, 2 * math.pi * 9, w)[None] + fractal(r, (w, h), (2, 20))[..., :] * 2.5); fibre = fractal(r, (w, h), (90, 6), 3)
     c = np.array((.30, .43, .16))[None, None] * (.90 + .08 * ridge[..., None] + .14 * fibre[..., None]); c = c + (np.array((.55, .42, .30)) - c) * np.clip(fractal(r, (w, h), (3, 8)) - .60, 0, 1)[..., None] * 1.4
@@ -253,7 +253,7 @@ def sheet(look):
     t = np.linspace(0, 1, w)[None, :, None]; c = np.array((.96, .93, .80)) * (1 - t ** .7) + hair[None, None] * t ** .7; c = c * (.92 + .16 * fractal(r, (w, h), (40, 4), 2)[..., None])
     put('pistil', np.clip(c, 0, 1), .5, .35)
     gy, gx = np.gradient(high); s_ = 5.0; nrm = np.stack([-gx * s_, gy * s_, np.full_like(gx, 1 / 14.0)], -1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-    return col, nrm * .5 + .5, np.stack([high, np.clip(gloss, 0, 1), np.full_like(high, .22)], -1)
+    return col, nrm * .5 + .5, np.stack([high, np.clip(gloss, 0, 1), np.full_like(high, .10)], -1)
 
 
 def save(folder, look):
