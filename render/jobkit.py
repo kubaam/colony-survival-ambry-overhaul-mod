@@ -290,7 +290,7 @@ def fan(m, b, at, out, size, col, fingers=5, up=(0, 1, 0), stem=.35):
     out, up = unit(out), unit(up); side = np.cross(up, out); at = A(at); hub = at + out * size * stem
     if stem: tube(m, b, (at, hub), (size * .012, size * .009), A(col) * .9, 3)
     for j in range(-(fingers // 2), fingers // 2 + 1):
-        a = j * (.50 if fingers > 5 else .62); leaflet(m, b, hub, out * math.cos(a) + side * math.sin(a), up, size * (1 - .19 * abs(j)), A(col) * (1 + .05 * (j % 2)), 5 if size > .09 else 3)
+        a = j * (.50 if fingers > 5 else .62); leaflet(m, b, hub, out * math.cos(a) + side * math.sin(a), up, size * (1 - .19 * abs(j)), A(col) * (1 + .05 * (j % 2)), 4 if size > .16 else 2)
 
 
 def cola(m, b, low, high, r, count, seed=0, sugar=5, tint=(.25, .40, .10)):
@@ -396,9 +396,9 @@ def held(m, kind, z, side):
         tube(m, b, [g(0, 0, n) for n in (-.135, -.130, .130, .135)], (.010, .0135, .0135, .010), (.06, .06, .07), 10); tube(m, b, (g(.0, 0, -.018), g(0, 0, .018)), .0185, STEEL, 10)
         tube(m, b, (g(.010, 0, 0), g(LEVER - .02, 0, 0)), (.0100, .0125), STEEL, 9); tube(m, b, (g(LEVER, 0, -.034), g(LEVER, 0, .034)), .026, (.52, .10, .06), 14); tube(m, b, (g(LEVER, 0, -.042), g(LEVER, 0, .042)), .010, STEEL, 9)
     elif kind == 'hempstalk':
-        hemp(m, b, g(-HOLD, 0, 0), g(1.42 - HOLD, 0, 0), 3)
+        hemp(m, b, g(-HOLD, 0, 0), g(1.42 - HOLD, 0, 0), 3, flowers=16)
     elif kind == 'hempbundle':
-        for i in range(4): a = i * 1.571 + .5; o = np.array((0, math.cos(a), math.sin(a))); hemp(m, b, g(*(np.array((-.42 - .02 * i, 0, 0)) - o * .018)), g(*(np.array((.56 + .03 * (i % 3), 0, 0)) + o * .080)), 20 + i, .15, (0, .3, 1), 18, 3)
+        for i in range(3): a = i * 2.094 + .5; o = np.array((0, math.cos(a), math.sin(a))); hemp(m, b, g(*(np.array((-.42 - .02 * i, 0, 0)) - o * .018)), g(*(np.array((.56 + .03 * (i % 3), 0, 0)) + o * .080)), 20 + i, .16, (0, .3, 1), 8, 1)
         for x in (-.150, -.141): tube(m, b, [g(x, .020 * math.cos(a), .020 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 11)], .0045, (.50, .36, .16), 5)
     else:
         return False

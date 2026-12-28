@@ -125,6 +125,10 @@ with zipfile.ZipFile(here / 'mod/AmbryColonists.zip', 'w', zipfile.ZIP_DEFLATED,
         if p.is_file(): z.write(p, p.relative_to(out.parent))
 print(len(types), 'types', len(jobs), 'jobs', len(monsters), 'monsters', len(clips), 'clips', 'locale root', path, 'zip MB', round(os.path.getsize(here / 'mod/AmbryColonists.zip') / 1e6, 1))
 
+def triangles(q):                                              # the game gives every triangle of a person its own corners and counts them with 16 bits
+    raw = q.read_bytes(); j = json.loads(raw[20:20 + int.from_bytes(raw[12:16], 'little')]); return sum(j['accessors'][p['indices']]['count'] for m in j.get('meshes', []) for p in m['primitives']) // 3
+wrong = {str(q): n for q in {t['mesh'] for t in types} for n in [triangles(out / q)] if n > 21845}
+assert not wrong, ('too many triangles for the game', wrong)
 def joints(q):                                                 # the client refuses a model whose bones differ from its clip's
     raw = q.read_bytes(); j = json.loads(raw[20:20 + int.from_bytes(raw[12:16], 'little')]); return [j['nodes'][i]['name'] for i in j['skins'][0]['joints']]
 bones = {q: joints(out / q) for t in types for q in (t['mesh'], t['animation'])}

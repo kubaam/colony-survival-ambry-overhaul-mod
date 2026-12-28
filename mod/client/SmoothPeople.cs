@@ -32,20 +32,26 @@ namespace AmbryVisuals
 
         private const int Stride = 36;
 
-        /// <summary>One mesh on its way. The buffers are used again: fresh ones for every mesh made the game stop for 50 ms to clean up.</summary>
+        /// <summary>Room in the buffers and the end of 16-bit corners. A larger person is left alone: copying one wrote past the buffers and crashed the client.</summary>
+        private const int Most = 65536;
+
+        /// <summary>
+        /// One mesh on its way. The buffers are used again: fresh ones for every mesh made the game stop for 50 ms to clean up.
+        /// What is exchanged with the game lies in native memory, so nothing has to be pinned.
+        /// </summary>
         private sealed class Work
         {
             public Mesh Mesh;
             public Mesh Ragdoll;
             public int VertexCount;
             public int IndexCount;
-            public ushort[] Triangles = new ushort[0];
-            public readonly Vertex[] Vertices = new Vertex[65536];
-            public readonly Vector3[] Areas = new Vector3[65536];
-            public readonly Vector3[] Facing = new Vector3[65536];
-            public readonly int[] Next = new int[65536];
-            public readonly int[] Head = new int[65536];
-            public readonly Dictionary<(int, int, int, ushort), int> First = new Dictionary<(int, int, int, ushort), int>(65536);
+            public NativeArray<ushort> Triangles = new NativeArray<ushort>(Most, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+            public NativeArray<Vertex> Vertices = new NativeArray<Vertex>(Most, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+            public readonly Vector3[] Areas = new Vector3[Most];
+            public readonly Vector3[] Facing = new Vector3[Most];
+            public readonly int[] Next = new int[Most];
+            public readonly int[] Head = new int[Most];
+            public readonly Dictionary<(int, int, int, ushort), int> First = new Dictionary<(int, int, int, ushort), int>(Most);
             public Exception Error;
         }
 
@@ -106,7 +112,7 @@ namespace AmbryVisuals
         private void Read(AnimationManager.MeshData people)
         {
             Mesh mesh = people.StaticMesh;
-            if (!mesh.isReadable || mesh.GetVertexBufferStride(0) != Stride || mesh.indexFormat != IndexFormat.UInt16 || mesh.GetVertexAttributeFormat(VertexAttribute.Normal) != VertexAttributeFormat.Float16)
+            if (!mesh.isReadable || mesh.vertexCount > Most || mesh.GetIndexCount(0) > Most || mesh.GetVertexBufferStride(0) != Stride || mesh.indexFormat != IndexFormat.UInt16 || mesh.GetVertexAttributeFormat(VertexAttribute.Normal) != VertexAttributeFormat.Float16)
             {
                 foreign++;
                 return;
@@ -120,10 +126,6 @@ namespace AmbryVisuals
                 NativeArray<ushort> corners = data[0].GetIndexData<ushort>();
                 work.VertexCount = source.Length;
                 work.IndexCount = corners.Length;
-                if (work.Triangles.Length < corners.Length)
-                {
-                    work.Triangles = new ushort[Math.Max(corners.Length, 65536)];
-                }
                 NativeArray<Vertex>.Copy(source, 0, work.Vertices, 0, source.Length);
                 NativeArray<ushort>.Copy(corners, 0, work.Triangles, 0, corners.Length);
             }
@@ -172,8 +174,8 @@ namespace AmbryVisuals
         /// </summary>
         private static void Smooth(Work work)
         {
-            Vertex[] vertices = work.Vertices;
-            ushort[] triangles = work.Triangles;
+            NativeArray<Vertex> vertices = work.Vertices;
+            NativeArray<ushort> triangles = work.Triangles;
             Vector3[] areas = work.Areas, facing = work.Facing;
             int[] next = work.Next, head = work.Head;
             Dictionary<(int, int, int, ushort), int> first = work.First;
@@ -217,7 +219,9 @@ namespace AmbryVisuals
                 if (length > 0f)
                 {
                     sum /= length;
-                    vertices[i].Normal = new half4(new half(sum.x), new half(sum.y), new half(sum.z), vertices[i].Normal.w);
+                    Vertex vertex = vertices[i];
+                    vertex.Normal = new half4(new half(sum.x), new half(sum.y), new half(sum.z), vertex.Normal.w);
+                    vertices[i] = vertex;
                 }
             }
         }

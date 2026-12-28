@@ -35,6 +35,9 @@ def place(region, u, v):
     return np.stack([(x + u * w) / SHEET, 1 - (y + v * h) / SHEET], -1)
 
 
+DAYLIGHT = np.array((.60, .76, .92))                             # the game's sun and picture grading make everything paler and yellower; measured on photos, taken off when a model is written
+
+
 class Mesh:
     def __init__(s, seed):
         s.r = np.random.RandomState(seed)
@@ -60,13 +63,13 @@ class Mesh:
         with open(path, 'wb') as f:
             f.write(b'AMSH' + struct.pack('<II', len(p), len(t)))
             f.write(p.astype('<f4').tobytes()); f.write(n.astype('<f4').tobytes()); f.write(uv.astype('<f4').tobytes())
-            f.write(np.c_[np.clip(c, 0, 1) * 255, np.full(len(p), 255)].round().astype('u1').tobytes()); f.write(t.astype('<i4').tobytes())
+            f.write(np.c_[np.clip(c * DAYLIGHT, 0, 1) * 255, np.full(len(p), 255)].round().astype('u1').tobytes()); f.write(t.astype('<i4').tobytes())
         return len(p), len(t)
 
 
 def ply(path, p, uv, c, t):
     """Model for the game's importer; returns the corners it makes of it."""
-    c = (np.clip(c, 0, 1) ** (1 / 2.2) * 255).round().astype(int)       # the importer turns PLY colours linear
+    c = (np.clip(c * DAYLIGHT, 0, 1) ** (1 / 2.2) * 255).round().astype(int)       # the importer turns PLY colours linear
     with open(path, 'w') as f:
         f.write(f'ply\nformat ascii 1.0\nelement vertex {len(p)}\nproperty float x\nproperty float y\nproperty float z\nproperty float s\nproperty float t\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nproperty uchar alpha\nelement face {len(t)}\nproperty list uchar uint vertex_indices\nend_header\n')
         f.writelines('%.4f %.4f %.4f %.4f %.4f %d %d %d 255\n' % (*q, *u, *k) for q, u, k in zip(p, uv, c)); f.writelines('3 %d %d %d\n' % tuple(k) for k in t)
