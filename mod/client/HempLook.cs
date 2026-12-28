@@ -43,20 +43,15 @@ namespace AmbryVisuals
             State = "hemp not loaded";
         }
 
-        /// <summary>Call every frame while the player is in a world; it looks once a second.</summary>
-        public void Update()
+        /// <summary>Call every frame outside a world: reads one file a turn, so the first world already shows the detailed models.</summary>
+        public void Preload()
         {
-            if (Time.unscaledTime < nextLook)
-            {
-                return;
-            }
-            nextLook = Time.unscaledTime + (unread.Count > 0 ? .1f : 1f);
             if (!loaded)
             {
                 loaded = true;
                 Load();
             }
-            if (unread.Count > 0)                                                            // one plant a turn: twenty at once would freeze the game for seconds
+            else if (unread.Count > 0)                                                       // all at once would freeze the game for seconds
             {
                 string path = unread.Dequeue();
                 string[] parts = Path.GetFileNameWithoutExtension(path).Split('.');
@@ -67,6 +62,17 @@ namespace AmbryVisuals
                 }
                 levels[Array.IndexOf(Levels, parts[1])] = Read(path);
             }
+        }
+
+        /// <summary>Call every frame while the player is in a world; it looks once a second.</summary>
+        public void Update()
+        {
+            Preload();                                                                       // whatever the menu left over
+            if (Time.unscaledTime < nextLook)
+            {
+                return;
+            }
+            nextLook = Time.unscaledTime + (unread.Count > 0 ? .1f : 1f);
             if (meshes.Count == 0)
             {
                 return;

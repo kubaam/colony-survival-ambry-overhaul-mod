@@ -105,18 +105,7 @@ namespace AmbryVisuals
                 {
                     meadow.Draw(FloatingOrigin.FakeToReal(eye.transform.position));
                     foley.Update(FloatingOrigin.FakeToReal(eye.transform.position));
-                    if (!hempBroken)
-                    {
-                        try
-                        {
-                            hemp.Update();
-                        }
-                        catch (Exception exception)                                         // a bad plant must not take the sky and the grass with it
-                        {
-                            hempBroken = true;
-                            Report("hemp disabled: " + exception);
-                        }
-                    }
+                    ShowHemp(true);
                     if (grassReports < 3 && Time.time > nextGrassReport)
                     {
                         grassReports++;
@@ -128,12 +117,38 @@ namespace AmbryVisuals
                 {
                     meadow.Clear();
                     foley.Clear();
+                    ShowHemp(false);
                 }
             }
             catch (Exception exception)
             {
                 Report("disabled: " + exception);
                 enabled = false;
+            }
+        }
+
+        /// <summary>A bad plant must not take the sky and the grass with it.</summary>
+        private void ShowHemp(bool inWorld)
+        {
+            if (hempBroken)
+            {
+                return;
+            }
+            try
+            {
+                if (inWorld)
+                {
+                    hemp.Update();
+                }
+                else
+                {
+                    hemp.Preload();
+                }
+            }
+            catch (Exception exception)
+            {
+                hempBroken = true;
+                Report("hemp disabled: " + exception);
             }
         }
 

@@ -19,6 +19,9 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 - Asked by the owner on 2026-12-28: real size, at most 2 blocks tall, growth in stages, no flowers at once. Plan: four stages (seedling, leafy bush, early flower, ripe).
 - Something tall near the banner of the owner's world throws a large shadow on the photo stage: move the stage before taking the picture to show.
 
+## Right from the first moment (owner, 2026-12-28)
+Everything must look right at once. `HempLook.Preload()` reads the detailed models already in the main menu, one file a frame, and `BestPicture.cs` sets the picture quality to maximum once (never the draw distance). Keep both when changing the client; new models for the add-on must be read by `Preload()` too.
+
 ## Colours in the game against Blender, measured on photos of 2026-12-28 04:27
 The game's light and picture grading wash the sheet out: flowers that are mid green in the Blender preview come out pale yellow-green and separate calyxes lose their contrast. Compare `D:/Temp/claude/s/355745458175/scratchpad/s7.png` (Blender) with `v_bud.png`, `v_ripe.png`, `v_row.png` in the same folder (game). So the sheet's flower and leaf greens must be darker, bluer and more saturated than what looks right in Blender, calyxes need clearly different tints from one another and a dark core between them, and gloss must stay low.
 
