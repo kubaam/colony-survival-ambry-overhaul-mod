@@ -8,12 +8,20 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 - Server test `test/HempTest.cs` and the regression `test/Test.cs` pass.
 
 ## Open
-1. **Looks: rejected by the owner.** Flowers read as eggs on bare stalks, painted (baked) shading looks bad, the target is hyperreal.
-2. `test/HempLive.cs` passes (planting, leaf, harvest, workshop). It used to pick the field nearest the banner, which in the owner's world is dead: its box `[339:167:711]-[343:167:715]` lies one block underground, so no farmer comes. The test now takes the nearest field that holds a crop. Run it with 400 seconds.
-3. Then: build, install once the game is closed (back up to `world_backups/`), release.
+1. **Looks: the owner has not seen the new hemp in the game yet.** Everything below was judged in Blender only.
+2. See in the game: plants, both stations in all four rotations, the crafter at the bench (are tray and dish on the right sides? he fits only the two long sides), the farmer in the field, the icons.
+3. `test/HempLive.cs` passed before the new models (planting, leaf, harvest, workshop). It used to pick the field nearest the banner, which in the owner's world is dead: its box `[339:167:711]-[343:167:715]` lies one block underground, so no farmer comes. The test now takes the nearest field that holds a crop. Run it with 400 seconds.
+4. Then: install once the game is closed (back up to `world_backups/`), release.
+
+## Hemp files, 2026-12-28
+- `render/hempreal.py`: five strains in four stages, detailed and plain, and their sheet. The game's own field hemp uses Charlotte's Web (stages 1 and 3).
+- `render/hempitems.py`: 16 item icons, rendered in one start of Blender by `erabuild.py`.
+- `render/hempstation.py`: workshop and grow box, detailed and plain, their sheet and icons. The bench top is at .50, because the crafter's clip needs it. The clip brings the lever, the snips and the finished joint; do not model them on the bench.
+- `render/workclips.py` `WHOLE`: complete work clips of the crafter and the farmer; `python render/workclips.py` checks feet, reach and loop.
+- After a change of `hempreal.py` run `erabuild.py` and `mod/make.sh` together: sheet, plain and detailed models must come from one version.
 
 ## Detailed plant (client add-on), 2026-12-28
-- `render/hempreal.py` writes one ripe plant (Gorilla Glue, about 200,000 triangles: too many for whole fields, cut after the look is agreed) and a 2K sheet; `mod/client/HempLook.cs` swaps `Mesh`, `Material` and `MeshUV2` of the game's `WorldRenderer.MeshedBlockListRenderer`. In the test copy the log says "hemp 1 of 1 plants detailed".
+- `mod/client/HempLook.cs` swaps `Mesh`, `Material` and `MeshUV2` of the game's `WorldRenderer.MeshedBlockListRenderer` for the detailed models of plants and stations.
 - Seen in the game on 2026-12-28 (test copy, `test/photo.sh` then `run.sh Photo.cs 600`). The owner has the picture next to real plants and has not answered yet.
 - Why photos showed no block models: the game puts the camera back to the middle of its parent every frame and picks the models to draw from there, and with culling switched off the model renderer gets an empty map of visible chunks. `PhotoClient.cs` now gives the camera a parent at the place of the picture and leaves culling on; `Photo.cs` waits for the client's `in_world` file before it teleports. All cameras of `cams.txt` work now.
 - Asked by the owner on 2026-12-28: real size, at most 2 blocks tall, growth in stages, no flowers at once. Plan: four stages (seedling, leafy bush, early flower, ripe).

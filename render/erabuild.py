@@ -5,24 +5,23 @@ import json
 from pathlib import Path
 import numpy as np
 from era import *
-import crops
-import hempart
+import hempitems
 import hempreal
-import hemptex
+import hempstation
 from eramodels import STATIONS, cube_icon, icon, picture
 
 HERE = Path(__file__).resolve().parent
 BASE = os.environ['CS_GAME'] + '/gamedata/baseconfig/'
-STATIONS = {**STATIONS, 'hempworkshop': hempart.hempworkshop, 'growbox': hempart.growbox}
-LOOKS = {k: s[8] for k, s in STRAINS.items()}
-WILD = {'hempyoung': 1, 'hempwild': 3}                         # seedlings of every strain; the game's own field hemp in flower
+HEMPSTATIONS = {'hempworkshop': hempstation.hempworkshop, 'growbox': hempstation.growbox}
+STATIONS = {**STATIONS, **HEMPSTATIONS}
 HEMPSOIL = 8                                                   # a mark of our own beside the game's 1 arable, 2 marsh, 4 heath: hemp grows in every biome, other crops keep their rules
-PAINTED = {'sideall': P + SHEET, 'customData': {'useNormalMap': True}}     # models that lie on the hemp sheet
+STATIONSKIN = {'sideall': P + 'hempstation', 'customData': {'useNormalMap': True}}
+PLANTSKIN = {'sideall': P + 'hempreal', 'customData': {'useNormalMap': True}}
 
 
 def textures(out):
     import textures as T
-    w = T.Writer(out); hemptex.write(out, P + SHEET); hempreal.write(out, P + 'hempreal'); X, Y, N = T.X, T.Y, T.N
+    w = T.Writer(out); hempreal.write(out, P + 'hempreal'); hempstation.write(out, P + 'hempstation'); X, Y, N = T.X, T.Y, T.N
     grain, big, pits = T.noise(901, 1.0), T.noise(902, 2.4), np.clip(T.noise(903, 1.3) - 1.5, 0, 1)
     edge = lambda k: np.minimum(np.minimum((X * k) % 1, 1 - (X * k) % 1), np.minimum((Y * k) % 1, 1 - (Y * k) % 1)) / k
 
@@ -78,15 +77,11 @@ def textures(out):
 def draw(task):
     """Mesh and icon of one thing; returns its number of vertices, or nothing for things that are only an icon."""
     out, k = Path(task[0]), task[1]
-    if k in ('rawhemp', 'rawfibre'): hempart.icon(hempart.bundle() if k == 'rawhemp' else hempart.fibre(), out / f'icons/{P}{k}.png'); return k, None
+    if k in hempitems.KEYS: return k, None                     # drawn together at the end, by one start of Blender
     if k[:-1] in STRAINS and k[-1] in '1234': return k, hempreal.plain(hempreal.looks()[k[:-1]], int(k[-1]), str(out / f'meshes/{P}{k}.ply'))
-    if k in WILD: return k, hempart.plant(WILD[k]).write(out / f'meshes/{P}{k}.ply')
-    if k in STRAINS: hemptex.nugget(*map(crops.rgb, LOOKS[k][:3]), out / f'icons/{P}{k}.png'); return k, None
-    m = hempart.picture(k, LOOKS)
-    if m: hempart.icon(m, out / f'icons/{P}{k}.png'); return k, None
     if k in STATIONS:
         m = STATIONS[k]()
-        for t in ('day', 'night') if k in ('rifleman', 'gunner') else (None,): hempart.icon(m, out / f'icons/{P}{k}.png') if k in HEMP else icon(m, out / f'icons/{P}{k}{t + "job" if t else ""}.png', t)
+        for t in ('day', 'night') if k in ('rifleman', 'gunner') else (None,): hempstation.icon(m, out / f'icons/{P}{k}.png') if k in HEMPSTATIONS else icon(m, out / f'icons/{P}{k}{t + "job" if t else ""}.png', t)
         return k, m.write(out / f'meshes/{P}{k}.ply')
     if k in ITEMS or k in MEALS: icon(picture(k), out / f'icons/{P}{k}.png')
     else: cube_icon(out / f'textures/albedo/{P}{k}.png', out / f'icons/{P}{k}.png')
@@ -105,7 +100,8 @@ def main():
         with open(out / f, 'w', encoding='utf-8') as t: json.dump(o, t, ensure_ascii=False, indent=1)
     textures(str(out / 'textures'))
     with cf.ProcessPoolExecutor(8) as ex:
-        sizes = {k: n for k, n in ex.map(draw, [(str(out), k) for k in [*STATIONS, *ITEMS, *MEALS, *BLOCKS, *HOME, 'rawhemp', 'rawfibre', *WILD, *(s + n for s in STRAINS for n in '1234')]]) if n}
+        sizes = {k: n for k, n in ex.map(draw, [(str(out), k) for k in [*STATIONS, *ITEMS, *MEALS, *BLOCKS, *HOME, *(s + n for s in STRAINS for n in '1234')]]) if n}
+    hempitems.render_all(out / 'icons')
 
     types = {P + k: {'categories': [tab(k)], 'icon': pic(k), 'isPlaceable': False} for k in ITEMS}
     types.update({P + k: {'categories': ['food'], 'icon': pic(k), 'isPlaceable': False, 'colonyPointsMeal': v[4]} for k, v in MEALS.items()})
@@ -118,7 +114,7 @@ def main():
     types[P + 'ceilinglight']['customData'] = {'torches': {'merged': {'color': '#eef4ff', 'intensity': 6.0, 'range': 18, 'volume': 0.0}}}
     # Every strain is a field of its own: four stages (seedling, leafy bush, early flower, ripe) that grow by the hour, so a quick strain is ready earlier.
     # They grow on the ground of every biome, sand and snow included. The plants come from hempreal.py; clients with the add-on swap in its detailed ones.
-    field = {k: v for k, v in load('types.json')['hempstage2'].items() if k not in ('mesh', 'onRemoveType')} | {'sideall': P + 'hempreal', 'customData': {'useNormalMap': True}}; growables, areas = [], []
+    field = {k: v for k, v in load('types.json')['hempstage2'].items() if k not in ('mesh', 'onRemoveType')} | PLANTSKIN; growables, areas = [], []
     for k, s in STRAINS.items():
         for n in '1234': types[P + k + n] = {**field, 'mesh': f'./meshes/{P}{k}{n}.ply', **({'onRemove': [{'type': P + k, 'amount': s[4]}, {'type': P + k, 'chance': s[5]}, {'type': 'hemp', 'chance': .5}]} if n == '4' else {'onRemoveAmount': 0})}
         if not s[5]: types[P + k + '4']['onRemove'].pop(1)
@@ -127,24 +123,25 @@ def main():
         areas.append({'identifier': f'{P}.{k}', 'npcType': 'pipliz.hempfarmer', 'patchType': 'simpleFarm', 'fertileRequirement': HEMPSOIL, 'shouldTurnArableIntoDirt': True, 'stages': stages})
     areas.append({**next(j for j in load('areajobs.json') if j['identifier'] == 'pipliz.hempfarmer'), 'fertileRequirement': HEMPSOIL})     # the game's own hemp wanted a marsh
     soil = {k: {'blockFertility': v.get('blockFertility', 0) | HEMPSOIL} for k, v in load('types.json').items() if v.get('blockFertility') or k in ('sand', 'snow')}
-    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {**soil, 'hempstage1': {'requiredFertilityBelow': HEMPSOIL, 'mesh': f'./meshes/{P}hempyoung.ply', **PAINTED}, 'hempstage2': {'mesh': f'./meshes/{P}hempwild.ply', **PAINTED}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
+    # the game's own field hemp looks like Charlotte's Web, the strain grown for fibre and oil
+    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {**soil, 'hempstage1': {'requiredFertilityBelow': HEMPSOIL, 'mesh': f'./meshes/{P}charlottesweb1.ply', **PLANTSKIN}, 'hempstage2': {'mesh': f'./meshes/{P}charlottesweb3.ply', **PLANTSKIN}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
     save('strains.json', [{'key': k, 'name': s[0], 'thc': s[1], 'cbd': s[2], 'hours': s[3], 'box': s[6], 'science': f'{P}.{s[7]}'} for k, s in STRAINS.items()])      # read by Hemp.cs
     blocks = []
 
     def rotated(k, mesh, base):
         blocks.append({'typeName': P + k, 'generateType': 'rotateBlock', 'baseType': {'icon': pic(k), 'mesh': f'./meshes/{P}{mesh}.ply', 'isSolid': False, 'needsBase': True, 'sideall': 'neutral', 'onPlaceAudio': 'woodPlace', 'onRemoveAudio': 'woodDeleteLight', **base}})
     audio = {'hempworkshop': 'ambryrustle', 'bakehouse': 'ambryrustle', 'brewery': 'ambrypour', 'herbalisttable': 'ambrypour', 'clockbench': 'ambryratchet', 'machineshop': 'ambrysteam', 'concretemixer': 'ambrymixer', 'electricshop': 'ambryelectric', 'chemlab': 'ambrybubbling', 'armoury': 'gunsmith'}
-    high = {'hempworkshop': .70, 'bakehouse': .62, 'brewery': .80, 'herbalisttable': .72, 'clockbench': .74, 'machineshop': 1.08, 'concretemixer': .75, 'electricshop': .82, 'chemlab': .83, 'armoury': .91}
+    high = {'hempworkshop': 1.44, 'bakehouse': .62, 'brewery': .80, 'herbalisttable': .72, 'clockbench': .74, 'machineshop': 1.08, 'concretemixer': .75, 'electricshop': .82, 'chemlab': .83, 'armoury': .91}
     for k, v in SHOPS.items():
-        rotated(k, k, {**({'sideall': P + SHEET} if k in HEMP else {}), 'attachBehaviour': [{'id': 'craftingblock', 'npcType': 'pipliz.' + v[4], 'onCraftedAudio': audio[k], 'timeBetweenHauls': 40}], 'categories': [tab(k), 'job'], 'lightingTransparency': 150, 'pathingImpact': 'AsUntouchableSolid',
-                       'colliders': [{'min': [-.5, -.5, -.5], 'max': [.5, .08, .5]}, {'min': [-.25, .081, -.48], 'max': [.25, high[k], .48], 'impactsBlockPlacement': True}]})
+        top = hempstation.TOP if k in HEMPSTATIONS else .08
+        rotated(k, k, {**(STATIONSKIN if k in HEMPSTATIONS else {}), 'attachBehaviour': [{'id': 'craftingblock', 'npcType': 'pipliz.' + v[4], 'onCraftedAudio': audio[k], 'timeBetweenHauls': 40}], 'categories': [tab(k), 'job'], 'lightingTransparency': 150, 'pathingImpact': 'AsUntouchableSolid',
+                       'colliders': [{'min': [-.5, -.5, -.5], 'max': [.5, top, .5]}, {'min': [-.25, top + .001, -.48], 'max': [.25, high[k], .48], 'impactsBlockPlacement': True}]})
     for k, wide, top in (('radio', .16, -.06), ('fridge', .38, .49), ('television', .25, .36)):
         rotated(k, k, {'categories': [TAB, 'decorative'], 'lightingTransparency': 180, 'pathingImpact': 'AsUntouchableSolid', 'maxStackSize': 50, 'colliders': [{'min': [-wide, -.5, -.42], 'max': [wide, top, .42]}]})
     for k, wide, deep, top in (('gardenbench', .26, .48, .12), ('flowerpot', .22, .22, .20), ('barrel', .30, .30, .26), ('signpost', .10, .10, .5), ('autocrossbow', .34, .34, .30), ('infirmary', .32, .46, .5), ('weaponrack', .18, .44, .5), ('toolcart', .28, .44, .30), ('travelstone', .30, .30, .5), ('woodpile', .30, .46, .20), ('scarecrow', .14, .30, .5), ('marketstall', .40, .48, .5), ('trophy', .20, .20, .20), ('wonderwell', .46, .46, .5), ('wonderfountain', .46, .46, .5), ('wonderstatue', .32, .32, .5), ('wonderclock', .30, .30, .5), ('streetlamp', .16, .16, .5), ('ballista', .36, .44, .40), ('teslacoil', .30, .30, .5), ('smokebrazier', .24, .24, .10), ('tavern', .40, .48, .5), ('noticeboard', .10, .46, .5), ('grandclock', .18, .24, .5), ('growbox', .40, .46, .5)):
-        sheet = {'sideall': P + SHEET} if k in HEMP else {}
-        glow = {'streetlamp': ('#ffc77d', 9.0, .55, 18), 'smokebrazier': ('#ff8a3c', 5.0, .35, 10), 'teslacoil': ('#8fc4ff', 5.0, .60, 10), 'growbox': ('#d68cff', 4.0, .40, 7)}.get(k)
-        light = {'customData': {'torches': {'merged': {'color': glow[0], 'intensity': glow[1], 'offsety': glow[2], 'range': glow[3], 'volume': 0.0}}}} if glow else {}
-        rotated(k, k, {'categories': ['decorative'] + ([HEMPTAB] if k in HEMP else []) + (['light'] if light else []), 'lightingTransparency': 220, 'pathingImpact': 'AsUntouchableSolid', 'maxStackSize': 50, 'colliders': [{'min': [-wide, -.5, -deep], 'max': [wide, top, deep]}], **light, **sheet})
+        glow = {'streetlamp': ('#ffc77d', 9.0, .55, 18), 'smokebrazier': ('#ff8a3c', 5.0, .35, 10), 'teslacoil': ('#8fc4ff', 5.0, .60, 10), 'growbox': ('#ffd9a0', 4.0, .40, 7)}.get(k)
+        skin = STATIONSKIN if k in HEMPSTATIONS else {}; custom = {**skin.get('customData', {}), **({'torches': {'merged': {'color': glow[0], 'intensity': glow[1], 'offsety': glow[2], 'range': glow[3], 'volume': 0.0}}} if glow else {})}
+        rotated(k, k, {'categories': ['decorative'] + ([HEMPTAB] if k in HEMP else []) + (['light'] if glow else []), 'lightingTransparency': 220, 'pathingImpact': 'AsUntouchableSolid', 'maxStackSize': 50, 'colliders': [{'min': [-wide, -.5, -deep], 'max': [wide, top, deep]}], **skin, **({'customData': custom} if custom else {})})
     for k, (_, _, sleep, damage, cooldown, reach) in GUARDS.items():
         rotated(k + 'job', 'rifleman' if 'rifle' in k else 'gunner', {'attachBehaviour': [{'id': 'guard', 'npcType': 'pipliz.' + k, 'cooldownShot': cooldown, 'damage': damage, 'hitForce': 25, 'range': reach, 'onHitAudio': 'fleshHit', 'onShootAudio': 'ambryrifle' if 'rifle' in k else 'ambrymachinegun',
                                 'shootRequirements': [{'type': P + 'rifleammo'}], 'sleepType': sleep}], 'categories': [TAB, 'defense', 'guard'], 'lightingTransparency': 220, 'maxStackSize': 60, 'movementCost': 2, 'colliders': [{'min': [.22, -.5, -.36], 'max': [.38, -.36, -.12]}]})

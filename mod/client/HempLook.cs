@@ -14,7 +14,8 @@ namespace AmbryVisuals
     /// <summary>
     /// Detailed hemp. The game's importer gives every face its own normal, stops at 65,000 corners and shrinks textures to 256 px,
     /// so the server sends plain plants. Here their renderers get a smooth mesh and a material with its own 2K sheet instead.
-    /// Files come from render/hempreal.py: one gzipped "type name".level.mesh for each plant, stage and level of detail and three sheets in the folder below.
+    /// Files come from render/hempreal.py and render/hempstation.py: one gzipped "type name".level.mesh for each plant, station and level of detail
+    /// and the sheets of plants (sheet_*.png) and stations (station_*.png) in the folder below.
     /// </summary>
     public sealed class HempLook
     {
@@ -24,14 +25,23 @@ namespace AmbryVisuals
         private static readonly Type Renderer = typeof(WorldRenderer.MeshedBlockListRenderer);
         private static readonly FieldInfo ChunksOf = Renderer.GetField("chunks", Hidden);
         private static readonly string[] Levels = { "low", "mid", "full" };
+        private static readonly string[] Stations = { "ambryhempworkshop", "ambrygrowbox" };
+        /// <summary>A placed station has the type of its rotation. The game turns every block by a matrix of its own, so all four use one mesh.</summary>
+        private static readonly string[] Rotations = { "", "x+", "x-", "z+", "z-" };
         /// <summary>Corners of hemp triangles in the loaded world: past this many the picture stutters, whatever the game allows.</summary>
         private const long MostIndices = 24000000;
 
-        /// <summary>For every plant its meshes from the plainest to the finest; missing ones are null.</summary>
+        /// <summary>Sheets of one kind of model and the game's material that shows them.</summary>
+        private sealed class Look
+        {
+            public readonly Texture2DArray[] Sheets = new Texture2DArray[4];
+            public Material Material;
+        }
+
+        /// <summary>For every plant and station its meshes from the plainest to the finest; missing ones are null.</summary>
         private readonly Dictionary<string, Mesh[]> meshes = new Dictionary<string, Mesh[]>();
         private readonly Queue<string> unread = new Queue<string>();
-        private readonly Texture2DArray[] sheets = new Texture2DArray[4];
-        private Material material;
+        private readonly Look plants = new Look(), stations = new Look();
         private Material basis;
         private float nextLook;
         private bool loaded;
@@ -78,35 +88,68 @@ namespace AmbryVisuals
                 return;
             }
             Material current = WorldRenderer.GetMeshMaterial(true, false, false);
-            if (material == null || basis != current)                                        // the game rebuilds its materials when the texture quality changes
+            if (plants.Material == null || basis != current)                                 // the game rebuilds its materials when the texture quality changes
             {
                 basis = current;
-                material = new Material(current);
-                material.SetTexture("_MainTex", sheets[0]);
-                material.SetTexture("_BumpMap", sheets[1]);
-                material.SetTexture("_SpecialMap1", sheets[2]);
-                material.SetTexture("_SpecialMap2", sheets[3]);
+                Dress(plants, current);
+                Dress(stations, current);
             }
-            int swapped = 0, level = LevelNow();
-            foreach (KeyValuePair<string, Mesh[]> plant in meshes)
+            int swapped = 0, level, stationLevel;
+            LevelsNow(out level, out stationLevel);
+            foreach (KeyValuePair<string, Mesh[]> model in meshes)
             {
-                ItemTypes.ItemType type;
-                WorldRenderer.MeshedBlockListRenderer renderer;
-                if (!ItemTypes.TryGetType(plant.Key, out type) || type.Mesh == null || !WorldRenderer.TryGetMesh(type, out renderer) || renderer == null)
+                Look look = LookOf(model.Key);
+                Mesh mesh = Pick(model.Value, look == plants ? level : stationLevel);
+                Material material = look.Material;
+                bool found = false;
+                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key))
                 {
-                    continue;
-                }
-                Mesh mesh = Pick(plant.Value, level);
-                if (renderer.Mesh != mesh || renderer.Material != material)
-                {
+                    found = true;
+                    if (renderer.Mesh == mesh && renderer.Material == material)
+                    {
+                        continue;
+                    }
                     Renderer.GetProperty("Mesh", Hidden).SetValue(renderer, mesh, null);
                     Renderer.GetProperty("Material", Hidden).SetValue(renderer, material, null);
                     Renderer.GetProperty("MeshUV2", Hidden).SetValue(renderer, Rendering.CompressUV(new int4(0, 0, 0, 0)), null);   // the only layer of the sheets
                     ((System.Collections.IDictionary)Renderer.GetField("visibilityDataByMatrix", Hidden).GetValue(renderer)).Clear();   // bounds of the old mesh
                 }
-                swapped++;
+                if (found)
+                {
+                    swapped++;
+                }
             }
-            State = "hemp " + swapped + " of " + meshes.Count + " plants detailed, level " + Levels[level] + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+            State = "hemp " + swapped + " of " + meshes.Count + " models detailed, plants " + Levels[level] + ", stations " + Levels[stationLevel] + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+        }
+
+        private static void Dress(Look look, Material basis)
+        {
+            look.Material = new Material(basis);
+            look.Material.SetTexture("_MainTex", look.Sheets[0]);
+            look.Material.SetTexture("_BumpMap", look.Sheets[1]);
+            look.Material.SetTexture("_SpecialMap1", look.Sheets[2]);
+            look.Material.SetTexture("_SpecialMap2", look.Sheets[3]);
+        }
+
+        private Look LookOf(string name)
+        {
+            return Array.IndexOf(Stations, name) < 0 ? plants : stations;
+        }
+
+        /// <summary>The game's renderers of a model, each once: the rotations of a station usually share one.</summary>
+        private static HashSet<WorldRenderer.MeshedBlockListRenderer> RenderersOf(string name)
+        {
+            HashSet<WorldRenderer.MeshedBlockListRenderer> found = new HashSet<WorldRenderer.MeshedBlockListRenderer>();
+            for (int i = 0; i < (Array.IndexOf(Stations, name) < 0 ? 1 : Rotations.Length); i++)
+            {
+                ItemTypes.ItemType type;
+                WorldRenderer.MeshedBlockListRenderer renderer;
+                if (ItemTypes.TryGetType(name + Rotations[i], out type) && type.Mesh != null && WorldRenderer.TryGetMesh(type, out renderer) && renderer != null)
+                {
+                    found.Add(renderer);
+                }
+            }
+            return found;
         }
 
         /// <summary>The finest mesh not above `level` that has been read.</summary>
@@ -119,8 +162,11 @@ namespace AmbryVisuals
             return levels[level];
         }
 
-        /// <summary>The finest level at which all loaded plants fit into half of the corners the game draws in a frame; it hides whole chunks beyond that.</summary>
-        private int LevelNow()
+        /// <summary>
+        /// The finest levels at which all loaded models fit into half of the corners the game draws in a frame; it hides whole chunks beyond that.
+        /// Plants choose first. Stations get what the plants leave, at least a quarter, so that a row of workshops never makes the fields plain.
+        /// </summary>
+        private void LevelsNow(out int plantLevel, out int stationLevel)
         {
             long allowed = 10000000;
             switch ((SettingsVideo.EDetailCount)SavedVariables.Get.DetailRenderIndex)
@@ -131,19 +177,28 @@ namespace AmbryVisuals
                 case SettingsVideo.EDetailCount.Low: allowed = 1250000; break;
             }
             allowed = System.Math.Min(allowed / 2, MostIndices);
+            long used;
+            plantLevel = Finest(plants, allowed, out used);
+            stationLevel = Finest(stations, System.Math.Max(allowed - used, allowed / 4), out used);
+        }
+
+        /// <summary>The finest level of one kind of model within `allowed` corners, and the corners it takes.</summary>
+        private int Finest(Look look, long allowed, out long used)
+        {
             long[] total = new long[Levels.Length];
-            foreach (KeyValuePair<string, Mesh[]> plant in meshes)
+            foreach (KeyValuePair<string, Mesh[]> model in meshes)
             {
-                ItemTypes.ItemType type;
-                WorldRenderer.MeshedBlockListRenderer renderer;
-                if (!ItemTypes.TryGetType(plant.Key, out type) || type.Mesh == null || !WorldRenderer.TryGetMesh(type, out renderer) || renderer == null)
+                if (LookOf(model.Key) != look)
                 {
                     continue;
                 }
-                long count = Count(renderer);
-                for (int i = 0; i < total.Length; i++)
+                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key))
                 {
-                    total[i] += count * Pick(plant.Value, i).GetIndexCount(0);
+                    long count = Count(renderer);
+                    for (int i = 0; i < total.Length; i++)
+                    {
+                        total[i] += count * Pick(model.Value, i).GetIndexCount(0);
+                    }
                 }
             }
             int level = Levels.Length - 1;
@@ -151,6 +206,7 @@ namespace AmbryVisuals
             {
                 level--;
             }
+            used = total[level];
             return level;
         }
 
@@ -177,28 +233,42 @@ namespace AmbryVisuals
                 State = "hemp: no folder " + Folder;
                 return;
             }
-            string[] names = { "albedo", "normal", "hss" };
-            for (int i = 0; i < names.Length; i++)
-            {
-                string path = Path.Combine(Folder, "sheet_" + names[i] + ".png");
-                Texture2D picture = new Texture2D(2, 2, TextureFormat.RGBA32, false, i > 0);
-                if (!File.Exists(path) || !picture.LoadImage(File.ReadAllBytes(path)))
-                {
-                    State = "hemp: cannot read " + path;
-                    return;
-                }
-                sheets[i] = Layer(picture.width, picture.height, picture.GetPixels32(), i > 0);
-                UnityEngine.Object.Destroy(picture);
-            }
-            sheets[3] = Layer(4, 4, new Color32[16], true);                                  // nothing glows, nothing takes the block tint
+            bool plantsDyed = Dye(plants, "sheet_"), stationsDyed = Dye(stations, "station_");
             foreach (string level in Levels)
             {
                 foreach (string path in Directory.GetFiles(Folder, "*." + level + ".mesh"))
                 {
-                    unread.Enqueue(path);
+                    if (LookOf(Path.GetFileName(path).Split('.')[0]) == plants ? plantsDyed : stationsDyed)
+                    {
+                        unread.Enqueue(path);
+                    }
                 }
             }
-            State = "hemp: " + unread.Count + " meshes found";
+            State = (plantsDyed && stationsDyed ? "hemp: " : State + ", ") + unread.Count + " meshes found";
+        }
+
+        /// <summary>Reads the sheets of one kind; the last one, light in red, is optional.</summary>
+        private bool Dye(Look look, string prefix)
+        {
+            string[] names = { "albedo", "normal", "hss", "glow" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                string path = Path.Combine(Folder, prefix + names[i] + ".png");
+                if (i == 3 && !File.Exists(path))
+                {
+                    look.Sheets[i] = Layer(1, 1, new[] { new Color32(0, 255, 255, 255) }, true);         // as the game's neutral.png: no light, vertex colours count
+                    continue;
+                }
+                Texture2D picture = new Texture2D(2, 2, TextureFormat.RGBA32, false, i > 0);
+                if (!File.Exists(path) || !picture.LoadImage(File.ReadAllBytes(path)))
+                {
+                    State = "hemp: cannot read " + path;
+                    return false;
+                }
+                look.Sheets[i] = Layer(picture.width, picture.height, picture.GetPixels32(), i > 0);
+                UnityEngine.Object.Destroy(picture);
+            }
+            return true;
         }
 
         private static Texture2DArray Layer(int width, int height, Color32[] pixels, bool linear)

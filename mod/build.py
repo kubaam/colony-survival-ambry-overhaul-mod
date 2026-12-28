@@ -71,7 +71,7 @@ for k, v in blocks.items():
     if v.get('albedo') in have['albedo']:
         assert v['normal'] in have['normal'] and v['height'] in have['heightSmoothnessSpecularity'], k
         mapping[k] = v
-shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME, era.SHEET, 'hempreal']})
+shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME, 'hempreal', 'hempstation']})
 save(out / 'texturemapping.json', mapping); print(len(mapping) - 1, 'block materials')
 table = {}
 for q in sorted((here / 'render/mesh').glob('table*.json')): table.update(load(q))
@@ -81,8 +81,9 @@ shutil.copytree(era_, out / 'era', ignore=shutil.ignore_patterns('words_*', 'fil
 shutil.copytree(here / 'render/trees', out / 'meshes/trees'); shutil.copy(here / 'mod/names.json', out)
 save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()) if anim.stance(m)})
 (out / 'client').mkdir()
-for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'AmbryVisuals.cs', 'Meadow.cs', 'Foley.cs', 'Counter.cs', 'BestPicture.cs', 'HempLook.cs'): shutil.copy(here / 'mod/client' / q, out / 'client')
-(out / 'client/hemp').mkdir(); import subprocess; subprocess.run([sys.executable, str(here / 'render/hempreal.py'), str(out / 'client/hemp')], check=True)   # detailed hemp: the server never sends these files
+for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'AmbryVisuals.cs', 'Meadow.cs', 'Foley.cs', 'Counter.cs', 'BestPicture.cs', 'HempLook.cs', 'SmoothPeople.cs'): shutil.copy(here / 'mod/client' / q, out / 'client')
+(out / 'client/hemp').mkdir(); import subprocess
+for q in ('hempreal', 'hempstation'): subprocess.run([sys.executable, str(here / f'render/{q}.py'), str(out / 'client/hemp')], check=True)   # detailed hemp: the server never sends these files
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
 save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.16.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,

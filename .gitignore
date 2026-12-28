@@ -14,3 +14,5 @@ render/trees/
 render/snd/
 mod/*.dll
 mod/client/*.dll
+.token-savior-cache.json
+mod/*.exe

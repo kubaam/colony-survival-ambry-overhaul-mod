@@ -37,6 +37,7 @@ namespace AmbryVisuals
         private readonly Foley foley = new Foley();
         private readonly HempLook hemp = new HempLook();
         private bool hempBroken;
+        private readonly SmoothPeople people = new SmoothPeople();
         private int grassReports;
         private float nextGrassReport;
         private TOD_Scattering[] hazes = new TOD_Scattering[0];
@@ -99,6 +100,7 @@ namespace AmbryVisuals
                     PrepareMoon();
                     PrepareWeather();
                 }
+                people.Update();
                 Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength);
                 Camera eye = PlayerCamera.GetCamera(SeatIndex.Primary);
                 if (eye != null && ClientWrapper.IsAlive)
@@ -110,7 +112,7 @@ namespace AmbryVisuals
                     {
                         grassReports++;
                         nextGrassReport = Time.time + 20f;
-                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
                     }
                 }
                 else

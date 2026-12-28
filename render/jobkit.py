@@ -9,7 +9,7 @@ GLOW = (1.0, .42, .05); PAPER = (.85, .80, .66)
 CROPS = dict(alkanetfarmer=(.12, .09, .55), barleyfarmer=(.72, .52, .16), cabbagefarmer=(.20, .48, .10), cottonfarmer=(.90, .90, .88),
              flaxfarmer=(.22, .38, .85), hempfarmer=(.12, .34, .06), hollyhockfarmer=(.82, .12, .38), wheatfarmer=(.88, .58, .12),
              wisteriafarmer=(.50, .27, .80), wolfsbanefarmer=(.22, .07, .50), berryfarmer=(.55, .02, .09))
-SICKLE = ('barleyfarmer', 'wheatfarmer', 'flaxfarmer', 'hempfarmer')
+SICKLE = ('barleyfarmer', 'wheatfarmer', 'flaxfarmer')
 
 # job: (hat, hat colour, right-hand tool, left-hand item, item colour, apron colour)
 KIT = {n: ('straw', c, 'sickle' if n in SICKLE else 'knife' if n == 'cabbagefarmer' else None, 'basket', c, None) for n, c in CROPS.items()}
@@ -67,6 +67,8 @@ KIT.update(
     slingguard=('kettle', LEATHER, 'sling', None, None, None),
     grenadelauncherguard=('kettle', (.12, .17, .10), None, 'bomb', None, None),
     poisonguard=('cowl', (.08, .20, .07), None, 'flask', (.45, .06, .70), None),
+    hempfarmer=('straw', CROPS['hempfarmer'], 'hempsickle', 'hempbundle', None, None),
+    hempworker=('scarf', (.16, .24, .10), 'snips', 'hempbud', None, (.25, .18, .095)),
     baker=('toque', (.92, .84, .68), 'pin', 'loaf', None, (.80, .72, .58)),
     brewer=('flatcap', (.48, .30, .07), 'ladle', 'pail', (.82, .50, .08), (.30, .13, .05)),
     herbalist=('cowl', (.20, .36, .16), None, 'flask', (.30, .62, .18), (.62, .56, .40)),
@@ -79,7 +81,7 @@ KIT.update(
     rifleman=('kettle', (.13, .19, .09), 'rifle', None, None, None),
     gunner=('kettle', (.30, .28, .16), 'machinegun', None, None, None))
 # Professions of the industrial age and the game's model whose clothes they start from.
-NEW = dict(baker='cook', brewer='coppersmith', herbalist='forester', clockmaker='tinkerer', machinist='metallathe', concreteworker='constructor', electrician='engineer', chemist='researcher', armourer='gunsmith', rifleman='musketguard', gunner='handcannonguard')
+NEW = dict(baker='cook', brewer='coppersmith', herbalist='forester', clockmaker='tinkerer', machinist='metallathe', concreteworker='constructor', electrician='engineer', chemist='researcher', armourer='gunsmith', rifleman='musketguard', gunner='handcannonguard', hempworker='researcher')
 
 
 def A(*c):
@@ -243,7 +245,171 @@ class Tool:
 ANGLES = {'rod': 1.0, 'fork': 1.35, 'hoe': 1.35, 'shovel': 1.35, 'staff': 1.45, 'bow': .05, 'musket': -1.2, 'rifle': -1.2, 'machinegun': -1.2, 'crossbow': -1.2, 'handcannon': -1.2, 'pistol': -.9, 'torch': .95, 'sling': -1.2}
 
 
+# ---------------------------------------------------------------- the hemp people: closed gloved hands and things that fit into them
+GLOVES = dict(hempworker=(.050, .075, .060), hempfarmer=(.44, .27, .12))
+ROLLED = {'hempworker': .13, 'hempfarmer': .06}                  # height on the forearm where the rolled sleeve ends
+WRIST = -.14                                                     # the joint of the hand; grip and pinch are seen from it as (front, up, towards the palm)
+GRIP, PINCH = (0, -.060, .025), (.043, -.096, .036)
+ARM = dict(hempworker=.291, hempfarmer=.3125)                    # how far out the arms of the source models are (gen.Source.arm); the bones are at .26
+SICKLE_EDGE, BLADE, BUD = (.190, -.060, .150), (.128, -.142, .030), (.060, -.144, .036)          # where the sickle cuts, the snips cut and the flower sits
+
+
+def unit(v):
+    v = np.array(v, float); return v / np.linalg.norm(v)
+
+
+def tube(m, b, pts, radii, col, sides=6):
+    """Round rod along a path, closed at both ends."""
+    P = np.array(pts, float); radii = np.broadcast_to(radii, len(P)); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]
+    u = unit(np.cross(d[0], (0, 0, 1) if abs(d[0][2]) < .8 else (1, 0, 0))); rows = []
+    for q, t, r in zip(P, d, radii):
+        u = unit(u - t * (u @ t)); v = np.cross(t, u); rows.append([m.v(q + r * (math.cos(a) * u + math.sin(a) * v), A(col), b) for a in np.arange(sides) * 2 * math.pi / sides])
+    for low, high in zip(rows, rows[1:]):
+        for k in range(sides):
+            n = (k + 1) % sides; m.t += [(low[k], low[n], high[n]), (low[k], high[n], high[k])]
+    for row, q, flip in ((rows[0], P[0], True), (rows[-1], P[-1], False)):
+        o = m.v(q, A(col), b); m.t += [(o, row[(k + 1) % sides], row[k]) if flip else (o, row[k], row[(k + 1) % sides]) for k in range(sides)]
+
+
+def leaflet(m, b, at, along, up, size, col, teeth=4):
+    """Serrated leaflet, bent down along its length, with a paler underside."""
+    along, up = unit(along), A(up); side = unit(np.cross(up, along)); up = np.cross(along, side); at = A(at)
+    mid = [at + along * size * t - up * size * .28 * t * t for t in np.linspace(0, 1, teeth + 1)]
+    wide = lambda t: size * .088 * math.sin(math.pi * min(1, .04 + .96 * t) ** .85)
+    for face, c in ((1, A(col)), (-1, A(col) * (1.25, 1.15, 1.3))):
+        spine = [m.v(q, c * 1.12, b) for q in mid]
+        for s in (-1, 1):
+            low = [m.v(q + side * s * wide(k / teeth) * .85, c, b) for k, q in enumerate(mid)]
+            for k in range(teeth):
+                tip = m.v(mid[k] + (mid[k + 1] - mid[k]) * .80 + side * s * wide((k + .7) / teeth) * 1.30 + up * size * .02, c * .96, b)
+                for f in ((spine[k], low[k], tip), (spine[k], tip, low[k + 1]), (spine[k], low[k + 1], spine[k + 1])): m.t.append(f if s * face < 0 else f[::-1])
+
+
+def fan(m, b, at, out, size, col, fingers=5, up=(0, 1, 0), stem=.35):
+    """Palmate leaf on its stalk; `out` is where it points, `up` its upper side."""
+    out, up = unit(out), unit(up); side = np.cross(up, out); at = A(at); hub = at + out * size * stem
+    if stem: tube(m, b, (at, hub), (size * .012, size * .009), A(col) * .9, 3)
+    for j in range(-(fingers // 2), fingers // 2 + 1):
+        a = j * (.50 if fingers > 5 else .62); leaflet(m, b, hub, out * math.cos(a) + side * math.sin(a), up, size * (1 - .19 * abs(j)), A(col) * (1 + .05 * (j % 2)), 5 if size > .09 else 3)
+
+
+def cola(m, b, low, high, r, count, seed=0, sugar=5, tint=(.25, .40, .10)):
+    """Hemp flower: overlapping pointed calyxes around the stem, rust pistils and narrow sugar leaves between them."""
+    rnd = np.random.default_rng(seed); low, high = A(low), A(high); d = unit(high - low); size = np.linalg.norm(high - low); u = unit(np.cross(d, (.3, .1, 1))); v = np.cross(d, u)
+    tube(m, b, (low, high - d * size * .1), (r * .34, r * .18), A(tint) * .8, 5)
+    for i in range(count):
+        t = (i + .5) / count; a = i * 2.39996 + rnd.uniform(-.25, .25); o = math.cos(a) * u + math.sin(a) * v; w = r * (math.sin(math.pi * (.24 + .72 * t)) ** .75) * (1 + .22 * math.sin(2 * a + 9 * t + seed)) * rnd.uniform(.80, 1.15)
+        q = low + d * size * t * .96 + o * w * .55; axis = unit(o * (1 - .65 * t) + d * .85); k = r * .46 * rnd.uniform(.85, 1.2); c = A(tint) * rnd.uniform(.78, 1.28) * (1, 1, rnd.uniform(.8, 1.3))
+        e = unit(np.cross(axis, d + (.01, .02, .03))); f = np.cross(axis, e); foot, tip = m.v(q - axis * k * .3, c, b), m.v(q + axis * k * 2.3, c * 1.12, b); belly = [m.v(q + axis * k * .75 + (e * math.cos(j * 1.5708) + f * math.sin(j * 1.5708)) * k * .85, c, b) for j in range(4)]
+        for j in range(4): n = (j + 1) % 4; m.t += [(foot, belly[n], belly[j]), (belly[j], belly[n], tip)]
+        if i % 3 == 0:
+            hair = [q + axis * k * 1.7, q + axis * k * 1.8 + e * k * .16, q + axis * k * 2.7 + (o + e * rnd.uniform(-1, 1)) * k * .5]
+            for tri in (hair, hair[::-1]): m.t.append(tuple(m.v(h, (.66, .27, .06), b) for h in tri))
+    for i in range(sugar):
+        a = i * 2.2 + 1; o = math.cos(a) * u + math.sin(a) * v; t = .10 + .70 * i / max(1, sugar); leaflet(m, b, low + d * size * t + o * r * .5, o * .8 + d * .8, d - o * .5, r * 2.0, (.10, .24, .04), 3)
+
+
+def hemp(m, b, low, high, seed, size=.20, side=(0, 0, 1), flowers=26, pairs=6):
+    """Cut hemp stalk: bare foot, leaves crosswise in pairs, flowers on the side shoots and a long one at the top."""
+    rnd = np.random.default_rng(seed); low, high = A(low), A(high); d = unit(high - low); L = np.linalg.norm(high - low); u = unit(np.cross(d, side)); v = np.cross(d, u); green, wood = A(.12, .29, .045), A(.30, .38, .13)
+    tube(m, b, [low + (high - low) * t + u * .012 * math.sin(5 * t) for t in np.linspace(0, .86, 6)], np.linspace(.0085, .0035, 6), wood, 6); tube(m, b, (low - d * .001, low), .0075, (.80, .76, .55), 6)
+    for k in range(6 - pairs, 6):
+        t = .34 + .095 * k; a = k * 1.57 + rnd.uniform(-.3, .3)
+        for s in (-1, 1):
+            o = s * (math.cos(a) * u + math.sin(a) * v); q = low + (high - low) * t; reach_ = L * (.17 - .018 * k); tip = q + o * reach_ * .55 + d * reach_
+            fan(m, b, q, o + d * .15, size * (1.1 - .09 * k) * rnd.uniform(.85, 1.1), green * rnd.uniform(.85, 1.2), 7 if k < 3 else 5, d - o * .2)
+            tube(m, b, (q, q + (tip - q) * .5 + o * .01, tip), (.0035, .003, .002), wood, 4); cola(m, b, q + (tip - q) * .55, tip + d * .025, .015, flowers, seed * 31 + k * 2 + s, 3)
+    cola(m, b, low + d * L * .84, high, .021, flowers * 2, seed + 7, 7)
+
+
+def glove(m, name, S, z):
+    """Closed hand built around the wrist joint: three fingers round a handle, index finger and thumb in a pinch."""
+    sd = 1 if S == 'R' else -1; b, c = 'Hand' + S, A(GLOVES[name]); at = lambda x, y, n: (x, WRIST + y, z - sd * n); work = name == 'hempfarmer'
+    cuff = [(-.150, .021, .020), (-.128, .027, .025), (-.100, .029, .027), (-.075, .032, .030)] + ([(-.030, .043, .041), (-.022, .044, .042)] if work else [(-.068, .034, .032), (-.062, .034, .032)])
+    m.loft('LowerArm' + S, [(y, 0, z, hx, hz) for y, hx, hz in cuff], c * .92, n=2.2, seg=10)
+    m.loft(b, [(WRIST + y, x, z - sd * n, hx, hz) for y, x, n, hx, hz in ((-.074, .001, .006, .036, .011), (-.060, .002, .003, .041, .015), (-.030, .003, .001, .038, .017), (.0, .001, 0, .028, .020), (.016, 0, 0, .018, .015))], c, n=2.6, seg=12)
+    for i, r in enumerate((.0098, .0102, .0098, .0086)):
+        x = .030 - i * .0198; k = c * (.97 + .04 * (i % 2)); long = (1, 1.04, 1, .88)[i]
+        if i == 0: path = ((x, -.066, .001), (x + .002, -.090, .006), (x + .006, -.105, .020), (x + .009, -.105, .033))
+        else: path = ((x, -.064, .001), (x, -.064 - .022 * long, .009), (x, -.064 - .024 * long, .031), (x, -.052, .044), (x, -.040, .038))
+        tube(m, b, [at(*q) for q in path], [r * 1.06, r * 1.05, r, r * .92, r * .72][:len(path)], k, 7)
+        if work: m.blob(b, at(x, -.070, -.004), (.0095, .0085, .0060), c * .62, seg=6, rows=3)                        # worn knuckles
+    tube(m, b, [at(*q) for q in ((.026, -.018, .006), (.047, -.045, .017), (.053, -.072, .030), (.050, -.094, .040))], (.0135, .0130, .0110, .0080), c * 1.03, 7)
+    if work: m.loft('LowerArm' + S, [(-.056, 0, z, .0385, .0365), (-.054, 0, z, .0415, .0395), (-.047, 0, z, .0425, .0405), (-.045, 0, z, .0400, .0380)], c * .55, n=2.2, seg=10); m.box(b, at(.0, -.030, -.0165), (.026, .003, .001), c * .55)
+
+
+def outfit(m, name, chest, hip, zs, female):
+    """Straps, ties and the split skirt of the crafter's canvas apron; chest and hip give the front of the body at (height, side)."""
+    if name != 'hempworker': return
+    c = A(KIT[name][5]); seam, brass = c * .50, (.62, .46, .14); w = .072 if female else .084
+    for s in (-1, 1):
+        over = [(chest(y, s * w) + .014, y, s * w) for y in (.440, .500, .545)] + [(.075, .600, s * w), (0, .622, s * w * .98), (-.080, .592, s * w * .85), *((-chest(y, z) - .006, y, s * z) for y, z in ((.500, .035), (.400, -.030), (.270, -.075), (.150, -.105)))]
+        for a, b in zip(over, over[1:]): strap(m, 'Torso', a, b, .012, c * .80)
+        x = chest(.440, s * w) + .019; m.box('Torso', (x, .440, s * w), (.003, .011, .014), brass); m.box('Torso', (x + .002, .440, s * w), (.002, .006, .008), c * .5)
+    rows, back_ = 14, lambda y: -hip(y) - .008                    # the skirt is split so that each half follows its leg; its top hides under the hem of the shirt
+    for s in (-1, 1):
+        q = [[((.126 if female else .136) - .034 * (k / 5) ** 2.4 - .032 * min(1, max(0, i - 3) / 4) + .006 * (i / rows) * math.sin(k * 1.9 + s), -.050 - .029 * i, s * (.004 + .0285 * k)) for k in range(6)] for i in range(rows + 1)]
+        for back in (False, True):
+            v = [[m.v((x - .004 * back, y, z), c * ((.55 if i in (rows, rows - 1) or k in (0, 5) else 1) * (.8 if back else 1)), 'UpperLeg' + ('R' if s > 0 else 'L')) for k, (x, y, z) in enumerate(row)] for i, row in enumerate(q)]
+            for i in range(rows):
+                for k in range(5): f = [(v[i][k], v[i + 1][k], v[i + 1][k + 1]), (v[i][k], v[i + 1][k + 1], v[i][k + 1])]; m.t += [t[::-1] for t in f] if (s > 0) != back else f
+    for s in (-1, 1): strap(m, 'Hips', (hip(.035, .10) + .012, .035, s * .10), (-.02, .035, s * (.155 if female else .178)), .010, c * .8); strap(m, 'Hips', (-.02, .035, s * (.155 if female else .178)), (back_(.035), .035, s * .02), .010, c * .8)
+    for s in (-1, 1):                                                                                                          # bow at the back
+        tube(m, 'Hips', [(back_(y) - o, y, s * z) for y, z, o in ((.036, .002, .004), (.052, .022, .010), (.050, .044, .010), (.032, .046, .008), (.026, .022, .008), (.034, .002, .004))], (.004, .006, .006, .006, .006, .004), c * .85, 6)
+        strap(m, 'Hips', (back_(.034), .034, s * .004), (back_(-.045), -.045, s * .026), .007, c * .85)
+    m.box('Hips', (back_(.036) - .005, .036, 0), (.006, .009, .009), c * .75)
+    x = chest(.27) + .026; tube(m, 'Torso', ((x, .275, .034), (x + .002, .312, .036)), .0045, (.72, .55, .10), 6); tube(m, 'Torso', ((x, .275, .020), (x + .001, .305, .019)), .0040, STEEL, 6)          # pencil and steel tool in the bib pocket
+
+
+def strap(m, b, a, c, wide, col):
+    """Flat band between two points, facing away from the middle of the body."""
+    a, c = A(a), A(c); d = unit(c - a); mid = (a + c) / 2; out = unit(np.array((mid[0], .6 * (mid[1] - .52) if mid[1] > .56 else 0, mid[2] * .2)) + 1e-6); side = unit(np.cross(d, out)) * wide; out = unit(np.cross(side, d)) * .0035; a, c = a - d * .003, c + d * .003
+    P = [q + e * side + f * out for q in (a, c) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for f in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)): i = [m.v(P[k], col, b) for k in f]; m.t += [(i[0], i[2], i[1]), (i[0], i[3], i[2])]
+
+
+def held(m, kind, z, side):
+    """Tools and goods of the hemp people, drawn where the closed hand holds them. False for any other kind."""
+    b = 'Hand' + side; sd = 1 if side == 'R' else -1; at = lambda x, y, n: (x, WRIST + y, z - sd * n); g = lambda x, y, n: at(GRIP[0] + x, GRIP[1] + y, GRIP[2] + n); p = lambda x, y, n: at(PINCH[0] + x, PINCH[1] + y, PINCH[2] + n)
+    if kind == 'hempsickle':
+        tube(m, b, [g(x, 0, 0) for x in (-.075, -.068, -.045, 0, .040, .062, .070)], (.009, .0135, .0120, .0125, .0115, .0125, .010), A(WOOD) * 1.5, 9); tube(m, b, (g(.066, 0, 0), g(.082, 0, 0)), .0115, IRON, 9)
+        a = np.linspace(0, 1, 13); back = [(.080 + .135 * math.sin(2.75 * t) ** .85 * (1 - .10 * t) if 0 < t else .080, .235 * (1 - math.cos(2.35 * t)) / 1.70) for t in a]; wide = .030 * (1 - a) ** .50 + .002
+        rows = []
+        for i, (x, n) in enumerate(back):
+            q = np.array(back[min(i + 1, 12)]) - back[max(i - 1, 0)]; q = q / np.linalg.norm(q); inner = np.array((x, n)) + np.array((-q[1], q[0])) * wide[i]
+            rows.append([g(x, .0022, n), g(*(inner[0], 0, inner[1])), g(x, -.0022, n)])
+        for (A0, B0, C0), (A1, B1, C1) in zip(rows, rows[1:]):
+            for quad, col in (((A0, B0, B1, A1), STEEL), ((B0, C0, C1, B1), A(STEEL) * .9), ((C0, A0, A1, C1), IRON)):
+                i = [m.v(q, A(col), b) for q in quad]; m.t += [(i[0], i[1], i[2]), (i[0], i[2], i[3])] if sd < 0 else [(i[0], i[2], i[1]), (i[0], i[3], i[2])]
+    elif kind == 'snips':
+        pin = (.082, -.110, .030); d = unit(np.array(BLADE) - pin); s_ = np.array((-d[1], d[0], 0)); ring = lambda c, rx, ry: [at(c[0] + rx * math.cos(a), c[1] + ry * math.sin(a), .030) for a in np.linspace(0, 2 * math.pi, 13)]
+        tube(m, b, ring((.006, -.074), .031, .017), .0045, (.62, .10, .04), 6); tube(m, b, ring((.060, -.074), .015, .019), .0045, (.62, .10, .04), 6)
+        tube(m, b, (at(.034, -.082, .030), at(.060, -.098, .031), at(*pin)), .0042, STEEL, 6); tube(m, b, (at(.066, -.092, .030), at(.076, -.100, .029), at(*pin)), .0042, STEEL, 6); tube(m, b, (at(pin[0], pin[1], .0255), at(pin[0], pin[1], .0345)), .0055, (.62, .46, .14), 8)
+        for s in (-1, 1): tube(m, b, [at(*(np.array(pin) + d * t + s_ * s * w)) for t, w in ((-.004, .003), (.030, .0065), (.080, .0100))], (.0050, .0042, .0008), A(STEEL) * (1.1 if s > 0 else .9), 5)
+    elif kind == 'hempbud':
+        d = unit(np.array(BUD) - PINCH); q = lambda t: at(*(np.array(PINCH) + d * t)); tube(m, b, (q(-.020), q(.022)), (.0026, .0030), (.32, .40, .14), 6); cola(m, b, q(.018), q(.086), .021, 120, 5, 11, (.17, .25, .075))
+    elif kind == 'hempjoint':                                    # lies along x with its middle in the pinch; the paper is a little fuller at the lit end
+        tube(m, b, [p(x, 0, 0) for x in (-.046, -.044, -.026)], (.0036, .0040, .0041), (.72, .52, .28), 9); tube(m, b, [p(x, 0, 0) for x in (-.0265, 0, .030, .040)], (.0045, .0056, .0066, .0060), (.90, .87, .78), 10)
+        tube(m, b, [p(x, 0, 0) for x in (.039, .047, .053)], (.0050, .0022, .0030), (.84, .80, .70), 7)
+        for i, x in enumerate((-.018, .002, .021)): tube(m, b, (p(x, .0003, 0), p(x + .0012, .0003, 0)), .0062 + .0005 * i, (.70, .66, .55), 9)
+    elif kind == 'presslever':                                   # cross handle along z, the arm runs to the pin of the press
+        tube(m, b, [g(0, 0, n) for n in (-.135, -.130, .130, .135)], (.010, .0135, .0135, .010), (.06, .06, .07), 10); tube(m, b, (g(.0, 0, -.018), g(0, 0, .018)), .0185, STEEL, 10)
+        tube(m, b, (g(.010, 0, 0), g(LEVER - .02, 0, 0)), (.0100, .0125), STEEL, 9); tube(m, b, (g(LEVER, 0, -.034), g(LEVER, 0, .034)), .026, (.52, .10, .06), 14); tube(m, b, (g(LEVER, 0, -.042), g(LEVER, 0, .042)), .010, STEEL, 9)
+    elif kind == 'hempstalk':
+        hemp(m, b, g(-HOLD, 0, 0), g(1.42 - HOLD, 0, 0), 3)
+    elif kind == 'hempbundle':
+        for i in range(4): a = i * 1.571 + .5; o = np.array((0, math.cos(a), math.sin(a))); hemp(m, b, g(*(np.array((-.42 - .02 * i, 0, 0)) - o * .018)), g(*(np.array((.56 + .03 * (i % 3), 0, 0)) + o * .080)), 20 + i, .15, (0, .3, 1), 18, 3)
+        for x in (-.150, -.141): tube(m, b, [g(x, .020 * math.cos(a), .020 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 11)], .0045, (.50, .36, .16), 5)
+    else:
+        return False
+    return True
+
+
+LEVER, HOLD = .30, .52                                           # length of the press lever; how far above the cut a stalk is held
+
+
 def right(m, kind, z, side='R', col=None):
+    if held(m, kind, z, side): return
     if kind == 'pail':
         return left(m, 'pail', z, side, col)
     T = Tool(m, side, z, ANGLES.get(kind, .55))
@@ -363,6 +529,7 @@ def right(m, kind, z, side='R', col=None):
 
 
 def left(m, kind, z, side='L', col=None):
+    if held(m, kind, z, side): return
     b = 'Hand' + side
     c = A(col) if col is not None else None
     s = -1 if side == 'L' else 1

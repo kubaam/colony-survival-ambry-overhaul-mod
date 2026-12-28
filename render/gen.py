@@ -186,7 +186,7 @@ def build(src, name, female, var, corpse=False):
     if female:
         tor = [(.150, 0, 0, .104, .76 * H), (.26, 0, 0, .106, .77 * H), (.33, .006, 0, .114, .82 * H), (.36, .006, 0, .117, .84 * H), (.385, .007, 0, .119, .87 * H), (.41, .007, 0, .120, .90 * H), (.44, .006, 0, .120, .93 * H), (.48, .006, 0, .118, .97 * H), (.55, 0, 0, .106, 1.0 * H), (.583, 0, 0, .088, .86 * H), (.605, 0, 0, .070, .50 * H), (.620, 0, 0, .058, .30 * H)]
         mid = [(.066, 0, 0, .104, .76 * H), (.11, 0, 0, .104, .76 * H), (.185, 0, 0, .104, .76 * H)]
-        skirt = var == 0 and not any(x in name for x in GUARDISH)
+        skirt = var == 0 and name not in jobkit.GLOVES and not any(x in name for x in GUARDISH)
         hip = [(-.335, 0, 0, .205, 1.12 * H), (-.315, 0, 0, .202, 1.11 * H), (-.19, 0, 0, .168, 1.03 * H), (-.06, 0, 0, .138, .97 * H), (.02, 0, 0, .118, .85 * H), (.07, 0, 0, .108, .78 * H)] if skirt else \
               [(-.165, 0, 0, .152, 1.03 * H), (-.145, 0, 0, .150, 1.02 * H), (-.05, 0, 0, .136, .96 * H), (.02, 0, 0, .116, .85 * H), (.07, 0, 0, .108, .78 * H)]
     else:
@@ -237,7 +237,7 @@ def build(src, name, female, var, corpse=False):
         fn = cloth('UpperArm' + S); zz = sd * src.arm
         up = [(.165, 0, z, r * .70, r * .70), (.20, 0, z, r * .90, r * .90), (.33, 0, z, r * .96, r * .96), (.46, 0, z, r * 1.08, r * 1.05), (.54, 0, z, r * 1.06, r * 1.02), (.580, 0, z - sd * .004, r * .78, r * .80), (.596, 0, z - sd * .01, r * .40, r * .45)]
         f1 = lambda y, _z, fn=fn: fn(y, zz); cloth_loft(m, 'UpperArm' + S, up, f1, zz, [(.215, .030, .0032)], fold, n=2.5, seg=10)
-        fl = cloth('LowerArm' + S); f2 = lambda y, _z, fl=fl: fl(y, zz)
+        fl = cloth('LowerArm' + S); up_to = jobkit.ROLLED.get(name, -1); f2 = lambda y, _z, fl=fl: skin if y < up_to else fl(max(y, .19) if up_to > 0 else y, zz)
         lo = [(-.095, 0, z, r * .60, r * .56), (-.02, 0, z, r * .66, r * .62), (.07, 0, z, r * .80, r * .76), (.16, 0, z, r * .92, r * .90), (.215, 0, z, r * .86, r * .86), (.235, 0, z, r * .55, r * .55)]
         cloth_loft(m, 'LowerArm' + S, lo, f2, zz, [(.165, .035, .0030)] if abs(f2(.165, 0) - skin).sum() > .02 else [], fold, n=2.5, seg=10)
         prev = None
@@ -246,6 +246,7 @@ def build(src, name, female, var, corpse=False):
             if prev is True and not sk:
                 q = interp(lo, y); m.loft('LowerArm' + S, [(y - .008, q[0], q[1], q[2] + .003, q[3] + .003), (y, q[0], q[1], q[2] + .010, q[3] + .010), (y + .022, q[0], q[1], q[2] + .009, q[3] + .009), (y + .030, q[0], q[1], q[2], q[3])], c * .72, n=2.5, seg=10, cap=(True, False)); break
             prev = sk
+        if name in jobkit.GLOVES: jobkit.glove(m, name, S, z); continue
         hc = cloth('Hand' + S)(-.13, zz); h = .82 if female else 1.0
         m.loft('Hand' + S, [(-.142, .004, z, .038 * h, .020 * h), (-.125, .003, z, .040 * h, .023 * h), (-.098, 0, z, .034 * h, .024 * h), (-.080, 0, z, .027 * h, .025 * h)], hc, n=3, seg=8)
         for i, L in enumerate((.040, .048, .045, .034)):
@@ -255,6 +256,7 @@ def build(src, name, female, var, corpse=False):
             m.box('Hand' + S, (fx, -.136, z + sd * .0115 * h), (.0062 * h, .0052, .0030), hc * 1.07)
             if abs(hc - skin).sum() < .05: m.box('Hand' + S, (fx, -.136 - L * h, z + sd * .0030), (.0050 * h, .0055, .0016), hc * np.array((1.12, 1.10, 1.12)))
         m.box('Hand' + S, (.046 * h, -.128, z - sd * .012), (.010 * h, .026 * h, .011 * h), hc, rz=.35)
+    jobkit.outfit(m, name, lambda y, z=0: front(tor, y, z), lambda y, z=0: front(hip, y, z), src.arm, female)
     # --- legs and boots
     for sd, S in ((-1, 'L'), (1, 'R')):
         P = src.g['pos'][src.by['UpperLeg' + S].ravel()][:, 2]; zo = (P.min() + P.max()) / 2; z = zo * (.94 if female else 1); r = .070 if female else .077
@@ -381,7 +383,7 @@ def build(src, name, female, var, corpse=False):
     # --- original job accessories, fitted to the new silhouette
     g = src.g
     for b, c in src.acc:
-        if b == 'Head' and newhat: continue
+        if b == 'Head' and newhat or b.startswith('LowerArm') and name in jobkit.GLOVES: continue
         p = g['pos'][c].copy()
         if female and b in ('Middle', 'Hips', 'Torso'):
             prof = sorted({r[0]: r for r in hip + [q for q in mid + tor if q[0] > .07]}.values())

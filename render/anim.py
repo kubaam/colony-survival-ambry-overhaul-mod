@@ -355,7 +355,7 @@ MOTION.update(chickenfarmer='feed', composter='shovel', beekeeper='craft', fores
               printingpress='write', cottonengine='craft', waterpump='pump', watergatherer='haul', constructor='hammer', jobblockcrafter='saw', jobblockcrafteradvanced='saw', chestmaker='saw', stonemason='hammer',
               fletcher='craft', roper='craft', tailor='sew', dyer='craft', tanner='saw', potter='craft', papermaker='write', artist='paint', jeweller='craft', alchemist='pour', researcher='pour', scribe='write',
               writer='write', sanctifier='pray', trader='feed', miner='dig', bowguard='bow', crossbowguard='crossbow', musketguard='musket', handcannonguard='handcannon', slingguard='sling',
-              grenadelauncherguard='throw', poisonguard='throw', baker='craft', brewer='stir', herbalist='pour', clockmaker='sew', machinist='wrench', concreteworker='shovel', electrician='wrench', chemist='pour', armourer='hammer', rifleman='repeat', gunner='burst')
+              grenadelauncherguard='throw', poisonguard='throw', baker='craft', brewer='stir', herbalist='pour', clockmaker='sew', machinist='wrench', concreteworker='shovel', electrician='wrench', chemist='pour', armourer='hammer', rifleman='repeat', gunner='burst', hempworker='craft')
 COOLDOWN = {}
 for _block in (GAME + 'baseconfig/generateblocks_guards.json',):
     def _scan(o):
@@ -506,8 +506,11 @@ def write(path, idle_, walk_, bed_, src=COL, items=ITEMS):
                 anim['samplers'].append({'input': ends if still else times, 'output': acc(arr, kind), 'interpolation': 'LINEAR'})
                 anim['channels'].append({'sampler': len(anim['samplers']) - 1, 'target': {'node': index[b], 'path': path_}})
         for q in items:
-            away = [(0, 0, 0) if ('AB'.index(q[4]) == p.get('SET', 0)) else HIDDEN for p in (fr or [{}, {}])]
-            for path_, arr, kind in (('rotation', np.array([(0, 0, 0, 1)] * 2), 'VEC4'), ('translation', np.array(away, float), 'VEC3')):
+            put = [p['ITEMS'].get(q[4:], (HIDDEN, np.eye(3))) if 'ITEMS' in p else ((0, 0, 0) if 'AB'.index(q[4]) == p.get('SET', 0) else HIDDEN, np.eye(3)) for p in (fr or [{}, {}])]
+            spin = np.array([quat(*workclips.angles(r)) for _, r in put])
+            for i in range(1, len(spin)):
+                if spin[i] @ spin[i - 1] < 0: spin[i] = -spin[i]
+            for path_, arr, kind in (('rotation', spin, 'VEC4'), ('translation', np.array([a for a, _ in put], float), 'VEC3')):
                 still = len(arr) > 2 and np.ptp(arr, axis=0).max() == 0
                 arr = arr[[0, -1]] if still else arr
                 anim['samplers'].append({'input': times if len(arr) == n else ends, 'output': acc(arr, kind), 'interpolation': 'LINEAR'})
@@ -558,7 +561,7 @@ def stance(mesh):
     bench, a full step from a sapling, but right inside the plant they harvest. Clips never move the body: that looks like gliding."""
     if not MOTION.get(mesh) or mesh in GUARD_COOLDOWN:
         return 0.0
-    return -.66 if mesh == 'berryfarmer' else -.42 if mesh in workclips.HARVEST else .38 if mesh == 'forester' else .26 if MOTION[mesh] in workclips.BENCH else 0.0
+    return -.66 if mesh in ('berryfarmer', 'hempfarmer') else -.42 if mesh in workclips.HARVEST else .38 if mesh == 'forester' else .26 if MOTION[mesh] in workclips.BENCH else 0.0
 
 
 def leg_sizes():
@@ -610,13 +613,13 @@ def planted(clip):
     return out
 
 
-def job_clip(mesh, suffix):
-    clip = day(mesh, suffix)
-    return clip if mesh in GUARD_COOLDOWN else planted(clip)
+def job_clip(mesh, suffix, female=False):
+    clip = day(mesh, suffix, female)
+    return clip if mesh in GUARD_COOLDOWN or mesh in workclips.WHOLE else planted(clip)
 
 
 # What a tool sounds like when it strikes or strokes.
-TOOL_SOUND = dict(pin='ambryrustle', tweezers='ambryratchet', hammer='ambrywood', axe='woodCut', pickaxe='ambrystone', saw='ambrysaw', knife='ambrysaw', scissors='ambrysnip', sickle='ambryswish', shovel='ambrydig', fork='ambrydig', hoe='ambrydig', wrench='ambryratchet',
+TOOL_SOUND = dict(snips='ambrysnip', hempsickle='ambryswish', presslever='ambrymetalsmall', pin='ambryrustle', tweezers='ambryratchet', hammer='ambrywood', axe='woodCut', pickaxe='ambrystone', saw='ambrysaw', knife='ambrysaw', scissors='ambrysnip', sickle='ambryswish', shovel='ambrydig', fork='ambrydig', hoe='ambrydig', wrench='ambryratchet',
                   quill='ambryscratch', brush='ambryscratch', seal='ambrywood', rag='ambryrustle', ladle='ambrypour', vial='ambrypour', pail='ambrypour', tongs='ambrymetalsmall', blowpipe='ambryrustle', pistol='ambrymetalsmall')
 ITEM_SOUND = dict(basket='ambryrustle', flask='ambrypour', pail='ambrypour', book='ambryscratch', sheets='ambryscratch', scroll='ambryscratch', spool='ambryrustle', hide='ambrysaw', rope='ambryrustle', pot='ambryrustle', gem='ambrymetalsmall', gear='ambryratchet', sack='ambryrustle')
 METAL = ('coppersmith', 'machinist', 'armourer', 'blastfurnace', 'bloomery', 'metallathe', 'tinkerer')
@@ -641,11 +644,13 @@ def hits(mesh, suffix):
     return (len(clip) - 1) / FPS, out
 
 
-def day(mesh, suffix):
+def day(mesh, suffix, female=False):
     """The whole working day of a job in one loop: main tool, second set of things, a closer look or a short rest."""
     motion = MOTION[mesh]
     if mesh in GUARD_COOLDOWN:
         return work(motion, *kit(mesh), GUARD_COOLDOWN[mesh])
+    if mesh in workclips.WHOLE:
+        return workclips.WHOLE[mesh](female)
     if mesh == 'forester':
         return part(mesh, int(suffix != 'w'), motion)
     more = workclips.second(mesh)
@@ -686,7 +691,7 @@ def main(out):
 def make(a):
     out, name, mesh, female, busy = a
     tool, item = kit(mesh)
-    write(f'{out}/{name}.glb', job_clip(mesh, busy) if busy else idle(female, tool, item), walk(female, tool, item), bed(tool))
+    write(f'{out}/{name}.glb', job_clip(mesh, busy, female) if busy else idle(female, tool, item), walk(female, tool, item), bed(tool))
 
 
 if __name__ == '__main__':

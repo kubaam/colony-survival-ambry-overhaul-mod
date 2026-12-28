@@ -20,7 +20,6 @@ STRAINS = {
     'amnesiahaze': ('Amnesia Haze', 24, .3, 48, 2, .25, 12, 'hempbreeding', ('6cae48', 'cfe26c', 'ff8f30', 2.2), 'Vysoká sativa, roste dlouho, dá nejvíc květů.', 'Tall sativa, slow to grow, gives the most flowers.'),
     'gorillaglue': ('Gorilla Glue', 28, .1, 44, 1, .60, 9, 'hempbreeding', ('3f7a40', '8fb262', 'd87840', 1.4), 'Nejsilnější odrůda, plná lepivé pryskyřice.', 'The strongest strain, full of sticky resin.'),
 }
-SHEET = 'hempplant'                                            # texture shared by every hemp model, painted by hemptex.py
 number = lambda v, i: f'{v:g}'.replace('.', ',' if i == 0 else '.')
 strength = lambda s, i: f'{number(s[1], i)} % THC' if s[1] > s[2] else f'{number(s[2], i)} % CBD'
 rosin_percent = lambda s: round(65 + (s[1] - 18) * 1.6) if s[1] > s[2] else 62      # a richer flower gives a richer extract
@@ -143,7 +142,7 @@ GUARDS = {
     'gunnerday': ('Denní Kulometčík', 'Day Machine Gunner', 'Night', 700, 2.0, 30), 'gunnernight': ('Noční Kulometčík', 'Night Machine Gunner', 'Day', 700, 2.0, 30),
 }
 # npc type: (outfit in jobkit, Czech, English)
-NPCS = {v[4]: ('chemist' if v[4] == 'hempworker' else v[4], v[2], v[3]) for v in SHOPS.values()} | {k: ('rifleman' if 'rifle' in k else 'gunner', v[0], v[1]) for k, v in GUARDS.items()}
+NPCS = {v[4]: (v[4], v[2], v[3]) for v in SHOPS.values()} | {k: ('rifleman' if 'rifle' in k else 'gunner', v[0], v[1]) for k, v in GUARDS.items()}
 
 # research, one clear line: key: (CZ, EN, text CZ, text EN, points, items, after, icon)
 SCIENCE = [

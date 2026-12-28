@@ -32,10 +32,10 @@ SECOND = dict(
     papermaker=('rag', 'sheets', None, 'polish', 'read'), artist=('rag', 'palette', None, 'mix', 'lean'), jeweller=('tweezers', 'ring', None, 'sew', 'inspect'),
     alchemist=('vial', 'flask', (.45, .06, .70), 'vial', 'inspect'), researcher=('vial', 'flask', (.85, .55, .05), 'vial', 'inspect'), scribe=('seal', 'scroll', (.85, .80, .66), 'stamp', 'read'),
     writer=('mug', 'book', (.06, .22, .14), 'drink', 'read'), trader=('coin', 'purse', jobkit.GOLD, 'count', 'inspect'), sanctifier=(None, 'book', (.45, .05, .06), 'read', 'read'),
-    beekeeper=('rag', 'comb', None, 'polish', 'inspect'), fisherman=('knife', 'fish', None, 'slice', 'brow'))
+    beekeeper=('rag', 'comb', None, 'polish', 'inspect'), fisherman=('knife', 'fish', None, 'slice', 'brow'), hempworker=('presslever', 'hempjoint', None))
 GROUND = {n: 'pick' for n in ('chickenfarmer', 'composter', 'woodcutter', 'miner', 'waterpump', 'watergatherer')}
 # crop -> (height of the hand above the ground, how deep the farmer bends, what is bound or carried afterwards)
-HARVEST = dict(wheatfarmer=(.34, .55, 'sheaf'), barleyfarmer=(.30, .60, 'sheaf'), flaxfarmer=(.36, .55, 'bunch'), hempfarmer=(.80, .15, 'sheaf'), cottonfarmer=(.72, .25, None), cabbagefarmer=(.20, .95, 'cabbage'),
+HARVEST = dict(wheatfarmer=(.34, .55, 'sheaf'), barleyfarmer=(.30, .60, 'sheaf'), flaxfarmer=(.36, .55, 'bunch'), hempfarmer=(.12, .95, 'hempstalk'), cottonfarmer=(.72, .25, None), cabbagefarmer=(.20, .95, 'cabbage'),
                alkanetfarmer=(.34, .70, 'bunch'), hollyhockfarmer=(.70, .20, 'bunch'), wolfsbanefarmer=(.62, .30, 'bunch'), wisteriafarmer=(1.45, 0, 'bunch'), berryfarmer=(.80, .10, None))
 BENCH = ('hammer', 'saw', 'stir', 'write', 'paint', 'sew', 'craft', 'pour', 'tend', 'wrench')
 
@@ -70,7 +70,7 @@ def trio(v):
 
 def torso(pose):
     """Rotation and shoulder height point of the torso for a pose."""
-    R, p = np.eye(3), np.array((0, pose.get('Y', 0), 0), float)
+    R, p = np.eye(3), np.array((pose.get('X', 0), pose.get('Y', 0), 0), float)
     for bone, up in (('HP', .15), ('M', .15), ('T', 0)):
         R = R @ turn(*trio(pose.get(bone, 0)))
         p = p + R @ (0, up, 0)
@@ -424,6 +424,232 @@ def plant():
     return keys, set()
 
 
+# ---------------------------------------------------------------- the hemp people: every hand is solved in every frame
+SHOULDER, ELBOW = .3894, .3256
+INSET = 0.0                                                    # how far the hands of the model being solved sit inside their joint; each Take sets it
+CONTACT = dict(grip=jobkit.GRIP, pinch=jobkit.PINCH, edge=jobkit.SICKLE_EDGE, blade=jobkit.BLADE, bud=jobkit.BUD)
+
+
+def contact(side, name):
+    """A point of the closed hand, seen from the wrist."""
+    x, y, n = CONTACT[name]
+    return np.array((x, y, (-1 if side == 'R' else 1) * (INSET + n)))
+
+
+def facing(side, d, palm):
+    """Rotation of a hand whose knuckles point along d and whose palm looks towards `palm`."""
+    d = np.array(d, float) / np.linalg.norm(d); palm = np.array(palm, float); palm -= d * (palm @ d); palm /= np.linalg.norm(palm)
+    z = -palm if side == 'R' else palm
+    return np.stack((np.cross(-d, z), -d, z), 1)
+
+
+def angles(R):
+    """The three bone angles (rz, rx, ry) of a rotation, the reverse of `turn`."""
+    return tuple(math.degrees(a) for a in (math.atan2(R[1, 0], R[1, 1]), math.asin(max(-1.0, min(1.0, -R[1, 2]))), math.atan2(R[0, 2], R[2, 2])))
+
+
+def smooth(keys, t):
+    """Shape-preserving cubic through (time, vector) keys: flows through the keys, rests where two are equal and never overshoots."""
+    T = np.array([k[0] for k in keys]); V = np.array([k[1] for k in keys], float); h = np.diff(T)[:, None]; s = np.diff(V, axis=0) / h
+    i = int(np.clip(np.searchsorted(T, t, 'right') - 1, 0, len(T) - 2)); m = np.zeros_like(V)
+    a, b = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        m[1:-1] = np.where(s[:-1] * s[1:] > 0, (a + b) / (a / s[:-1] + b / s[1:]), 0)
+    w = h[i, 0]; f = min(1.0, max(0.0, (t - T[i]) / w))
+    return V[i] * (1 + 2 * f) * (1 - f) ** 2 + m[i] * w * f * (1 - f) ** 2 + V[i + 1] * f * f * (3 - 2 * f) + m[i + 1] * w * f * f * (f - 1)
+
+
+class Take:
+    """One loop told on separate tracks (body, each hand, eyes, things), so nothing starts or stops together."""
+
+    def __init__(s, length, job, female):
+        global INSET
+        INSET = .26 - jobkit.ARM[job] + (.030 if female else .010)            # the same steps as in gen.py
+        s.n, s.length = round(length * FPS), length
+        s.hands, s.follow, s.pose, s.eyes, s.things, s.sets, s.beats, s.push = {'R': [], 'L': []}, [], [], [], {}, [(0, 0)], [], [(0, (0,)), (length, (0,))]
+
+    def hand(s, side, t, name, at, d, palm):
+        d, palm = (np.array(v, float) / np.linalg.norm(v) for v in (d, palm)); R = facing(side, d, palm); s.hands[side].append((t, np.r_[np.array(at, float) - R @ contact(side, name), d, palm]))
+
+    def body(s, t, X=0.0, Y=-.012, twist=0.0, tip=0.0, side=0.0, hinge=-2.0, waist=-4.0, chest=-8.0):
+        """Hips forward and down, turn to the left, tilt of the hips and of the chest to the right, and how far each part of the back bends."""
+        s.pose.append((t, (X, Y, twist, tip, side, hinge, waist, chest)))
+
+    def look(s, t, at): s.eyes.append((t, at))
+
+    def stick(s, side, t0, t1, fn):
+        """Between t0 and t1 the hand follows fn(t) -> (contact, place, direction, palm) exactly."""
+        for t in (t0, t1): s.hand(side, t, *fn(t))
+        s.follow.append((side, t0, t1, fn))
+
+    def put(s, item, t, holder, at=None):
+        """From t on the thing hangs on a holder (R, L, or W for the world), in the pose it has at that moment or at the given (place, rotation) or function of the time and both hands; holder None hides it."""
+        s.things.setdefault(item, []).append((t, holder, at))
+
+    def frames(s):
+        out, spots = [], {q: (*anim_ankle(q), .11 * (1 if q == 'R' else -1)) for q in 'RL'}; bound, seen = {}, {}
+        for i in range(s.n + 1):
+            t = i / FPS; X, Y, twist, tip, side, hinge, waist, chest = smooth(s.pose, t); w = 2 * math.pi * i / s.n
+            breath, sway = math.sin(w * round(s.length / 3.3)), math.sin(w * round(s.length / 5.2) + .7)
+            p = dict(HP=(hinge, tip + .5 * sway, twist * .25), M=(waist, -tip - .3 * sway, twist * .30), T=(chest + .8 * breath, side + .4 * sway, twist * .45 + .6 * sway), X=X + .003 * sway, Y=Y + .001 * breath, SET=[v for q, v in s.sets if q <= t][-1], ITEMS={})
+            for q in 'RL': leg(p, q, np.array(spots[q]))
+            R, chest_ = torso(p); hold = {'W': (np.eye(3), np.zeros(3))}
+            for q in 'RL':
+                v = smooth(s.hands[q], t); fn = next((f for g, a, b, f in s.follow if g == q and a <= t <= b), None)
+                if fn: name, at, d, palm = fn(t); H = facing(q, d, palm); wrist = np.array(at) - H @ contact(q, name)
+                else: H, wrist = facing(q, v[3:6], v[6:]), v[:3]
+                hold[q] = arm(p, q, R, chest_, wrist, H, smooth(s.push, t)[0])
+            d = R.T @ (smooth(s.eyes, t) - chest_ - R @ (0, .52, 0))
+            p['HD'] = (max(-48, min(30, math.degrees(math.atan2(d[1], math.hypot(d[0], d[2]))) * .74)), 1.2 * sway - side * .5, max(-62, min(62, math.degrees(math.atan2(-d[2], d[0])) * .88)))
+            for item, track in s.things.items():
+                now = [e for e in track if e[0] <= t + 1e-6]
+                if not now or now[-1][1] is None: continue
+                when, holder, at = now[-1]; HR, HP = hold[holder]; OR, OP = hold[item[1]]
+                if at is not None: place, turned = at(t, hold) if callable(at) else at
+                else:
+                    if (item, when) not in bound: G, P = seen.get(item, hold[item[1]]); bound[item, when] = HR.T @ (P - HP), HR.T @ G        # taken as it lies
+                    place, turned = bound[item, when]
+                seen[item] = G, P = HR @ turned, HP + HR @ place; p['ITEMS'][item] = OR.T @ (P - OP), OR.T @ G
+            if any(abs(t - q) < .5 / FPS for q in s.beats): p['HIT'] = 1
+            out.append(p)
+        return out
+
+
+def anim_ankle(side):
+    """Where the ankle stands in the relaxed stance of the other work clips, so that work and walk join."""
+    import anim
+    return anim.ankle(anim.STANCE, side)
+
+
+def lying(side, name, at, along=(1, 0, 0), up=(0, 1, 0)):
+    """Pose of a thing that is not in a hand: its contact point at `at`, its x axis along `along`, its y axis near `up`."""
+    x = np.array(along, float) / np.linalg.norm(along); y = np.array(up, float); y -= x * (x @ y); y /= np.linalg.norm(y); R = np.stack((x, y, np.cross(x, y)), 1)
+    return np.array(at, float) - R @ contact(side, name), R
+
+
+def leg(p, side, ankle):
+    """Hip, knee and ankle angles that keep the foot flat on its spot under any hips."""
+    H = turn(*trio(p['HP'])); socket = np.array((p['X'], p['Y'], 0)) + H @ (0, -.075, .11 if side == 'R' else -.11); thigh, shin = np.array((.06, -.40)), np.array((-.06, -.365)); a, b = np.linalg.norm(thigh), np.linalg.norm(shin)
+    d = ankle - socket; r = min(np.linalg.norm(d), (a + b) * .9995); y = -d / np.linalg.norm(d); x = np.array((1, 0, 0)) - y * y[0]; x /= np.linalg.norm(x); F = np.stack((x, y, np.cross(x, y)), 1)
+    bend = -math.acos(max(-1.0, min(1.0, (r * r - a * a - b * b) / (2 * a * b)))) - math.atan2(shin[1], shin[0]) + math.atan2(thigh[1], thigh[0]); K = turn(math.degrees(bend)); v = thigh + (K @ (*shin, 0))[:2]
+    W = F @ turn(-90 - math.degrees(math.atan2(v[1], v[0]))); p[side + 'L'], p[side + 'K'], p[side + 'F'] = angles(H.T @ W), (math.degrees(bend), 0, 0), angles((W @ K).T)
+
+
+def arm(p, side, R, chest, wrist, hand, flare=0.0):
+    """Solves shoulder, elbow and wrist for a hand at `wrist` turned as `hand`; the elbow hangs down and a little outwards, or sticks out to push (flare 1). Returns the pose the hand really gets."""
+    sd = 1 if side == 'R' else -1; s = chest + R @ (0, .275, .26 * sd); d = wrist - s; r = min(np.linalg.norm(d), SHOULDER + ELBOW - .002); d = d / np.linalg.norm(d)
+    pole = np.array((-.45, 1.7 * flare - 1, 0)) + R @ (0, 0, (.50 + .75 * flare) * sd); pole -= d * (pole @ d); pole /= np.linalg.norm(pole); c = (SHOULDER ** 2 + r * r - ELBOW ** 2) / (2 * SHOULDER * r); elbow = s + SHOULDER * (d * c + pole * math.sqrt(max(0, 1 - c * c)))
+    u, f = (elbow - s) / SHOULDER, (s + d * r - elbow) / ELBOW; x = f - u * (f @ u); x /= np.linalg.norm(x); U = np.stack((x, -u, np.cross(x, -u)), 1); bend = turn(math.degrees(math.acos(max(-1.0, min(1.0, u @ f)))))
+    p[side + 'A'], p[side + 'E'], p[side + 'H'] = angles(R.T @ U), (math.degrees(math.acos(max(-1.0, min(1.0, u @ f)))), 0, 0), angles((U @ bend).T @ hand)
+    return hand, s + d * r
+
+
+# Places on the hemp workshop, seen from the crafter: the press stands in the middle, so the bench looks the same from both sides.
+TRAY, SNIPS, PLATE, MAT, DISH = (.46, .112, -.30), (.43, .100, .20), (.66, .164, 0), (.36, .112, 0), (.47, .094, .31)
+PIN = np.array((.74, .266, 0))                                 # axle of the press lever
+
+
+def crafter(female):
+    """Picks a flower, trims it, presses it with the weight of the body, checks the rosin, rolls a joint and puts it away."""
+    s = Take(25.0, 'hempworker', female); lever = [(0, (100,)), (8.75, (100,)), (9.5, (140,)), (10.1, (166,)), (10.5, (171,)), (10.75, (168,)), (11.15, (178,)), (11.8, (178,)), (12.7, (100,)), (25, (100,))]
+    tilt = lambda t: math.radians(smooth(lever, t)[0]); bar = lambda t: PIN + jobkit.LEVER * np.array((math.cos(tilt(t)), math.sin(tilt(t)), 0)); down = lambda t: min(1.0, (math.degrees(tilt(t)) - 100) / 78)
+    rest = lambda sd: ('grip', (.35, .125, .15 * sd), (.92, -.25, -.30 * sd), (0, -1, -.25 * sd))
+
+    # --- trimming: the flower is turned between the fingers while the snips bite along it
+    def flower(t):
+        a = math.radians(-30 + 34 * (t - 2.6) / 1.0 - 9 * math.sin((t - 2.6) * 2.9)); d = np.array((.93, .20, .30)); d /= np.linalg.norm(d); p = np.array((-.15, .75, .60)); p -= d * (p @ d); p /= np.linalg.norm(p)
+        return 'bud', (.400 + .006 * math.sin(t * 1.9), .285 + .008 * math.sin(t * 1.3 + 1), -.015 + .006 * math.sin(t * 1.6)), d, p * math.cos(a) + np.cross(d, p) * math.sin(a)
+
+    def snip(t):
+        _, at, d, _ = flower(t); k = (t - 2.6) * 2.45; bite = max(0.0, math.sin(2 * math.pi * k)) ** 1.3; row = math.floor(k); f = lambda n: .024 * math.sin(n * 2.1 + .4); e = min(1, (k - row) / .50); along = f(row - 1) + (f(row) - f(row - 1)) * e * e * (3 - 2 * e)
+        return 'blade', np.array(at) + d * along + np.array((-.002, .014, .018)) * (.10 + 1.0 * bite), (.70, .02 - .12 * bite, -.70), (.05 - .12 * bite, -1, -.10)
+
+    # --- rolling: thumbs and index fingers move against each other, never quite together
+    def paper(t):
+        k = (t - 15.1) * 2 * math.pi * 1.05; g = min(1, max(0, t - 15.1) / .4, max(0, 18.6 - t) / .4); return np.array((.330 + .006 * g * math.sin(k), .225 + .005 * g * math.cos(k) + .010 * math.sin((t - 15.1) * .9), 0)), 200 * g * math.sin(k)
+
+    def fingers(sd):
+        def fn(t):
+            at, _ = paper(t); k = (t - 15.1) * 2 * math.pi * 1.05 + .55 * sd; g = min(1, max(0, t - 15.1) / .4, max(0, 18.6 - t) / .4)
+            return 'pinch', at + (0, 0, sd * .027), (.62 + .10 * g * math.sin(k), -.38 + .16 * g * math.cos(k), -.68 * sd), (-.45, -.70 - .10 * g * math.sin(k), -.25 * sd)
+        return fn
+
+    def stick(t, hold):
+        a, b = (hold[q][1] + hold[q][0] @ contact(q, 'pinch') for q in 'LR'); spin = math.radians(paper(t)[1]); return lying('L', 'pinch', (a + b) / 2, b - a, (math.cos(spin), math.sin(spin), 0))
+
+    def grab(sd):
+        return lambda t: ('grip', bar(t) + (0, 0, sd * .078), (.93, .42 - 1.05 * down(t), -(.10 + .28 * down(t)) * sd), (.35 - .60 * down(t), -1, 0))
+    kept = lying('L', 'pinch', DISH, (-.45, 0, 1))
+
+    rolled = facing('R', (.62, .05, -.76), (-.50, -.75, -.15))[2]    # the joint lies along z between both hands; this is how the right one keeps it
+
+    def lower(t, hold):
+        """The joint levels out between the fingers on its way down to the dish."""
+        H, at = hold['R']; k = min(1, max(0, (t - 22.3) / 1.0)); k *= k * (3 - 2 * k); x = (1 - k) * (H @ rolled) + k * kept[1][:, 0]; x /= np.linalg.norm(x); return lying('L', 'pinch', at + H @ contact('R', 'pinch') - x * .029, x)
+
+    # right hand
+    s.hand('R', 0, *rest(1)); s.hand('R', .55, 'grip', (.41, .165, .20), (.80, -.35, .42), (0, -1, 0)); s.hand('R', .95, 'grip', SNIPS, (.82, -.10, .50), (0, -1, 0)); s.hand('R', 1.10, 'grip', SNIPS, (.82, -.10, .50), (0, -1, 0))
+    s.hand('R', 1.75, 'grip', (.34, .27, .20), (.80, -.05, -.45), (0, -1, -.1)); s.stick('R', 2.6, 6.5, snip); s.hand('R', 6.95, 'grip', (.38, .22, .20), (.86, -.12, .10), (0, -1, 0)); s.hand('R', 7.45, 'grip', SNIPS, (.82, -.10, .50), (0, -1, 0)); s.hand('R', 7.60, 'grip', SNIPS, (.82, -.10, .50), (0, -1, 0))
+    s.hand('R', 8.05, 'grip', (.45, .42, .19), (.92, .15, .05), (.1, -1, 0)); s.stick('R', 8.55, 12.85, grab(1)); s.hand('R', 13.3, 'grip', (.42, .36, .20), (.95, -.15, -.10), (0, -1, -.15)); s.hand('R', 13.9, 'grip', (.40, .125, .22), (.92, -.28, -.25), (0, -1, -.2))
+    s.hand('R', 14.45, 'pinch', (.36, .118, .045), (.62, -.60, -.50), (-.45, -.70, -.25)); s.hand('R', 14.70, 'pinch', (.36, .114, .030), (.62, -.55, -.60), (-.45, -.70, -.25)); s.stick('R', 15.1, 18.6, fingers(1))
+    # left hand
+    s.hand('L', 0, *rest(-1)); s.hand('L', .50, 'pinch', (.40, .20, -.26), (.88, -.30, -.25), (0, -.9, .4)); s.hand('L', 1.05, 'pinch', TRAY, (.92, -.24, -.22), (-.1, -.80, .55)); s.hand('L', 1.25, 'pinch', TRAY, (.92, -.24, -.22), (-.1, -.80, .55))
+    s.hand('L', 1.80, 'pinch', (.36, .27, -.17), (.72, -.10, .40), (-.4, .1, .8)); s.stick('L', 2.6, 6.5, flower); s.hand('L', 7.05, 'bud', (.50, .30, -.05), (.95, -.05, .28), (-.1, -.55, .8)); s.hand('L', 7.65, 'bud', PLATE, (.97, -.12, .16), (0, -.75, .6)); s.hand('L', 7.90, 'bud', PLATE, (.97, -.12, .16), (0, -.75, .6))
+    s.hand('L', 8.30, 'grip', (.46, .40, -.20), (.95, .15, .08), (.1, -1, .1)); s.stick('L', 8.72, 12.55, grab(-1)); s.hand('L', 12.95, 'grip', (.44, .30, -.17), (.97, -.10, .10), (0, -1, .2))
+    s.hand('L', 13.45, 'pinch', (.615, .200, -.05), (.92, -.32, .25), (0, -.8, .55)); s.hand('L', 13.75, 'pinch', (.610, .204, -.03), (.92, -.32, .25), (0, -.8, .55)); s.hand('L', 14.45, 'pinch', (.36, .118, -.045), (.62, -.60, .50), (-.45, -.70, .25)); s.hand('L', 14.70, 'pinch', (.36, .114, -.030), (.62, -.55, .60), (-.45, -.70, .25)); s.stick('L', 15.1, 18.6, fingers(-1))
+    # sealed at the lips, the tip twisted, a look, then away
+    lips = np.array((.262, .575, 0))
+    for sd, q in ((1, 'R'), (-1, 'L')):
+        for t, z in ((19.2, -.030), (19.75, .030)): s.hand(q, t, 'pinch', lips + (0, 0, z + sd * .029), (.05, .72, -.68 * sd), (-.85, -.20, -.25 * sd))
+        s.hand(q, 20.35, 'pinch', (.335, .36, sd * .030), (.62, .05, -.76 * sd), (-.50, -.75, -.15 * sd))
+    for t, a in ((20.55, 38), (20.75, -22), (20.95, 40), (21.15, 0)): s.hand('R', t, 'pinch', (.335, .362, .031), (.62, .05, -.76), (-.50 + a * .010, -.75 + a * .003, -.15 - a * .008))
+    s.hand('R', 21.6, 'pinch', (.32, .42, .06), (.70, .25, -.66), (-.50, -.70, -.15)); s.hand('R', 22.1, 'pinch', (.32, .425, .07), (.72, .28, -.60), (-.50, -.70, -.20)); s.hand('R', 23.0, 'pinch', (.45, .20, .29), (.85, -.25, .10), (-.15, -.95, -.40)); end = np.array(DISH) + kept[1][:, 0] * .029; s.hand('R', 23.4, 'pinch', end, (.90, -.26, .15), (-.1, -1, -.35)); s.hand('R', 23.65, 'pinch', end, (.90, -.26, .15), (-.1, -1, -.35)); s.hand('R', 24.15, 'grip', (.40, .19, .24), (.90, -.30, 0), (0, -1, -.3)); s.hand('R', 25, *rest(1))
+    s.hand('L', 21.25, 'pinch', (.335, .36, -.030), (.62, .05, .76), (-.50, -.75, .15)); s.hand('L', 21.9, 'grip', (.33, .20, -.14), (.90, -.20, .30), (-.1, -1, .2)); s.hand('L', 22.6, *rest(-1)); s.hand('L', 25, *rest(-1))
+    # things
+    own = (np.zeros(3), np.eye(3)); laid = lying('R', 'grip', (SNIPS[0], SNIPS[1] - .008, SNIPS[2]), np.cross((.82, -.10, .50), (0, -1, 0)), (-.82, .10, -.50))
+    s.put('AR', 0, 'W', laid); s.put('AR', 1.0, 'R'); s.put('AR', 7.5, 'W', laid); s.put('AL', 1.15, 'L', own); s.put('AL', 7.80, 'W'); s.put('AL', 10.3, None)
+    s.put('BR', 0, 'W', lambda t, _: lying('R', 'grip', bar(t), PIN - bar(t), np.cross((0, 0, 1), PIN - bar(t)))); s.put('BL', 0, 'W', kept); s.put('BL', 14.5, None); s.put('BL', 14.70, 'W', stick); s.put('BL', 21.20, 'R'); s.put('BL', 22.3, 'W', lower); s.put('BL', 23.55, 'W', kept)
+    # body: weight on the right leg while trimming, over the lever while pressing, back on the left while rolling
+    s.body(0); s.body(1.05, side=-3, twist=3, hinge=-4, chest=-14); s.body(1.9, tip=.8, chest=-9); s.body(2.7, tip=1.8, side=1.5, waist=-6, chest=-13, X=.01); s.body(4.6, tip=1.2, side=-1.5, twist=2, waist=-7, chest=-15, X=.01); s.body(6.4, tip=1.6, side=1, waist=-6, chest=-13); s.body(7.75, twist=-9, hinge=-5, waist=-7, chest=-15, X=.02)
+    s.body(8.75, X=.0, Y=-.008, hinge=-2, waist=-2, chest=-4); s.body(9.5, X=-.005, Y=-.022, hinge=-5, waist=-6, chest=-9); s.body(10.45, X=-.075, Y=-.050, hinge=-9, waist=-6, chest=-8, tip=.6); s.body(10.75, X=-.065, Y=-.036, hinge=-7, waist=-5, chest=-7); s.body(11.15, X=-.095, Y=-.078, hinge=-13, waist=-7, chest=-8, tip=-.6); s.body(11.8, X=-.090, Y=-.074, hinge=-12, waist=-7, chest=-8); s.body(12.65, X=0, Y=-.010, hinge=-3, waist=-3, chest=-7)
+    s.body(13.55, X=-.04, Y=-.016, hinge=-10, waist=-9, chest=-16, side=4, tip=-.8, twist=-8); s.body(14.6, tip=-1, waist=-5, chest=-15, hinge=-4); s.body(15.4, tip=-1.6, side=-1, waist=-5, chest=-10); s.body(17.2, tip=-1.0, side=1.5, waist=-6, chest=-12, twist=-2); s.body(18.6, tip=-1.4, waist=-4, chest=-9); s.body(19.4, waist=-3, chest=-6, hinge=-1); s.body(20.4, chest=-7, side=1); s.body(22.0, X=-.01, tip=1, hinge=0, waist=-1, chest=-3, side=-2); s.body(23.5, hinge=-4, waist=-6, chest=-14, side=3, twist=-4); s.body(25)
+    # eyes lead the hands
+    for t, at in ((0, (.45, .10, -.10)), (.35, SNIPS), (.80, TRAY), (1.3, TRAY), (1.9, (.38, .28, -.02)), (6.0, (.37, .30, -.01)), (6.6, PLATE), (7.2, SNIPS), (7.5, PLATE), (7.9, PLATE), (8.3, (.60, .62, 0)), (9.0, (.62, .55, 0)), (9.9, PLATE), (11.8, PLATE), (12.4, (.60, .45, 0)), (13.1, PLATE), (14.0, PLATE), (14.4, MAT), (15.2, (.33, .22, 0)), (18.5, (.33, .22, 0)), (19.1, (.32, .50, 0)), (19.8, (.32, .50, 0)), (20.4, (.34, .36, .02)), (21.3, (.33, .40, .05)), (22.2, (.33, .42, .07)), (22.7, DISH), (23.7, DISH), (24.4, (.5, .15, 0)), (25, (.45, .10, -.10))): s.look(t, at)
+    s.push = [(0, (0,)), (8.9, (0,)), (9.9, (.45,)), (11.8, (.45,)), (12.9, (.55,)), (13.9, (.55,)), (14.5, (0,)), (25, (0,))]; s.beats = [2.6 + (k + .55) / 2.45 for k in range(9)] + [10.3, 11.1]; s.sets = [(0, 0), (8.0, 1)]
+    return s.frames()
+
+
+def reaper(female):
+    """Squats at the plant, holds the stem, cuts it just above the ground, stands up with it over the arm, lays it on the pile and looks after the next one."""
+    s = Take(16.0, 'hempfarmer', female); foot = np.array((.66, SOIL + .16, 0)); stem = foot + (0, jobkit.HOLD, 0); pile = np.array((.06, SOIL + .13, -.50)); hang = ('grip', (.13, -.165, .31), (.30, -.95, .02), (0, .05, -1))
+    # left hand: stem, over the arm, pile, then the flowers of the next plant
+    hold = ((.95, -.12, .12), (-.12, 0, 1))
+
+    def stalk(u, d):
+        """Direction and palm of a left hand reaching along d whose stalk points up along u, past the head and the shoulder."""
+        u = np.array(u) / np.linalg.norm(u); d = np.array(d) - u * (u @ d); return d, np.cross(d, u)
+    s.hand('L', 0, 'grip', (.24, -.12, -.24), (.70, -.70, .10), (0, 0, 1)); s.hand('L', .70, 'grip', stem + (-.03, 0, -.02), *hold); s.hand('L', .85, 'grip', stem, *hold); s.hand('L', 1.60, 'grip', stem, *hold); s.hand('L', 2.1, 'grip', (.60, -.08, -.20), *stalk((.12, .95, -.28), (.90, 0, .20))); s.hand('L', 3.0, 'grip', (.28, .20, -.23), *stalk((-.20, .93, -.30), (.80, .05, .50))); s.hand('L', 4.1, 'grip', (.27, .21, -.24), *stalk((-.22, .92, -.31), (.78, .05, .52)))
+    s.hand('L', 4.9, 'grip', (.26, -.12, -.44), (.55, -.70, -.20), (0, .1, 1)); s.hand('L', 5.75, 'grip', pile + (0, .03, 0), (-.10, -.99, -.03), (0, 0, 1)); s.hand('L', 6.0, 'grip', pile + (0, .02, 0), (-.10, -.99, -.03), (0, 0, 1)); s.hand('L', 6.6, 'grip', (.16, -.42, -.42), (.45, -.88, 0), (0, 0, 1)); s.hand('L', 7.6, 'pinch', (.42, .26, -.13), (.85, .15, .35), (0, -.35, .95))
+    top, low = np.array((.56, .38, -.04)), np.array((.54, .10, .02)); touch = ((.86, .30, .38), (-.10, .75, .65)); pluck = ((.88, -.32, .30), (0, -.55, .83))
+    s.hand('L', 8.2, 'pinch', top, *touch); s.hand('L', 8.5, 'pinch', top, *touch); s.hand('L', 9.4, 'pinch', top + (-.05, .03, -.02), (.86, .36, .30), (-.45, .80, .40)); s.hand('L', 10.3, 'pinch', top + (-.05, .025, .02), (.84, .30, .45), (.15, .70, .70)); s.hand('L', 11.0, 'pinch', top, *touch); s.hand('L', 11.7, 'pinch', (.46, .24, -.03), (.88, 0, .34), (0, -.1, 1))
+    s.hand('L', 12.3, 'pinch', low, *pluck); s.hand('L', 12.7, 'pinch', low + (.0, -.004, 0), *pluck); s.hand('L', 12.95, 'pinch', low + (-.07, -.05, -.02), (.80, -.52, .28), (0, -.45, .88)); s.hand('L', 13.7, 'pinch', (.24, .02, -.30), (.65, -.65, -.10), (0, -.2, 1)); s.hand('L', 14.8, 'grip', (.20, -.16, -.28), (.55, -.82, 0), (0, 0, 1)); s.hand('L', 16, 'grip', (.24, -.12, -.24), (.70, -.70, .10), (0, 0, 1))
+    # right hand with the sickle: the blade goes round the stem and is drawn towards the body
+    reap = ((.34, -.93, .06), (.10, 0, -1)); s.hand('R', 0, 'grip', (.22, -.12, .31), (.45, -.88, .05), (0, 0, -1)); s.hand('R', .55, 'edge', foot + (-.03, .27, .20), *reap); s.hand('R', .95, 'edge', foot + (.055, .005, .06), *reap); s.hand('R', 1.12, 'edge', foot + (.030, 0, .015), *reap); s.hand('R', 1.42, 'edge', foot + (-.010, 0, .0), (.30, -.95, .02), (.22, 0, -1)); s.hand('R', 1.56, 'edge', foot + (-.075, .01, .01), (.26, -.96, .0), (.30, 0, -1)); s.hand('R', 2.3, 'grip', (.16, -.42, .32), (.35, -.93, 0), (0, 0, -1)); s.hand('R', 3.1, *hang); s.hand('R', 4.2, *hang)
+    s.hand('R', 5.6, 'grip', (.46, -.70, .16), (.10, -1, 0), (0, 0, -1)); s.hand('R', 6.1, 'grip', (.46, -.70, .16), (.10, -1, 0), (0, 0, -1)); s.hand('R', 7.4, *hang); s.hand('R', 9.8, 'grip', (.15, -.155, .32), (.34, -.93, .02), (0, .05, -1)); s.hand('R', 13.0, *hang); s.hand('R', 16, 'grip', (.22, -.12, .31), (.45, -.88, .05), (0, 0, -1))
+    # things: the stalk is taken over from the plant at the moment of the cut and joins the pile
+    s.put('AR', 0, 'R', (np.zeros(3), np.eye(3))); s.put('AL', 0, 'W', lying('L', 'grip', pile + (.10, -.03, -.05), (1, .03, .10))); s.put('BL', 1.40, 'W', lying('L', 'grip', stem, (0, 1, 0), (-1, 0, 0))); s.put('BL', 1.50, 'L'); s.put('BL', 5.9, 'W')
+    # body: hips back and down, knees over the feet, up again out of the legs
+    s.body(0, X=-.02, Y=-.05, hinge=-9, waist=-8, chest=-13); s.body(.85, X=-.10, Y=-.41, hinge=-26, waist=-18, chest=-18, side=-9, twist=26); s.body(1.15, X=-.10, Y=-.44, hinge=-27, waist=-19, chest=-19, side=-10, twist=28); s.body(1.56, X=-.12, Y=-.43, hinge=-26, waist=-18, chest=-17, side=-10, twist=24); s.body(2.3, X=-.10, Y=-.20, hinge=-19, waist=-11, chest=-13); s.body(3.1, X=.0, Y=-.010, hinge=1, waist=0, chest=1, side=2, tip=1); s.body(4.1, hinge=1, waist=1, chest=2, side=3, twist=6, tip=1.5)
+    s.body(5.0, X=-.10, Y=-.20, hinge=-17, waist=-13, chest=-13, twist=34, side=-5); s.body(5.8, X=-.16, Y=-.48, hinge=-25, waist=-18, chest=-18, twist=38, side=-10); s.body(6.05, X=-.16, Y=-.48, hinge=-25, waist=-18, chest=-18, twist=38, side=-10); s.body(7.3, X=-.01, Y=-.014, hinge=-3, waist=-3, chest=-5, twist=4)
+    s.body(8.4, tip=-1.2, hinge=-4, waist=-5, chest=-10, twist=-4); s.body(9.9, tip=-1.5, hinge=-5, waist=-6, chest=-12, twist=-3, side=2, X=.01); s.body(11.2, tip=-.5, hinge=-3, waist=-4, chest=-9, side=-2); s.body(12.5, tip=1.2, hinge=-7, waist=-7, chest=-13, twist=-6, X=.01); s.body(13.6, tip=1, hinge=-2, waist=-2, chest=-3, twist=3); s.body(14.6, hinge=0, waist=0, chest=0, twist=-3); s.body(16, X=-.02, Y=-.05, hinge=-9, waist=-8, chest=-13)
+    for t, at in ((0, (.65, -.30, 0)), (.5, (.66, -.70, 0)), (1.6, (.64, -.76, 0)), (2.1, (.66, -.10, -.05)), (2.9, (.60, .40, -.15)), (4.0, (.55, .55, -.45)), (4.5, (.25, -.40, -.55)), (5.9, (.25, -.80, -.54)), (6.6, (.70, -.20, -.10)), (7.6, (.60, .36, -.04)), (9.0, (.60, .42, -.05)), (10.4, (.60, .36, .0)), (11.4, (.58, .15, .02)), (12.8, (.55, .10, .03)), (13.6, (.45, -.10, -.25)), (14.6, (1.6, .30, .50)), (16, (.65, -.30, 0))): s.look(t, at)
+    s.beats = [1.42]
+    return s.frames()
+
+
+WHOLE = dict(hempworker=crafter, hempfarmer=reaper)            # jobs whose whole loop is one story, solved for men and women
+
+
 def alive(frames):
     """Breathing and small shifts of weight on top of every clip; zero at both ends so phases join."""
     n = len(frames) - 1
@@ -436,3 +662,18 @@ def alive(frames):
         add('HP', (0, 1.4 * sway, 0)); add('M', (0, -1.0 * sway, 0)); add('RL', (0, -1.4 * sway, 0)); add('LL', (0, -1.4 * sway, 0))
         add('HD', (.8 * math.sin(t * 3.1 + 1), .9 * math.sin(t * 1.7), 1.5 * math.sin(t * 1.1 + .6)))
     return frames
+
+
+if __name__ == '__main__':                                     # self-check: feet stay on their spots, no arm is overstretched, loops close
+    solve, short = arm, []
+
+    def arm(p, side, R, chest, wrist, *more):
+        got = solve(p, side, R, chest, wrist, *more); short.append(float(np.linalg.norm(got[1] - wrist))); return got
+
+    def ankle(p, side):
+        H, sd = turn(*trio(p['HP'])), 1 if side == 'R' else -1; L = H @ turn(*p[side + 'L'])
+        return np.array((p['X'], p['Y'], 0)) + H @ (0, -.075, .11 * sd) + L @ (.06, -.40, 0) + L @ turn(*p[side + 'K']) @ (-.06, -.365, 0)
+    for job, story_ in WHOLE.items():
+        for female in (False, True):
+            short.clear(); clip = story_(female); slide = max(np.linalg.norm(ankle(p, q) - ankle(clip[0], q)) for p in clip for q in 'RL'); seam = max(np.abs(np.subtract(trio(clip[0][k]), trio(clip[-1][k]))).max() for k in clip[0] if k not in ('ITEMS', 'SET', 'HIT'))
+            print(job, 'female' if female else 'male', len(clip), f'frames, feet {slide * 1000:.2f} mm, reach {max(short) * 1000:.2f} mm, seam {seam:.3f} deg'); assert slide < .001 and max(short) < .02 and seam < .01
