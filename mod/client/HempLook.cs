@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using Pipliz.Collections.Native;
+using Pipliz.UI.SettingsMenu;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,7 +14,7 @@ namespace AmbryVisuals
     /// <summary>
     /// Detailed hemp. The game's importer gives every face its own normal, stops at 65,000 corners and shrinks textures to 256 px,
     /// so the server sends plain plants. Here their renderers get a smooth mesh and a material with its own 2K sheet instead.
-    /// Files come from render/hempreal.py: one gzipped "type name".mesh per plant and stage and three sheets in the folder below.
+    /// Files come from render/hempreal.py: one gzipped "type name".level.mesh for each plant, stage and level of detail and three sheets in the folder below.
     /// </summary>
     public sealed class HempLook
     {
@@ -20,7 +22,13 @@ namespace AmbryVisuals
         private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
         private static readonly Type Renderer = typeof(WorldRenderer.MeshedBlockListRenderer);
-        private readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
+        private static readonly FieldInfo ChunksOf = Renderer.GetField("chunks", Hidden);
+        private static readonly string[] Levels = { "low", "mid", "full" };
+        /// <summary>Corners of hemp triangles in the loaded world: past this many the picture stutters, whatever the game allows.</summary>
+        private const long MostIndices = 24000000;
+
+        /// <summary>For every plant its meshes from the plainest to the finest; missing ones are null.</summary>
+        private readonly Dictionary<string, Mesh[]> meshes = new Dictionary<string, Mesh[]>();
         private readonly Queue<string> unread = new Queue<string>();
         private readonly Texture2DArray[] sheets = new Texture2DArray[4];
         private Material material;
@@ -51,7 +59,13 @@ namespace AmbryVisuals
             if (unread.Count > 0)                                                            // one plant a turn: twenty at once would freeze the game for seconds
             {
                 string path = unread.Dequeue();
-                meshes[Path.GetFileNameWithoutExtension(path)] = Read(path);
+                string[] parts = Path.GetFileNameWithoutExtension(path).Split('.');
+                Mesh[] levels;
+                if (!meshes.TryGetValue(parts[0], out levels))
+                {
+                    meshes[parts[0]] = levels = new Mesh[Levels.Length];
+                }
+                levels[Array.IndexOf(Levels, parts[1])] = Read(path);
             }
             if (meshes.Count == 0)
             {
@@ -67,8 +81,8 @@ namespace AmbryVisuals
                 material.SetTexture("_SpecialMap1", sheets[2]);
                 material.SetTexture("_SpecialMap2", sheets[3]);
             }
-            int swapped = 0;
-            foreach (KeyValuePair<string, Mesh> plant in meshes)
+            int swapped = 0, level = LevelNow();
+            foreach (KeyValuePair<string, Mesh[]> plant in meshes)
             {
                 ItemTypes.ItemType type;
                 WorldRenderer.MeshedBlockListRenderer renderer;
@@ -76,16 +90,78 @@ namespace AmbryVisuals
                 {
                     continue;
                 }
-                if (renderer.Mesh != plant.Value || renderer.Material != material)
+                Mesh mesh = Pick(plant.Value, level);
+                if (renderer.Mesh != mesh || renderer.Material != material)
                 {
-                    Renderer.GetProperty("Mesh", Hidden).SetValue(renderer, plant.Value, null);
+                    Renderer.GetProperty("Mesh", Hidden).SetValue(renderer, mesh, null);
                     Renderer.GetProperty("Material", Hidden).SetValue(renderer, material, null);
                     Renderer.GetProperty("MeshUV2", Hidden).SetValue(renderer, Rendering.CompressUV(new int4(0, 0, 0, 0)), null);   // the only layer of the sheets
                     ((System.Collections.IDictionary)Renderer.GetField("visibilityDataByMatrix", Hidden).GetValue(renderer)).Clear();   // bounds of the old mesh
                 }
                 swapped++;
             }
-            State = "hemp " + swapped + " of " + meshes.Count + " plants detailed" + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+            State = "hemp " + swapped + " of " + meshes.Count + " plants detailed, level " + Levels[level] + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+        }
+
+        /// <summary>The finest mesh not above `level` that has been read.</summary>
+        private static Mesh Pick(Mesh[] levels, int level)
+        {
+            while (level > 0 && levels[level] == null)
+            {
+                level--;
+            }
+            return levels[level];
+        }
+
+        /// <summary>The finest level at which all loaded plants fit into half of the corners the game draws in a frame; it hides whole chunks beyond that.</summary>
+        private int LevelNow()
+        {
+            long allowed = 10000000;
+            switch ((SettingsVideo.EDetailCount)SavedVariables.Get.DetailRenderIndex)
+            {
+                case SettingsVideo.EDetailCount.Maximum: allowed = 100000000; break;
+                case SettingsVideo.EDetailCount.High: allowed = 5000000; break;
+                case SettingsVideo.EDetailCount.Medium: allowed = 2500000; break;
+                case SettingsVideo.EDetailCount.Low: allowed = 1250000; break;
+            }
+            allowed = System.Math.Min(allowed / 2, MostIndices);
+            long[] total = new long[Levels.Length];
+            foreach (KeyValuePair<string, Mesh[]> plant in meshes)
+            {
+                ItemTypes.ItemType type;
+                WorldRenderer.MeshedBlockListRenderer renderer;
+                if (!ItemTypes.TryGetType(plant.Key, out type) || type.Mesh == null || !WorldRenderer.TryGetMesh(type, out renderer) || renderer == null)
+                {
+                    continue;
+                }
+                long count = Count(renderer);
+                for (int i = 0; i < total.Length; i++)
+                {
+                    total[i] += count * Pick(plant.Value, i).GetIndexCount(0);
+                }
+            }
+            int level = Levels.Length - 1;
+            while (level > 0 && total[level] > allowed)
+            {
+                level--;
+            }
+            return level;
+        }
+
+        private static long Count(WorldRenderer.MeshedBlockListRenderer renderer)
+        {
+            var chunks = (UnsafeNativeDictionary<Pipliz.Vector3Int, WorldRenderer.MeshedBlockListRenderer.ChunkData, Pipliz.Vector3Int, UnsafePersistentAllocator>)ChunksOf.GetValue(renderer);
+            long count = 0;
+            var each = chunks.GetEnumerator();
+            while (each.MoveNext())
+            {
+                var data = each.Current.value.Data;
+                for (int i = 0; i < data.Count; i++)
+                {
+                    count += data[i].Instances.Count;
+                }
+            }
+            return count;
         }
 
         private void Load()
@@ -109,9 +185,12 @@ namespace AmbryVisuals
                 UnityEngine.Object.Destroy(picture);
             }
             sheets[3] = Layer(4, 4, new Color32[16], true);                                  // nothing glows, nothing takes the block tint
-            foreach (string path in Directory.GetFiles(Folder, "*.mesh"))
+            foreach (string level in Levels)
             {
-                unread.Enqueue(path);
+                foreach (string path in Directory.GetFiles(Folder, "*." + level + ".mesh"))
+                {
+                    unread.Enqueue(path);
+                }
             }
             State = "hemp: " + unread.Count + " meshes found";
         }

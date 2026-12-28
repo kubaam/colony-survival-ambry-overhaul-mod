@@ -25,6 +25,7 @@ public class AmbryProbe : IOnUpdate, IOnNPCCraftedRecipe {
     }
     if (step == 1 && s > next) {
       Pipliz.Collections.Hashmap<ColonyID, Colony>.ValueEnumerator e = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator(); while (e.MoveNext()) if (colony == null || e.Current.Followers.Count > colony.Followers.Count) colony = e.Current; group = colony.ColonyGroup;
+      player.ActiveColony = colony;                                 // the test player owns nothing in a copied world
       foreach (string k in "baking brewing herbalism clockmaking".Split(' ')) { IResearchable r; ServerManager.ScienceManager.TryGetResearch("ambry." + k, out r); group.ScienceData.CompleteReseach(r, default(EResearchCompletionReason), false, null); }
       foreach (string n in "barley potflour firewood berry bread cookedmeat cabbage potwater potempty alkanet hollyhock wolfsbane straw charcoal copperingot stonerubble brassparts glasspiece goldingot planks crossbow ironwrought".Split(' ')) group.Stockpile.Add(T_(n).ItemIndex, 2000);
       foreach (string g in Goods) start[g] = Have(g);

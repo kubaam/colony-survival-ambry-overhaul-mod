@@ -20,6 +20,7 @@ public class AmbryProbe : IOnUpdate {
   [ModLoader.ModCallback("ambryprobe.update")]
   public void OnUpdate() {
     if (step < 0 || step == 0 && c.ElapsedMilliseconds < 12000) return;
+    if (step == 0 && c.ElapsedMilliseconds < 90000 && !ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator().ToListish().Any(x => x.Banners.Length > 0 && x.Followers.Count > 0)) return;   // a busy computer loads the world later
     if (w == null) w = new StreamWriter("probe.txt");
     try { Step(); } catch (Exception e) { w.WriteLine("EXCEPTION " + e); End(); }
   }

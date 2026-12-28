@@ -1,7 +1,7 @@
 using System; using System.IO; using System.Linq; using System.Reflection; using System.Collections.Generic; using ModLoaderInterfaces; using Pipliz; using UnityEngine; using NPC; using Jobs; using Science; using NetworkUI; using Newtonsoft.Json.Linq;
 using V = Pipliz.Vector3Int;
 public class AmbryProbe : IOnUpdate, IOnNPCCraftedRecipe, IOnNPCGathered, IOnConstructCommandTool {
-  System.Diagnostics.Stopwatch c = System.Diagnostics.Stopwatch.StartNew(); int step, bad; StreamWriter w; double next; Players.Player player; ColonyGroup group; Colony colony; V lo, hi, box; int buttons; bool jumped; IAreaJob fld;
+  System.Diagnostics.Stopwatch c = System.Diagnostics.Stopwatch.StartNew(); int step, bad; StreamWriter w; double next; Players.Player player; ColonyGroup group; Colony colony; V lo, hi, box; int buttons; bool jumped; IAreaJob fld; double hour0;
   Dictionary<string,string> crafted = new Dictionary<string,string>(); Dictionary<string,int> gathered = new Dictionary<string,int>();
   void Check(string what, bool ok, object detail) { if (!ok) bad++; w.WriteLine((ok ? "ok   " : "FAIL ") + what + "   [" + detail + "]"); w.Flush(); }
   ItemTypes.ItemType T_(string n) { ItemTypes.ItemType t; return ItemTypes.TryGetType(n, out t) ? t : null; }
@@ -21,7 +21,8 @@ public class AmbryProbe : IOnUpdate, IOnNPCCraftedRecipe, IOnNPCGathered, IOnCon
   }
   void Step() {
     double s = c.Elapsed.TotalSeconds;
-    if (step == 0) { foreach (Players.Player p in Players.ConnectedPlayers) player = p; if (player == null) return; w.WriteLine("player joined after " + s.ToString("0") + " s"); w.Flush(); step = 1; next = s + 12; return; }
+    if (step == 0) { foreach (Players.Player p in Players.ConnectedPlayers) player = p; if (player == null) return; w.WriteLine("player joined after " + s.ToString("0") + " s"); w.Flush(); step = 1; next = s + 12; hour0 = TimeCycle.TotalHours; return; }
+    if (step == 1 && TimeCycle.TotalHours < hour0 + .02 && s < 200) { next = s + 3; return; }   // the clock stands still until the client is in the world
     if (step == 1 && s > next) {
       Pipliz.Collections.Hashmap<ColonyID, Colony>.ValueEnumerator e = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator(); while (e.MoveNext()) if (colony == null || e.Current.Followers.Count > colony.Followers.Count) colony = e.Current; group = colony.ColonyGroup;
       foreach (string k in "hempstrains hempgrow hemprosin hempbreeding".Split(' ')) { IResearchable r; ServerManager.ScienceManager.TryGetResearch("ambry." + k, out r); group.ScienceData.CompleteReseach(r, default(EResearchCompletionReason), false, null); }

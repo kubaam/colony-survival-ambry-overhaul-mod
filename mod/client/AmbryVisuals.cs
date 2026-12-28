@@ -424,8 +424,8 @@ namespace AmbryVisuals
             // Neon greens and glaring oranges give the game its toy look: calm exactly those hues.
             Vector2 hues = new Vector2(0f, 1f);
             ColorCurves curves = Get<ColorCurves>(profile);
-            curves.hueVsSat.Override(new TextureCurve(new[] { new Keyframe(.02f, .46f), new Keyframe(.08f, .43f), new Keyframe(.16f, .45f), new Keyframe(.30f, .42f), new Keyframe(.42f, .43f), new Keyframe(.58f, .50f), new Keyframe(.80f, .48f) }, .5f, true, ref hues));
-            curves.hueVsHue.Override(new TextureCurve(new[] { new Keyframe(.08f, .5f), new Keyframe(.30f, .482f), new Keyframe(.50f, .5f) }, .5f, true, ref hues));
+            curves.hueVsSat.Override(new TextureCurve(new Keyframe[] { new Keyframe(.02f, .46f), new Keyframe(.08f, .43f), new Keyframe(.16f, .45f), new Keyframe(.30f, .42f), new Keyframe(.42f, .43f), new Keyframe(.58f, .50f), new Keyframe(.80f, .48f) }, .5f, true, in hues));
+            curves.hueVsHue.Override(new TextureCurve(new Keyframe[] { new Keyframe(.08f, .5f), new Keyframe(.30f, .482f), new Keyframe(.50f, .5f) }, .5f, true, in hues));
             LiftGammaGain levels = Get<LiftGammaGain>(profile);
             levels.lift.Override(new Vector4(1f, 1f, 1.02f, -.004f));
             levels.gamma.Override(new Vector4(1.01f, 1f, .99f, .02f));
