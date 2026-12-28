@@ -19,6 +19,9 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 - Asked by the owner on 2026-12-28: real size, at most 2 blocks tall, growth in stages, no flowers at once. Plan: four stages (seedling, leafy bush, early flower, ripe).
 - Something tall near the banner of the owner's world throws a large shadow on the photo stage: move the stage before taking the picture to show.
 
+## Colours in the game against Blender, measured on photos of 2026-12-28 04:27
+The game's light and picture grading wash the sheet out: flowers that are mid green in the Blender preview come out pale yellow-green and separate calyxes lose their contrast. Compare `D:/Temp/claude/s/355745458175/scratchpad/s7.png` (Blender) with `v_bud.png`, `v_ripe.png`, `v_row.png` in the same folder (game). So the sheet's flower and leaf greens must be darker, bluer and more saturated than what looks right in Blender, calyxes need clearly different tints from one another and a dark core between them, and gloss must stay low.
+
 ## Facts about the client, measured in the game
 - Block models: UV from the mesh is used (`s`/`t` in PLY, `TEXCOORD_0` in GLB), texture chosen by the type's `sideall`, vertex colours multiply it.
 - `customData.useNormalMap` and `useHeightMap` work; the height map gives strong relief.
