@@ -36,6 +36,7 @@ namespace AmbryVisuals
         private readonly Meadow meadow = new Meadow();
         private readonly Foley foley = new Foley();
         private readonly HempLook hemp = new HempLook();
+        private bool hempBroken;
         private int grassReports;
         private float nextGrassReport;
         private TOD_Scattering[] hazes = new TOD_Scattering[0];
@@ -100,7 +101,18 @@ namespace AmbryVisuals
                 {
                     meadow.Draw(FloatingOrigin.FakeToReal(eye.transform.position));
                     foley.Update(FloatingOrigin.FakeToReal(eye.transform.position));
-                    hemp.Update();
+                    if (!hempBroken)
+                    {
+                        try
+                        {
+                            hemp.Update();
+                        }
+                        catch (Exception exception)                                         // a bad plant must not take the sky and the grass with it
+                        {
+                            hempBroken = true;
+                            Report("hemp disabled: " + exception);
+                        }
+                    }
                     if (grassReports < 3 && Time.time > nextGrassReport)
                     {
                         grassReports++;

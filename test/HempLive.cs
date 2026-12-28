@@ -43,9 +43,10 @@ public class AmbryProbe : IOnUpdate, IOnNPCCraftedRecipe, IOnNPCGathered, IOnCon
     }
     if (step == 2 && !jumped && (Count("ambrynorthernlights1") >= 10 || s > next)) {
       if (Count("ambrynorthernlights1") == 0) Diag(); Check("the farmer plants the strain", Count("ambrynorthernlights1") > 0, Count("ambrynorthernlights1") + " plants"); jumped = true; TimeCycle.GameTimeSpan t = new TimeCycle.GameTimeSpan(); t.Value = TimeSpan.FromHours(11); TimeCycle.AddTime(t); next = s + 45; step = 3; return; }
-    if (step == 3 && s > next) { Check("half the time: plants are in leaf", Count("ambrynorthernlights2") > 0, Count("ambrynorthernlights2") + " at hour " + TimeCycle.TimeOfDayHours); TimeCycle.GameTimeSpan t = new TimeCycle.GameTimeSpan(); t.Value = TimeSpan.FromHours(13); TimeCycle.AddTime(t); next = s + 100; step = 4; return; }
-    if (step == 4 && (s > System.Math.Max(next, 290) || gathered.Count > 0 && s > next - 40 && crafted.Count > 0)) {   // the crafter needs about 230 s from the start to reach the new workshop; run with 330
-      w.WriteLine("  still ripe " + Count("ambrynorthernlights3") + " at hour " + TimeCycle.TimeOfDayHours); Check("the farmer harvests flowers", gathered.ContainsKey("ambrynorthernlights"), string.Join(", ", gathered.Select(p => p.Value + "x " + p.Key).ToArray()));
+    if (step == 3 && s > next) { Check("half the time: plants are in leaf", Count("ambrynorthernlights2") > 0, Count("ambrynorthernlights2") + " at hour " + TimeCycle.TimeOfDayHours); TimeCycle.GameTimeSpan t = new TimeCycle.GameTimeSpan(); t.Value = TimeSpan.FromHours(7); TimeCycle.AddTime(t); next = s + 45; step = 5; return; }
+    if (step == 5 && s > next) { Check("then the first thin flowers", Count("ambrynorthernlights3") > 0, Count("ambrynorthernlights3") + " at hour " + TimeCycle.TimeOfDayHours); TimeCycle.GameTimeSpan t = new TimeCycle.GameTimeSpan(); t.Value = TimeSpan.FromHours(7); TimeCycle.AddTime(t); next = s + 110; step = 4; return; }   // a plant moves on by one stage at most every 20 to 40 seconds
+    if (step == 4 && (s > System.Math.Max(next, 290) || gathered.Count > 0 && s > next - 40 && crafted.Count > 0)) {   // the crafter needs about 230 s from the start to reach the new workshop; run with 400
+      w.WriteLine("  still ripe " + Count("ambrynorthernlights4") + " at hour " + TimeCycle.TimeOfDayHours); Check("the farmer harvests flowers", gathered.ContainsKey("ambrynorthernlights"), string.Join(", ", gathered.Select(p => p.Value + "x " + p.Key).ToArray()));
       Check("the hemp crafter works", crafted.Count > 0, string.Join(", ", crafted.Select(p => p.Key + " " + p.Value).ToArray())); Check("player still online", Players.ConnectedPlayers.Any(), ""); w.WriteLine("DONE"); w.Flush(); step = -1;
     }
   }

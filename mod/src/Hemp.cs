@@ -78,7 +78,7 @@ namespace AmbryColonists
             for (int i = 0; i < strains.Count; i++)
             {
                 Strain s = strains[i];
-                string[] allowed = { "air", s.Item + "1", s.Item + "2", s.Item + "3" };
+                string[] allowed = { "air", s.Item + "1", s.Item + "2", s.Item + "3", s.Item + "4" };
                 CommandToolManager.AreaDescriptions[s.Area] = AreaToolDescriptionSettings.NewStandard("ambrystrain." + s.Key, s.Area, Farmer, allowed, ItemTypes.EFertileState.Normal);
                 CommandToolManager.MenuTooltips[s.Area] = new ValueTuple<string, string>("ambrystrain." + s.Key + "help", "popup.tooljob.requiresarable");
             }

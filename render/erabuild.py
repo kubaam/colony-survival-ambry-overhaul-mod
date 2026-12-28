@@ -7,6 +7,7 @@ import numpy as np
 from era import *
 import crops
 import hempart
+import hempreal
 import hemptex
 from eramodels import STATIONS, cube_icon, icon, picture
 
@@ -20,7 +21,7 @@ PAINTED = {'sideall': P + SHEET, 'customData': {'useNormalMap': True}}     # mod
 
 def textures(out):
     import textures as T
-    w = T.Writer(out); hemptex.write(out, P + SHEET); X, Y, N = T.X, T.Y, T.N
+    w = T.Writer(out); hemptex.write(out, P + SHEET); hempreal.write(out, P + 'hempreal'); X, Y, N = T.X, T.Y, T.N
     grain, big, pits = T.noise(901, 1.0), T.noise(902, 2.4), np.clip(T.noise(903, 1.3) - 1.5, 0, 1)
     edge = lambda k: np.minimum(np.minimum((X * k) % 1, 1 - (X * k) % 1), np.minimum((Y * k) % 1, 1 - (Y * k) % 1)) / k
 
@@ -77,7 +78,7 @@ def draw(task):
     """Mesh and icon of one thing; returns its number of vertices, or nothing for things that are only an icon."""
     out, k = Path(task[0]), task[1]
     if k in ('rawhemp', 'rawfibre'): hempart.icon(hempart.bundle() if k == 'rawhemp' else hempart.fibre(), out / f'icons/{P}{k}.png'); return k, None
-    if k[:-1] in STRAINS and k[-1] in '23': return k, hempart.plant(int(k[-1]), LOOKS[k[:-1]], 60).write(out / f'meshes/{P}{k}.ply')
+    if k[:-1] in STRAINS and k[-1] in '1234': return k, hempreal.plain(hempreal.looks()[k[:-1]], int(k[-1]), str(out / f'meshes/{P}{k}.ply'))
     if k in WILD: return k, hempart.plant(WILD[k]).write(out / f'meshes/{P}{k}.ply')
     if k in STRAINS: hemptex.nugget(*map(crops.rgb, LOOKS[k][:3]), out / f'icons/{P}{k}.png'); return k, None
     m = hempart.picture(k, LOOKS)
@@ -103,7 +104,7 @@ def main():
         with open(out / f, 'w', encoding='utf-8') as t: json.dump(o, t, ensure_ascii=False, indent=1)
     textures(str(out / 'textures'))
     with cf.ProcessPoolExecutor(8) as ex:
-        sizes = {k: n for k, n in ex.map(draw, [(str(out), k) for k in [*STATIONS, *ITEMS, *MEALS, *BLOCKS, *HOME, 'rawhemp', 'rawfibre', *WILD, *(s + n for s in STRAINS for n in '23')]]) if n}
+        sizes = {k: n for k, n in ex.map(draw, [(str(out), k) for k in [*STATIONS, *ITEMS, *MEALS, *BLOCKS, *HOME, 'rawhemp', 'rawfibre', *WILD, *(s + n for s in STRAINS for n in '1234')]]) if n}
 
     types = {P + k: {'categories': [tab(k)], 'icon': pic(k), 'isPlaceable': False} for k in ITEMS}
     types.update({P + k: {'categories': ['food'], 'icon': pic(k), 'isPlaceable': False, 'colonyPointsMeal': v[4]} for k, v in MEALS.items()})
@@ -114,13 +115,14 @@ def main():
                                    'onRemoveAudio': 'woodDeleteLight' if k in ('timberframe', 'herringbone') else 'grassDelete' if k == 'hedge' else 'stoneDelete', 'sideall': 'SELF'}
     types[P + 'asphalt']['movementCost'] = types[P + 'cobbleroad']['movementCost'] = types[P + 'carpetred']['movementCost'] = -1
     types[P + 'ceilinglight']['customData'] = {'torches': {'merged': {'color': '#eef4ff', 'intensity': 6.0, 'range': 18, 'volume': 0.0}}}
-    # Every strain is a field of its own: three stages that grow by the hour, so a quick strain is ready earlier. All need plain arable ground, not a marsh.
-    field = {k: v for k, v in load('types.json')['hempstage2'].items() if k not in ('mesh', 'onRemoveType')} | PAINTED; growables, areas = [], []
+    # Every strain is a field of its own: four stages (seedling, leafy bush, early flower, ripe) that grow by the hour, so a quick strain is ready earlier.
+    # All need plain arable ground, not a marsh. The plants come from hempreal.py; clients with the add-on swap in its detailed ones.
+    field = {k: v for k, v in load('types.json')['hempstage2'].items() if k not in ('mesh', 'onRemoveType')} | {'sideall': P + 'hempreal', 'customData': {'useNormalMap': True}}; growables, areas = [], []
     for k, s in STRAINS.items():
-        for n in '123': types[P + k + n] = {**field, 'mesh': f'./meshes/{P}{"hempyoung" if n == "1" else k + n}.ply', **({'onRemove': [{'type': P + k, 'amount': s[4]}, {'type': P + k, 'chance': s[5]}, {'type': 'hemp', 'chance': .5}]} if n == '3' else {'onRemoveAmount': 0})}
-        if not s[5]: types[P + k + '3']['onRemove'].pop(1)
-        types[P + k + '1']['requiredFertilityBelow'] = 1; stages = [P + k + n for n in '123']
-        growables.append({'identifier': P + k, 'patchType': 'simpleStages', 'growthType': 'Always', 'stages': [{'type': t, 'growthTime': s[3] / 2} for t in stages]})
+        for n in '1234': types[P + k + n] = {**field, 'mesh': f'./meshes/{P}{k}{n}.ply', **({'onRemove': [{'type': P + k, 'amount': s[4]}, {'type': P + k, 'chance': s[5]}, {'type': 'hemp', 'chance': .5}]} if n == '4' else {'onRemoveAmount': 0})}
+        if not s[5]: types[P + k + '4']['onRemove'].pop(1)
+        types[P + k + '1']['requiredFertilityBelow'] = 1; stages = [P + k + n for n in '1234']
+        growables.append({'identifier': P + k, 'patchType': 'simpleStages', 'growthType': 'Always', 'stages': [{'type': t, 'growthTime': s[3] / 3} for t in stages]})
         areas.append({'identifier': f'{P}.{k}', 'npcType': 'pipliz.hempfarmer', 'patchType': 'simpleFarm', 'fertileRequirement': 1, 'shouldTurnArableIntoDirt': True, 'stages': stages})
     save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {'hempstage1': {'mesh': f'./meshes/{P}hempyoung.ply', **PAINTED}, 'hempstage2': {'mesh': f'./meshes/{P}hempwild.ply', **PAINTED}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
     save('strains.json', [{'key': k, 'name': s[0], 'thc': s[1], 'cbd': s[2], 'hours': s[3], 'box': s[6], 'science': f'{P}.{s[7]}'} for k, s in STRAINS.items()])      # read by Hemp.cs
@@ -189,7 +191,7 @@ def main():
         names, uses = {}, {}
         for k, v in {**ITEMS, **BLOCKS, **GOODS, **MEALS, **HOME, **DECOR}.items(): names[P + k], uses[P + k] = v[i], v[2 + i]
         for k, s in STRAINS.items():
-            for n in '123': names[P + k + n], uses[P + k + n] = s[0], s[9 + i]
+            for n in '1234': names[P + k + n], uses[P + k + n] = s[0], s[9 + i]
         for k, v in SHOPS.items(): names[P + k], uses[P + k] = v[i], v[5 + i]
         for k, v in GUARDS.items():
             names[P + k + 'job'] = v[i]; uses[P + k + 'job'] = (f'Stráž s dosahem {v[5]} bloků, potřebuje puškové náboje. Vyrábí Zbrojíř.', f'Guard with a range of {v[5]} blocks, needs rifle rounds. Made by the Armourer.')[i]

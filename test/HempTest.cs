@@ -26,12 +26,12 @@ public class AmbryProbe : IOnUpdate {
     if (step == 0) {
       Assembly a = AppDomain.CurrentDomain.GetAssemblies().First(x => x.GetType("AmbryColonists.Hemp") != null); H = a.GetType("AmbryColonists.Hemp"); B = a.GetType("AmbryColonists.Buildings"); hemp = Activator.CreateInstance(H); buildings = Activator.CreateInstance(B);
       Pipliz.Collections.Hashmap<ColonyID, Colony>.ValueEnumerator e = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator(); while (e.MoveNext()) if (colony == null || e.Current.Followers.Count > colony.Followers.Count) colony = e.Current; group = colony.ColonyGroup; V banner = colony.Banners[0].Position;
-      string[] names = Strains.SelectMany(s => new[] { s, s + "1", s + "2", s + "3", "rosin" + s }).Concat("joint cbdoil hemptea spacecake hempcrete growbox hempworkshop".Split(' ')).ToArray();
+      string[] names = Strains.SelectMany(s => new[] { s, s + "1", s + "2", s + "3", s + "4", "rosin" + s }).Concat("joint cbdoil hemptea spacecake hempcrete growbox hempworkshop".Split(' ')).ToArray();
       Check(names.Length + " new types", names.All(n => T_("ambry" + n) != null), string.Join(",", names.Where(n => T_("ambry" + n) == null).ToArray()));
       foreach (string s in Strains) {
         IAreaJobDefinition d; Check("field " + s, AreaJobTracker.jobDefinitionsByIdentifier.TryGetValue("ambry." + s, out d) && d.UsedNPCType.IsValid && CommandToolManager.AreaDescriptions.ContainsKey("ambry." + s), d);
-        List<ItemTypes.ItemTypeDrops> drops = T_("ambry" + s + "3").OnRemoveItems; Check("ripe " + s + " drops its flowers", drops.Any(x => x.item.Type == T_("ambry" + s).ItemIndex && x.chance >= 1f), string.Join(", ", drops.Select(x => x.Amount + "x " + ItemTypes.GetType(x.item.Type).Name + " " + x.chance).ToArray()));
-        Check("young " + s + " drops nothing", T_("ambry" + s + "1").OnRemoveItems.Count == 0 && T_("ambry" + s + "2").OnRemoveItems.Count == 0, "");
+        List<ItemTypes.ItemTypeDrops> drops = T_("ambry" + s + "4").OnRemoveItems; Check("ripe " + s + " drops its flowers", drops.Any(x => x.item.Type == T_("ambry" + s).ItemIndex && x.chance >= 1f), string.Join(", ", drops.Select(x => x.Amount + "x " + ItemTypes.GetType(x.item.Type).Name + " " + x.chance).ToArray()));
+        Check("young " + s + " drops nothing", T_("ambry" + s + "1").OnRemoveItems.Count == 0 && T_("ambry" + s + "2").OnRemoveItems.Count == 0 && T_("ambry" + s + "3").OnRemoveItems.Count == 0, "");
       }
       Check("job hempworker", NPCType.GetByKeyNameOrDefault("pipliz.hempworker").IsValid, ""); Check("meal points", T_("ambryspacecake").ColonyPointsMeal == 7 && T_("ambryhemptea").ColonyPointsMeal == 3, "");
       foreach (string k in "hempstrains hempgrow hemprosin hempbreeding".Split(' ')) { IResearchable r; Check("research " + k, ServerManager.ScienceManager.TryGetResearch("ambry." + k, out r), ""); }
@@ -48,7 +48,7 @@ public class AmbryProbe : IOnUpdate {
       group.Stockpile.TryRemove(T_("potwater").ItemIndex, Have("potwater") - 1); Learn("hempbreeding"); Call(H, hemp, "Tend", b, group, 151.0); Check("waits for water and keeps the coal", F<string>(b, "Growing") == null && coal - Have("coalore") == 2, coal - Have("coalore"));
       Put(box, "air"); Check("removed box is forgotten", Boxes().Count == 0, Boxes().Count); Call(H, hemp, "OnLoadWorldMisc", new JObject()); Check("loads a world without data", Boxes().Count == 0, "");
 
-      group.Stockpile.TryRemove(T_("ambryhealingsalve").ItemIndex, Have("ambryhealingsalve")); group.Stockpile.Add(T_("ambrycbdoil").ItemIndex, 5); float max = group.NPCHealthMax; NPCBase p1 = colony.Followers[0], p2 = colony.Followers[1]; int oil = Have("ambrycbdoil"); p1.health = max * .5f; p2.health = max * .8f; Call(B, buildings, "Tend");
+      group.Stockpile.TryRemove(T_("ambryhealingsalve").ItemIndex, Have("ambryhealingsalve")); group.Stockpile.Add(T_("ambrycbdoil").ItemIndex, 5); float max = group.NPCHealthMax; NPCBase p1 = colony.Followers[0], p2 = colony.Followers[1]; foreach (NPCBase n in colony.Followers) n.health = max; int oil = Have("ambrycbdoil"); p1.health = max * .5f; p2.health = max * .8f; Call(B, buildings, "Tend");
       Check("CBD oil heals 40% of the wounded only", Mathf.Abs(p1.health - max * .9f) < .01f && p2.health < max * .9f && oil - Have("ambrycbdoil") == 1, p1.health + " and " + p2.health + " of " + max); p1.health = p2.health = max;
 
       End();

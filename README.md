@@ -47,11 +47,12 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 
 <img src="docs/images/hemp.jpg" alt="Five hemp strains, their flowers, live rosin, joints, space cakes, CBD oil and the grow box" width="100%">
 
-## 🚀 Install in 3 steps
+## 🚀 Install in 2 steps
 
 1. **Close the game and the server.** Download `AmbryColonists.zip` from the [latest release](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest).
 2. **Unzip it** so the `AmbryColonists` folder sits in `Colony Survival/gamedata/mods/`.
-3. **Optional:** run `ZAPNOUT-LEPSI-OBRAZ.cmd` inside that folder (Czech for *enable better picture*) for the sky, light, grass and sounds. Each player runs it on their own PC.
+
+The better picture (sky, light, grass, tool sounds, detailed hemp) switches itself on when a world with the mod starts on your PC; if you host from inside the game, it shows from the next start of the game.
 
 That's it. Start the game and load your world: **existing worlds work**, nothing needs a new map.
 

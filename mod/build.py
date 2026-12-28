@@ -71,7 +71,7 @@ for k, v in blocks.items():
     if v.get('albedo') in have['albedo']:
         assert v['normal'] in have['normal'] and v['height'] in have['heightSmoothnessSpecularity'], k
         mapping[k] = v
-shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME, era.SHEET]})
+shutil.copytree(here / 'render/era/textures', out / 'textures', dirs_exist_ok=True); mapping.update({era.P + k: {'albedo': era.P + k, 'normal': era.P + k, 'height': era.P + k} for k in [*era.BLOCKS, *era.HOME, era.SHEET, 'hempreal']})
 save(out / 'texturemapping.json', mapping); print(len(mapping) - 1, 'block materials')
 table = {}
 for q in sorted((here / 'render/mesh').glob('table*.json')): table.update(load(q))
@@ -81,7 +81,8 @@ shutil.copytree(era_, out / 'era', ignore=shutil.ignore_patterns('words_*', 'fil
 shutil.copytree(here / 'render/trees', out / 'meshes/trees'); shutil.copy(here / 'mod/names.json', out)
 save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()) if anim.stance(m)})
 (out / 'client').mkdir()
-for q in ('client/AmbryVisuals.dll', 'client/install.ps1', 'client/AmbryVisuals.cs', 'client/Meadow.cs', 'client/Foley.cs'): shutil.copy(here / 'mod' / q, out / 'client')
+for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'AmbryVisuals.cs', 'Meadow.cs', 'Foley.cs', 'Counter.cs', 'HempLook.cs'): shutil.copy(here / 'mod/client' / q, out / 'client')
+(out / 'client/hemp').mkdir(); import subprocess; subprocess.run([sys.executable, str(here / 'render/hempreal.py'), str(out / 'client/hemp')], check=True)   # detailed hemp: the server never sends these files
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
 save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.16.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
@@ -103,12 +104,13 @@ Tamtez Deni v kolonii: zakazky, karavany, divy, odhad nocniho utoku, vyzvy a vyp
 
 INSTALACE
 1. Zavři hru i server. Starou složku gamedata/mods/AmbryColonists smaž.
-2. Celou složku AmbryColonists dej do "Colony Survival/gamedata/mods/".
-3. Spusť ZAPNOUT-LEPSI-OBRAZ.cmd v této složce: tráva, světlo, Mléčná dráha a zvuky nářadí přesně na pohyb. Každý hráč u sebe.
+2. Složku AmbryColonists dej do "Colony Survival/gamedata/mods/". Hotovo, nic se nespouští.
+Hezčí obraz (tráva, světlo, Mléčná dráha, zvuky nářadí, detailní konopí) si mód zapne sám při startu serveru.
+Když server spustíš dřív než hru, funguje hned; když svět hostuješ přímo ze hry, projeví se od jejího dalšího spuštění.
 
 MULTIPLAYER
 Mod musí mít server. Kdo se jen připojuje, dostane postavy, bloky, novou éru i zvuky ze serveru sám.
-Krok 3 je navíc pro hezčí obraz; bez něj hra funguje také.
+Hezčí obraz a detailní konopí má ten, kdo má mód ve složce mods a aspoň jednou na svém počítači spustil svět s módem.
 
 PRŮMYSLOVÁ ÉRA
 Funguje ve stávajícím světě. Začíná za Soustruhem výzkumem "1. Pára" a pokračuje podle čísel. Nové věci mají vlastní záložku

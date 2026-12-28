@@ -31,7 +31,8 @@
 
 1. Zavři hru i server. Stáhni `AmbryColonists.zip` z [posledního vydání](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/releases/latest).
 2. Rozbal ho tak, aby složka `AmbryColonists` byla v `Colony Survival/gamedata/mods/`.
-3. Volitelně spusť ve složce `ZAPNOUT-LEPSI-OBRAZ.cmd`. Každý hráč u sebe.
+
+Hezčí obraz (obloha, světlo, tráva, zvuky nářadí, detailní konopí) se zapne sám, když na tvém počítači naběhne svět s módem; když hostuješ přímo ze hry, od jejího dalšího spuštění.
 
 Funguje i ve stávajícím světě. Než mod odinstaluješ, zazálohuj si svět: bloky průmyslové éry bez něj fungovat nebudou.
 

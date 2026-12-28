@@ -9,13 +9,22 @@ $files = 'ScriptingAssemblies.json', 'RuntimeInitializeOnLoads.json' | ForEach-O
 if (-not (Test-Path (Join-Path $game 'colonyclient.exe'))) { throw "colonyclient.exe nenalezen v $game. Slozka AmbryColonists musi byt v gamedata\mods." }
 if (Get-Process colonyclient -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$game\*" }) { throw 'Nejdriv zavri hru (colonyclient).' }
 $utf8 = New-Object Text.UTF8Encoding($false)
+$off = Join-Path $here 'off.txt'
 if ($Remove) {
-    foreach ($f in $files) { if (Test-Path "$f.ambrybak") { Move-Item "$f.ambrybak" $f -Force } }
+    # takes only our entries out of the current lists: an old copy of them may belong to an older version of the game
+    $a = [IO.File]::ReadAllText($files[0]) | ConvertFrom-Json
+    $keep = @(0..($a.names.Count - 1) | Where-Object { $a.names[$_] -ne 'AmbryVisuals.dll' })
+    $a.types = @($keep | ForEach-Object { $a.types[$_] }); $a.names = @($keep | ForEach-Object { $a.names[$_] })
+    [IO.File]::WriteAllText($files[0], ($a | ConvertTo-Json -Depth 8 -Compress), $utf8)
+    $b = [IO.File]::ReadAllText($files[1]) | ConvertFrom-Json
+    $b.root = @($b.root | Where-Object { $_.assemblyName -ne 'AmbryVisuals' })
+    [IO.File]::WriteAllText($files[1], ($b | ConvertTo-Json -Depth 8 -Compress), $utf8)
     if (Test-Path $dll) { Remove-Item $dll }
-    'Hezci obraz a Mlecna draha jsou vypnute, puvodni soubory obnoveny.'
+    Set-Content $off 'The add-on was switched off by hand; the server mod does not switch it on again while this file is here.'
+    'Hezci obraz a Mlecna draha jsou vypnute.'
     return
 }
-foreach ($f in $files) { if (-not (Test-Path "$f.ambrybak")) { Copy-Item $f "$f.ambrybak" } }
+Remove-Item $off -ErrorAction SilentlyContinue
 $a = [IO.File]::ReadAllText($files[0]) | ConvertFrom-Json
 if ($a.names -notcontains 'AmbryVisuals.dll') {
     $a.names = @($a.names) + 'AmbryVisuals.dll'; $a.types = @($a.types) + 16

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Reflection;
 using Unity.Mathematics;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace AmbryVisuals
     /// <summary>
     /// Detailed hemp. The game's importer gives every face its own normal, stops at 65,000 corners and shrinks textures to 256 px,
     /// so the server sends plain plants. Here their renderers get a smooth mesh and a material with its own 2K sheet instead.
-    /// Files come from render/hempreal.py: one "type name".mesh per plant and three sheets in the folder below.
+    /// Files come from render/hempreal.py: one gzipped "type name".mesh per plant and stage and three sheets in the folder below.
     /// </summary>
     public sealed class HempLook
     {
@@ -20,6 +21,7 @@ namespace AmbryVisuals
 
         private static readonly Type Renderer = typeof(WorldRenderer.MeshedBlockListRenderer);
         private readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
+        private readonly Queue<string> unread = new Queue<string>();
         private readonly Texture2DArray[] sheets = new Texture2DArray[4];
         private Material material;
         private Material basis;
@@ -40,11 +42,16 @@ namespace AmbryVisuals
             {
                 return;
             }
-            nextLook = Time.unscaledTime + 1f;
+            nextLook = Time.unscaledTime + (unread.Count > 0 ? .1f : 1f);
             if (!loaded)
             {
                 loaded = true;
                 Load();
+            }
+            if (unread.Count > 0)                                                            // one plant a turn: twenty at once would freeze the game for seconds
+            {
+                string path = unread.Dequeue();
+                meshes[Path.GetFileNameWithoutExtension(path)] = Read(path);
             }
             if (meshes.Count == 0)
             {
@@ -78,7 +85,7 @@ namespace AmbryVisuals
                 }
                 swapped++;
             }
-            State = "hemp " + swapped + " of " + meshes.Count + " plants detailed";
+            State = "hemp " + swapped + " of " + meshes.Count + " plants detailed" + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
         }
 
         private void Load()
@@ -104,9 +111,9 @@ namespace AmbryVisuals
             sheets[3] = Layer(4, 4, new Color32[16], true);                                  // nothing glows, nothing takes the block tint
             foreach (string path in Directory.GetFiles(Folder, "*.mesh"))
             {
-                meshes[Path.GetFileNameWithoutExtension(path)] = Read(path);
+                unread.Enqueue(path);
             }
-            State = "hemp: " + meshes.Count + " meshes read";
+            State = "hemp: " + unread.Count + " meshes found";
         }
 
         private static Texture2DArray Layer(int width, int height, Color32[] pixels, bool linear)
@@ -119,10 +126,12 @@ namespace AmbryVisuals
             return array;
         }
 
-        /// <summary>"AMSH", corner count, triangle count, then positions, normals, texture coordinates, colours and triangles.</summary>
+        /// <summary>Gzip of: "AMSH", corner count, triangle count, then positions, normals, texture coordinates, colours and triangles.</summary>
         private static Mesh Read(string path)
         {
-            using (BinaryReader reader = new BinaryReader(File.OpenRead(path)))
+            using (FileStream file = File.OpenRead(path))
+            using (GZipStream packed = new GZipStream(file, CompressionMode.Decompress))
+            using (BinaryReader reader = new BinaryReader(packed))
             {
                 if (new string(reader.ReadChars(4)) != "AMSH")
                 {

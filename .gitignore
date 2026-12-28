@@ -12,3 +12,5 @@ render/tex/
 render/era/
 render/trees/
 render/snd/
+mod/*.dll
+mod/client/*.dll
