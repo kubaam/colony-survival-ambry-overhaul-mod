@@ -1,6 +1,9 @@
 # Hemp 1.16.0: state and next step
 
-Branch `hemp-1.16`. Not released and not installed in the live game.
+**Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
+Next: realistic workers (`render/human.py`, plan in `render/people.tsv`, three appearances for every job), first the look, then the game, then all jobs. The living people must stay near 100 MB together.
+
+Branch `hemp-1.16`.
 
 ## Done
 - `render/era.py`, `render/erabuild.py`: five strains, products, live rosin, four researches, quest, own tab.
