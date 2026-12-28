@@ -9,9 +9,8 @@ Branch `hemp-1.16`. Not released and not installed in the live game.
 
 ## Open
 1. **Looks: rejected by the owner.** Flowers read as eggs on bare stalks, painted (baked) shading looks bad, the target is hyperreal.
-2. **`test/HempLive.cs` fails:** the new field got no plants. Unknown whether no farmer was hired in the test or the field is broken. Log the field's `NPC` and the fertility of the block below first. Growth in the field is therefore unverified.
-3. The hemp workshop's crafting in a live colony is unverified for the same reason.
-4. Then: build, install once the game is closed (back up to `world_backups/`), release.
+2. `test/HempLive.cs` passes (planting, leaf, harvest, workshop). It used to pick the field nearest the banner, which in the owner's world is dead: its box `[339:167:711]-[343:167:715]` lies one block underground, so no farmer comes. The test now takes the nearest field that holds a crop. Run it with 330 seconds.
+3. Then: build, install once the game is closed (back up to `world_backups/`), release.
 
 ## Facts about the client, measured in the game
 - Block models: UV from the mesh is used (`s`/`t` in PLY, `TEXCOORD_0` in GLB), texture chosen by the type's `sideall`, vertex colours multiply it.
