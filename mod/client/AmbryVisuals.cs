@@ -89,6 +89,10 @@ namespace AmbryVisuals
                 if (Time.unscaledTime >= nextScan)
                 {
                     nextScan = Time.unscaledTime + 1f;
+                    if (BestPicture.SetOnce())
+                    {
+                        Report("all picture settings set to maximum");
+                    }
                     PrepareSky();
                     PrepareCameras();
                     PrepareLight();

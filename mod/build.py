@@ -81,7 +81,7 @@ shutil.copytree(era_, out / 'era', ignore=shutil.ignore_patterns('words_*', 'fil
 shutil.copytree(here / 'render/trees', out / 'meshes/trees'); shutil.copy(here / 'mod/names.json', out)
 save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()) if anim.stance(m)})
 (out / 'client').mkdir()
-for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'AmbryVisuals.cs', 'Meadow.cs', 'Foley.cs', 'Counter.cs', 'HempLook.cs'): shutil.copy(here / 'mod/client' / q, out / 'client')
+for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'AmbryVisuals.cs', 'Meadow.cs', 'Foley.cs', 'Counter.cs', 'BestPicture.cs', 'HempLook.cs'): shutil.copy(here / 'mod/client' / q, out / 'client')
 (out / 'client/hemp').mkdir(); import subprocess; subprocess.run([sys.executable, str(here / 'render/hempreal.py'), str(out / 'client/hemp')], check=True)   # detailed hemp: the server never sends these files
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
