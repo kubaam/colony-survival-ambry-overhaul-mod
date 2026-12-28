@@ -570,13 +570,14 @@ def leg_sizes():
 
 
 LEGS = leg_sizes()
+THIGH, SHIN = math.atan2(.06, .40), math.atan2(-.06, .365)      # the knee sits in front of the line from hip to ankle
 
 
 def ankle(p, s):
     """(x, y) of an ankle seen from the side."""
     hip, thigh, shin = LEGS[s]
     h = vec(p.get('HP', 0))[0]; u = h + vec(p.get(s + 'L', 0))[0]; k = u + vec(p.get(s + 'K', 0))[0]
-    h, u, k = (math.radians(a) for a in (h, u, k))
+    h, u, k = math.radians(h), math.radians(u) + THIGH, math.radians(k) + SHIN
     y = p.get('Y', 0.0)
     return np.array([p.get('X', 0.0) + hip[0] * math.cos(h) - hip[1] * math.sin(h) + thigh * math.sin(u) + shin * math.sin(k),
                      float(y if np.isscalar(y) else y[0]) + hip[0] * math.sin(h) + hip[1] * math.cos(h) - thigh * math.cos(u) - shin * math.cos(k)])
@@ -592,7 +593,7 @@ def planted(clip):
         high = 0.0                                             # a straight leg may be too short for the height of the hips
         for s in 'RL':
             _, thigh, shin = LEGS[s]
-            hip = ankle(dict(p, **{s + 'L': -vec(p.get('HP', 0))[0], s + 'K': 0}), s) + (0, thigh + shin)
+            hip = ankle(dict(p, **{s + 'L': -vec(p.get('HP', 0))[0] - math.degrees(THIGH), s + 'K': math.degrees(THIGH - SHIN)}), s) + (0, thigh + shin)
             high = max(high, hip[1] - spot[s][1] - math.sqrt(max(0.0, ((thigh + shin) * .999) ** 2 - (hip[0] - spot[s][0]) ** 2)))
         y = p.get('Y', 0.0); p['Y'] = float(y if np.isscalar(y) else y[0]) - high
         for s in 'RL':
@@ -600,13 +601,13 @@ def planted(clip):
             old = [vec(p.get(s + n, 0)) for n in 'LKF']
             h = vec(p.get('HP', 0))[0]
             straight = dict(p, **{s + 'L': old[0], s + 'K': old[1]})
-            u = math.radians(h + old[0][0]); k = u + math.radians(old[1][0])
+            u = math.radians(h + old[0][0]) + THIGH; k = u - THIGH + SHIN + math.radians(old[1][0])
             hip = ankle(straight, s) - np.array([thigh * math.sin(u) + shin * math.sin(k), -thigh * math.cos(u) - shin * math.cos(k)])
             d = spot[s] - hip
             r = min(float(np.hypot(*d)), (thigh + shin) * .9995)
             bend = math.acos(max(-1.0, min(1.0, (r * r - thigh ** 2 - shin ** 2) / (2 * thigh * shin))))
             lead = math.atan2(shin * math.sin(bend), thigh + shin * math.cos(bend))
-            new = (math.degrees(math.atan2(d[0], -d[1]) + lead) - h, -math.degrees(bend))
+            new = (math.degrees(math.atan2(d[0], -d[1]) + lead - THIGH) - h, -math.degrees(bend - THIGH + SHIN))
             for n, o, a in zip('LKF', old, (*new, old[0][0] + old[1][0] + old[2][0] - new[0] - new[1])):
                 p[s + n] = np.array([a, o[1], o[2]])
         out.append(p)

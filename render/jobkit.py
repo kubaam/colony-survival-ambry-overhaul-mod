@@ -309,7 +309,7 @@ def cola(m, b, low, high, r, count, seed=0, sugar=5, tint=(.25, .40, .10)):
         a = i * 2.2 + 1; o = math.cos(a) * u + math.sin(a) * v; t = .10 + .70 * i / max(1, sugar); leaflet(m, b, low + d * size * t + o * r * .5, o * .8 + d * .8, d - o * .5, r * 2.0, (.10, .24, .04), 3)
 
 
-def hemp(m, b, low, high, seed, size=.20, side=(0, 0, 1), flowers=26, pairs=6):
+def hemp(m, b, low, high, seed, size=.20, side=(0, 0, 1), flowers=26, pairs=6, sugar=(3, 7)):
     """Cut hemp stalk: bare foot, leaves crosswise in pairs, flowers on the side shoots and a long one at the top."""
     rnd = np.random.default_rng(seed); low, high = A(low), A(high); d = unit(high - low); L = np.linalg.norm(high - low); u = unit(np.cross(d, side)); v = np.cross(d, u); green, wood = A(.12, .29, .045), A(.30, .38, .13)
     tube(m, b, [low + (high - low) * t + u * .012 * math.sin(5 * t) for t in np.linspace(0, .86, 6)], np.linspace(.0085, .0035, 6), wood, 6); tube(m, b, (low - d * .001, low), .0075, (.80, .76, .55), 6)
@@ -318,8 +318,8 @@ def hemp(m, b, low, high, seed, size=.20, side=(0, 0, 1), flowers=26, pairs=6):
         for s in (-1, 1):
             o = s * (math.cos(a) * u + math.sin(a) * v); q = low + (high - low) * t; reach_ = L * (.17 - .018 * k); tip = q + o * reach_ * .55 + d * reach_
             fan(m, b, q, o + d * .15, size * (1.1 - .09 * k) * rnd.uniform(.85, 1.1), green * rnd.uniform(.85, 1.2), 7 if k < 3 else 5, d - o * .2)
-            tube(m, b, (q, q + (tip - q) * .5 + o * .01, tip), (.0035, .003, .002), wood, 4); cola(m, b, q + (tip - q) * .55, tip + d * .025, .015, flowers, seed * 31 + k * 2 + s, 3)
-    cola(m, b, low + d * L * .84, high, .021, flowers * 2, seed + 7, 7)
+            tube(m, b, (q, q + (tip - q) * .5 + o * .01, tip), (.0035, .003, .002), wood, 4); cola(m, b, q + (tip - q) * .55, tip + d * .025, .015, flowers, seed * 31 + k * 2 + s, sugar[0])
+    cola(m, b, low + d * L * .84, high, .021, flowers * 2, seed + 7, sugar[1])
 
 
 def glove(m, name, S, z):

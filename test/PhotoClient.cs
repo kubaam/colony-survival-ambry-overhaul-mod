@@ -27,10 +27,10 @@ namespace AmbryPhoto {
     static float F(string s) { return float.Parse(s, CultureInfo.InvariantCulture); }
     static void Shoot() {
       if (!told && Camera.main != null && Camera.main.name == "PlayerCamera") { told = true; File.WriteAllText("in_world", ""); }   // Photo.cs waits for this: a slow client is still loading when the stage is ready
-      if (lines == null) { if (Time.frameCount % 30 != 0 || !File.Exists("shot.txt") || File.GetLastWriteTimeUtc("shot.txt") < started) return; lines = File.ReadAllLines("shot.txt"); string[] q = lines[0].Split(' '); origin = new Vector3(F(q[0]), F(q[1]), F(q[2])); rt = new RenderTexture(2560, 1440, 24, RenderTextureFormat.ARGB32); }
+      if (lines == null) { if (Time.frameCount % 30 != 0 || !File.Exists("shot.txt") || File.GetLastWriteTimeUtc("shot.txt") < started || File.Exists("shots_done")) return; lines = File.ReadAllLines("shot.txt"); string[] q = lines[0].Split(' '); origin = new Vector3(F(q[0]), F(q[1]), F(q[2])); if (rt == null) rt = new RenderTexture(2560, 1440, 24, RenderTextureFormat.ARGB32); }
       Camera cam = Camera.main; if (at >= lines.Length || cam == null || cam.name != "PlayerCamera") return;
       // culling stays on: switched off it hands the model renderer an empty map of visible chunks and every block model disappears. It starts at the player, so Photo.cs keeps the player on the stage.
-      if (at == 1 && frame == 0) { foreach (MonoBehaviour b in cam.GetComponents<MonoBehaviour>()) if (b.GetType().Name.StartsWith("Cinemachine") || b.GetType().Name == "SmoothMouseLook") b.enabled = false; holder = new GameObject("AmbryBooth").transform; cam.transform.SetParent(holder, false); }
+      if (at == 1 && frame == 0 && holder == null) { foreach (MonoBehaviour b in cam.GetComponents<MonoBehaviour>()) if (b.GetType().Name.StartsWith("Cinemachine") || b.GetType().Name == "SmoothMouseLook") b.enabled = false; holder = new GameObject("AmbryBooth").transform; cam.transform.SetParent(holder, false); }
       string[] p = lines[at].Split(' '); Vector3 eye = new Vector3(F(p[1]), F(p[2]), F(p[3])), look = new Vector3(F(p[4]), F(p[5]), F(p[6])); bool ready = true;
       if (p.Length > 8) { ready = Follow(p[8]); eye = body + facing * eye; look = body + facing * look; } else { eye += origin; look += origin; }
       cam.targetTexture = rt; cam.fieldOfView = p.Length > 7 ? F(p[7]) : 50; cam.nearClipPlane = .03f; holder.position = FloatingOrigin.RealToFake(eye); holder.rotation = Quaternion.LookRotation(look - eye); cam.transform.localPosition = Vector3.zero; cam.transform.localRotation = Quaternion.identity;   // the game puts the camera back to the middle of its parent every frame and picks the models to draw from there, so the parent stands where the picture is taken
@@ -38,7 +38,7 @@ namespace AmbryPhoto {
       cam.Render(); if (Time.realtimeSinceStartup < until || frame < 8 || !ready && Time.realtimeSinceStartup < late) return;      // the game hands models over only to a camera that rendered in the frame before, and a first frame can take longer than the wait                              // the game works out visible chunks in the background
       RenderTexture.active = rt; Texture2D t = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0); t.Apply(); RenderTexture.active = null; File.WriteAllBytes(p[0] + ".png", t.EncodeToPNG()); UnityEngine.Object.Destroy(t);
       if (p.Length > 8) File.AppendAllText("booth.txt", p[0] + (ready ? " " : " NOT READY ") + who + " at " + body.ToString("F2") + " turned " + facing.eulerAngles.y.ToString("0") + "\n");
-      frame = 0; at++; npc = null; if (at >= lines.Length) { cam.targetTexture = null; File.WriteAllText("shots_done", ""); }
+      frame = 0; at++; npc = null; if (at >= lines.Length) { cam.targetTexture = null; File.WriteAllText("shots_done", ""); lines = null; at = 1; body = Vector3.zero; }
     }
   }
 }

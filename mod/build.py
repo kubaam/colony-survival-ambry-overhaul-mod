@@ -11,7 +11,13 @@ if out.exists(): shutil.rmtree(out)
 out.mkdir(); types = []; jobs = []; meshes_ = {}; monsters = []; extra = {}; clips = set()
 same = {}
 def clip(n):                                                   # equal clips are shared, which spares downloads and textures
-    n = same.setdefault(hashlib.sha1((here / f'render/an/{n}.glb').read_bytes()).digest(), n); clips.add(n); return f'./animations/{n}.glb'
+    n = same.setdefault(hashlib.sha1(clip_file(n).read_bytes()).digest(), n); clips.add(n); return f'./animations/{n}.glb'
+def clip_file(n): return here / (f'render/people/an/{n}.glb' if n.startswith('r_') else f'render/an/{n}.glb')
+import crew, human
+people = {}                                                     # model name -> {look: name of the realistic person}; jobs without all of their people and clips keep the old ones
+for mesh, rows in human.JOBS.items():
+    files_ = [here / f"render/people/{r['name']}{q}.glb" for r in rows for q in ('', '_dead')] + [here / f'render/people/an/{n}.glb' for r in rows for n in crew.clip_names(mesh, r['sex'] == 'f').values()]
+    if all(q.exists() for q in files_): people[mesh] = {r['name'][-2:]: r['name'] for r in sorted(rows, key=lambda r: r['sex'] == 'f')}
 import era
 era_ = here / 'render/era'; ours = [{'keyName': 'pipliz.' + k, 'mesh': f'../meshes/jobs/{v[0]}.glb', 'npcType': 'worker'} for k, v in era.NPCS.items()]
 for node in load(gd / 'baseconfig/npctypes.json') + ours:
@@ -26,31 +32,33 @@ for node in load(gd / 'baseconfig/npctypes.json') + ours:
     if '/jobs/' not in node.get('mesh', ''): continue
     mesh = Path(node['mesh']).stem; job = node['keyName'].removeprefix('pipliz.')
     keep = {k: v for k, v in node.items() if k not in ('mesh', 'animation')}
-    files_ = {t: anim.names(mesh, t[0] == 'f') for t in ('m1', 'm2', 'f1', 'f2')}
-    types.append({**keep, 'mesh': f'./meshes/{mesh}_m1.glb', 'animation': clip('dead' if job == 'networkplayer' else files_['m1'][0])}); tags = ['m1']
+    files_ = {t: anim.names(mesh, t[0] == 'f') for t in ('m1', 'm2', 'f1', 'f2')}; body = mesh
+    if mesh in people:                                          # three looks; ColonistVariants.cs shows the first of a sex where the second is missing
+        body = 'r_' + mesh; new = {f: crew.clip_names(mesh, f) for f in (False, True)}; files_ = {t: (new[t[0] == 'f'][files_[t][0]], {k: new[t[0] == 'f'][v] for k, v in files_[t][1].items()}) for t in people[mesh]}
+    types.append({**keep, 'mesh': f'./meshes/{body}_m1.glb', 'animation': clip('dead' if job == 'networkplayer' else files_['m1'][0])}); tags = ['m1']
     if job != 'networkplayer':
-        jobs.append(job); meshes_[job] = mesh; tags += ['m2', 'f1', 'f2']
-        types += [{**keep, 'keyName': f'ambrycolonists.{t}_{job}', 'mesh': f'./meshes/{mesh}_{t}.glb', 'animation': clip(files_[t][0])} for t in tags[1:]]
+        jobs.append(job); meshes_[job] = mesh; tags = list(files_)
+        types += [{**keep, 'keyName': f'ambrycolonists.{t}_{job}', 'mesh': f'./meshes/{body}_{t}.glb', 'animation': clip(files_[t][0])} for t in tags[1:]]
         for kind in files_['m1'][1]:
-            types += [{**keep, 'keyName': f'ambrycolonists.{t}{kind}_{job}', 'mesh': f'./meshes/{mesh}_{t}.glb', 'animation': clip(files_[t][1][kind])} for t in tags]
+            types += [{**keep, 'keyName': f'ambrycolonists.{t}{kind}_{job}', 'mesh': f'./meshes/{body}_{t}.glb', 'animation': clip(files_[t][1][kind])} for t in tags]
             extra.update({f'{t}{kind}_{job}': job for t in tags})
-        types += [{**keep, 'keyName': f'ambrycolonists.{t}c_{job}', 'mesh': f'./meshes/{mesh}_{t}_dead.glb', 'animation': clip('dead')} for t in tags]   # c: shown at the moment of death
+        types += [{**keep, 'keyName': f'ambrycolonists.{t}c_{job}', 'mesh': f'./meshes/{body}_{t}_dead.glb', 'animation': clip('dead')} for t in tags]   # c: shown at the moment of death
         extra.update({f'{t}c_{job}': job for t in tags})
         extra.update({f'{t}_{job}': job for t in tags[1:]})
     (out / 'meshes').mkdir(exist_ok=True)
     for t in tags:
-        shutil.copy(here / f'render/t/{mesh}_{t}.glb', out / 'meshes'); job == 'networkplayer' or shutil.copy(here / f'render/t/{mesh}_{t}_dead.glb', out / 'meshes')
+        for q in ('', '_dead')[:1 if job == 'networkplayer' else 2]: shutil.copy(here / (f'render/people/{people[mesh][t]}{q}.glb' if mesh in people else f'render/t/{mesh}_{t}{q}.glb'), out / f'meshes/{body}_{t}{q}.glb')
 save(out / 'npctypes.json', types)
 beats = {}
 for t_ in types:                                                # working colonists' tool strokes for the client's sounds
     look, _, job = t_['keyName'].removeprefix('ambrycolonists.').partition('_')
-    mesh_ = Path(t_['mesh']).stem.rsplit('_', 1)[0]
+    mesh_ = Path(t_['mesh']).stem.rsplit('_', 1)[0].removeprefix('r_')
     if look[2:] in ('w', 'p', 'q') and t_['keyName'].startswith('ambrycolonists.') and mesh_ not in anim.GUARD_COOLDOWN:
         k_ = (mesh_, look[2:]); beats.setdefault(k_, None); beats[k_] = beats[k_] or anim.hits(*k_); t_['_beat'] = k_
 hit_lines = [f"{t_['keyName']} {beats[t_['_beat']][0]:.3f} " + ' '.join(f'{a:.3f}:{s}' for a, s in beats[t_['_beat']][1]) for t_ in types if '_beat' in t_]
 print(len(hit_lines), 'sounding clips,', sum(len(b[1]) for b in beats.values()), 'strokes, silent:', [k for k, b in beats.items() if not b[1]])
 (out / 'animations').mkdir()
-for c in sorted(clips): shutil.copy(here / f'render/an/{c}.glb', out / 'animations')
+for c in sorted(clips): shutil.copy(clip_file(c), out / 'animations')
 def find(o, path=()):
     for k, v in o.items():
         if k == 'npcs': return path, v['pipliz']
@@ -141,4 +149,5 @@ for q in (out / 'meshes').rglob('*.ply'):                       # the game reads
     assert max(int(l.split(' ', 1)[0]) for l in lines[-faces:]) <= 4, q
 shared = {t['animation'] for t in types if t['keyName'] == 'pipliz.networkplayer' or t['mesh'].endswith('_dead.glb') or t['keyName'].startswith(('ambrycolonists.da_', 'ambrycolonists.db_'))}
 assert len(shared) == 1, shared                                # else players move like the first body that fell
+living = {t['mesh'] for t in types if t['mesh'].count('/') == 2 and not t['mesh'].endswith('_dead.glb') and 'monster' not in t['mesh']}; weight = sum((out / q).stat().st_size for q in living) / 1e6; print(len(people), 'jobs with realistic people; living people', round(weight, 1), 'MB, clips', round(sum(q.stat().st_size for q in (out / 'animations').glob('*.glb')) / 1e6, 1), 'MB'); assert weight <= 114, weight          # a joining client is dropped after 30 s of unpacking
 print('skeletons match, faces fine')

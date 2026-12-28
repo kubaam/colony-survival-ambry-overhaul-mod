@@ -197,7 +197,8 @@ namespace AmbryColonists
             deaths.Clear();
         }
 
-        /// <summary>All four looks of a job, or null when any is missing. The first look of the plain set is the game's own type.</summary>
+        /// <summary>All four looks of a job, or null when any is missing. The first look of the plain set is the game's own type.
+        /// Realistic people have three looks: where the second one of a sex is missing, the first one takes its place, so names keep matching.</summary>
         private static ushort[] Find(Dictionary<string, ushort> byKey, string suffix, string job, ushort? first)
         {
             ushort[] types = new ushort[Looks.Length];
@@ -209,7 +210,11 @@ namespace AmbryColonists
                 }
                 else if (!byKey.TryGetValue(VariantPrefix + Looks[i] + suffix + "_" + job, out types[i]))
                 {
-                    return null;
+                    if ((i & 1) == 0)
+                    {
+                        return null;
+                    }
+                    types[i] = types[i - 1];
                 }
             }
             return types;

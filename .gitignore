@@ -16,3 +16,5 @@ mod/*.dll
 mod/client/*.dll
 .token-savior-cache.json
 mod/*.exe
+render/people/
+render/human_assets/

@@ -1,7 +1,7 @@
 # Hemp 1.16.0: state and next step
 
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
-Next: realistic workers (`render/human.py`, plan in `render/people.tsv`, three appearances for every job), first the look, then the game, then all jobs. The living people must stay near 100 MB together.
+Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
 
 Branch `hemp-1.16`.
 
@@ -50,3 +50,14 @@ Bushy plant with many leaves, mostly green. Long flowers along the upper third o
 ## Tools
 - `test/photo.sh`, `test/Photo.cs`, `test/PhotoClient.cs`: pictures from a copy of the game. Only the first camera in `cams.txt` shows models. Never publish pictures of the owner's world.
 - Rebuilding the ignored `render/` folders from the installed mod: see the project memory; clips come from `render/anim.py`.
+
+## Realistic people, 2026-12-28 (not committed, installed only in the test copy)
+- Done for hempfarmer, hempworker, chestmaker, coppersmith, bowguard and miner; every other job keeps its old people. One command makes the rest:
+  `CS_GAME=<game> HUMAN_ASSETS=<MPFB data> python render/crew.py`, then `mod/build.py` (or `mod/make.sh`).
+- `render/human.py` builds a person, `render/things.py` holds what they carry and how real hands take it, `render/crew.py` runs production, clips and checks, `render/skeleton.json` holds the joints. Results go to `render/people/` (ignored).
+- All people of one sex have the same joints (`warp` in human.py), so they share clips. All women are 1.77 m, all men 1.80 m.
+- **Exactly 64 bones.** The client finds a bone in its animation picture with a 16-bit float; with 70 bones it read a little beside it and tools flew out of the hands. Blender pictures cannot show this, only the game.
+- Names carry a sex by colonist id, so the four looks m1 m2 f1 f2 stay; where the second one of a sex is missing, ColonistVariants.cs shows the first.
+- Bodies for the ragdoll: `corpse` in human.py, 16 bones, a triangle over two bones written for both. Players keep the old model and share the clip `dead` with them.
+- `anim.planted` used to let feet sink 8 cm in deep squats, because it ignored that the knee sits in front of the leg; fixed for old and new people.
+- `test/Photo.cs`: `place`, `visit` (with `kill` or `shoot`) take pictures of several jobs in one run.
