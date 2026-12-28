@@ -18,6 +18,7 @@ public class AmbryProbe : IOnUpdate {
   [ModLoader.ModCallback("ambryprobe.update")]
   public void OnUpdate() {
     if (step < 0 || step == 0 && c.ElapsedMilliseconds < 12000) return;
+    if (step == 0 && c.ElapsedMilliseconds < 90000) { bool loaded = false; Pipliz.Collections.Hashmap<ColonyID, Colony>.ValueEnumerator all = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator(); while (all.MoveNext()) loaded |= all.Current.Banners.Count > 0 && all.Current.Followers.Count > 0; if (!loaded) return; }   // a busy computer loads the world later
     if (w == null) w = new StreamWriter("probe.txt");
     try { Step(); } catch (Exception e) { w.WriteLine("EXCEPTION " + e); End(); }
   }
