@@ -203,25 +203,6 @@ def alkanet(col):
     return m
 
 
-def hemp(stage):
-    m = Plant(51 + stage)
-    for b in m.spots(9 if stage == 1 else 5, .36):
-        h = m.r.uniform(.24, .34) if stage == 1 else m.r.uniform(1.75, 2.25); top = np.array(b) + (m.r.uniform(-.04, .04), h, m.r.uniform(-.04, .04))
-        m.stem(b, top, .006 if stage == 1 else .017, .004, rgb('4f7030'), rgb('8db455'), 4)
-        tiers = 2 if stage == 1 else 8
-        for k in range(tiers):
-            t = (k + 1) / tiers if stage == 1 else .12 + .80 * k / tiers
-            q, size = np.array(b) + (top - b) * t, (.13 if stage == 1 else .27 * (1.1 - .6 * t))
-            for sg in (0, math.pi) if stage == 2 else (0,):
-                yaw = k * 1.35 + sg + m.r.uniform(-.2, .2); o = q + np.array((math.cos(yaw), .25, math.sin(yaw))) * size * .35
-                for j, l in ((-2, .55), (-1, .85), (0, 1.0), (1, .85), (2, .55)) if stage == 2 else ((-1, .8), (0, 1), (1, .8)):
-                    m.blade(o, yaw + j * .48, size * l, size * .13, 1.15, .55, rgb('3f7327') * m.r.uniform(.9, 1.05), rgb('79ad42'), 1)
-        if stage == 2:
-            for k in range(3):
-                m.blob(top - UP * .055 * k, (.026 + .006 * k, .036, .026 + .006 * k), rgb('9bb45a') * (1.08 - .08 * k), 5, 2)
-    return m
-
-
 def cotton(stage):
     m = Plant(61 + stage)
     for b in m.spots(4, .27):
@@ -371,7 +352,6 @@ def main(out):
     put('flaxstage1.ply|#ff0000->#8fc847', 'crop_flower1', seedlings(6, 16, .15, rgb('4e7d30'), rgb('8fc847'), .026))
     for colour, name, plant in (('7e48ed', 'crop_flax', flax), ('446bc8', 'crop_alkanet', alkanet), ('850f18', 'crop_hollyhock', lambda c: spike(c * 1.45, 33, 1.05, 4, False)), ('ecdc02', 'crop_wolfsbane', lambda c: spike(c, 34, .88, 6, True))):
         put(f'flaxstage2.ply|#ff0000->#8fc847,#00ff00->#{colour}', name, plant(rgb(colour)))
-    put('hempstage1.ply', 'crop_hemp1', hemp(1)); put('hempstage2.ply', 'crop_hemp2', hemp(2))
     put('cottonstage1.ply', 'crop_cotton1', cotton(1)); put('cottonstage2.ply', 'crop_cotton2', cotton(2))
     put('cabbagestage1.ply', 'crop_cabbage1', cabbage(1)); put('cabbagestage2.ply', 'crop_cabbage2', cabbage(2))
     put('berrybush.glb', 'crop_berrybush', bush())
@@ -389,4 +369,5 @@ def main(out):
     print(len(sizes), 'plants', sizes)
 
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1])

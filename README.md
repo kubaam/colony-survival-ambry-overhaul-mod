@@ -25,6 +25,7 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 - 🔨 **They really work.** Clips for chopping, hammering, harvesting, planting, cooking and shooting. Feet stay planted, nobody slides across the floor.
 - 🏭 **An industrial era in your existing world.** Thirteen numbered research steps from steam to the World Fair: concrete, electricity, chemistry, rifles, machine guns, power tools and appliances.
 - 🥖 **Crafts and techniques.** A Baker, a Brewer, a Herbalist and a Clockmaker long before the first steam engine, and six permanent techniques to research.
+- 🌿 **Hemp strains.** Five strains with their own look, THC or CBD content and growing time, a grow box that needs no farmer, live rosin, joints, CBD oil and space cakes.
 - 🛡️ **Buildings that do something.** An automatic crossbow, a ballista, a Tesla coil, a smoke brazier, a tavern, an infirmary, a weapon rack, a tool cart, a scarecrow, market stalls and travel stones.
 - 🧠 **A smarter colony.** Crafting follows what the colony actually lacks. Guards shoot whatever threatens the banner first. An alarm warns you, and a morning advisor tells you what to fix.
 - 📜 **Something to do every day.** Orders, caravans, random events, opt-in night challenges and four wonders to build.
@@ -43,6 +44,8 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 | **Working buildings**: crossbow, infirmary, rack, cart, stone | **New meals, decorations and the four wonders** |
 
 <img src="docs/images/crafts.jpg" alt="Baker, Brewer, Herbalist and Clockmaker with their workshops, goods and new blocks" width="100%">
+
+<img src="docs/images/hemp.jpg" alt="Five hemp strains, their flowers, live rosin, joints, space cakes, CBD oil and the grow box" width="100%">
 
 ## 🚀 Install in 3 steps
 
@@ -67,6 +70,7 @@ That's it. Start the game and load your world: **existing worlds work**, nothing
 | Title, milestones, seasons, blood moon, expeditions | Inventory → Colony → **Colony Saga** |
 | Working buildings and travel stones | Inventory → Colony → **Buildings**, or right-click a stone |
 | Crafts and techniques | Research **Crafts 1. Baking** after Bread and Chicken Meals; techniques start after Archery |
+| Hemp strains, grow box, live rosin | Research **Hemp 1. Strains** after Hemp, fields in the Command Tool → **Hemp Strains**, right-click a grow box |
 | The industrial era | Research **1. Steam** after the Lathe, then follow the numbers |
 | FPS counter | **F3** (bottom right, needs the picture add-on) |
 

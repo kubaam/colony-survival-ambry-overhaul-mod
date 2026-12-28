@@ -88,6 +88,9 @@ namespace AmbryColonists
         private const string SmokeFuel = "ambrysmokeherbs";
         private const string Salve = "ambryhealingsalve";
         private const float SalveBelow = .4f;
+        private const string Oil = "ambrycbdoil";
+        private const float OilBelow = .7f;
+        private const float OilHeals = .4f;
         private const float MedicinePerSecond = .5f;
         private const long TendInterval = 1000;
         private const string Beer = "ambrybarleybeer";
@@ -229,7 +232,7 @@ namespace AmbryColonists
             }
         }
 
-        private static ColonyGroup GroupAt(Vector3Int position)
+        public static ColonyGroup GroupAt(Vector3Int position)
         {
             ColonyGroup nearest = null;
             float best = float.MaxValue;
@@ -363,11 +366,13 @@ namespace AmbryColonists
             ServeBeer();
         }
 
-        /// <summary>Badly wounded colonists use a salve from the stockpile; field medicine heals the others slowly.</summary>
+        /// <summary>Badly wounded colonists use a salve from the stockpile, less badly wounded ones CBD oil; field medicine heals the others slowly.</summary>
         private static void Tend()
         {
             ItemTypes.ItemType salve;
             bool known = ItemTypes.TryGetType(Salve, out salve);
+            ItemTypes.ItemType oil;
+            bool oilKnown = ItemTypes.TryGetType(Oil, out oil);
             Hashmap<ColonyID, Colony>.ValueEnumerator colonies = ServerManager.ColonyTracker.ColoniesByID.GetValueEnumerator();
             while (colonies.MoveNext())
             {
@@ -389,6 +394,10 @@ namespace AmbryColonists
                     {
                         npc.health = group.NPCHealthMax;
                         salves++;
+                    }
+                    else if (oilKnown && npc.health < group.NPCHealthMax * OilBelow && group.Stockpile.TryRemove(oil.ItemIndex))
+                    {
+                        npc.health = Mathf.Min(group.NPCHealthMax, npc.health + group.NPCHealthMax * OilHeals);
                     }
                     else if (medicine)
                     {
@@ -709,7 +718,7 @@ namespace AmbryColonists
             }
         }
 
-        private static bool IsCzech(Players.Player player)
+        public static bool IsCzech(Players.Player player)
         {
             return player.LastKnownLocale != null && player.LastKnownLocale.StartsWith("cs", StringComparison.OrdinalIgnoreCase);
         }
