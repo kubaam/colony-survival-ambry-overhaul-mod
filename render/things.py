@@ -182,7 +182,7 @@ def hook(job, female, fit, work, cooldown=0.):
         axis, up = G @ np.array((math.cos(a), math.sin(a), 0)), G @ np.array((-math.sin(a), math.cos(a), 0)); palm = p + G @ np.array(human.PALM); shown = items['ItemAR'][1][:, 1] > -900
         if tool in GROUND_REST and not shown.all():              # the tool stands beside the worker, its head on the ground
             d = unit(np.array((-.16, -1., .10))); x = d; y = unit(np.array((1., 0, 0)) - x * x[0]); S = np.stack([x, y, np.cross(x, y)], 1); B = np.stack([(math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1.)], 1); H = S @ B.T; head = .345 if tool == 'pickaxe' else .30; spot = np.array((.16, SOIL, .50)) - x * head
-            w = ramp(np.array([np.abs(np.nonzero(shown)[0] - i).min() for i in range(n)], float), 0, 7); W, wp = blend((G, palm), (H[None].repeat(n, 0), np.tile(spot, (n, 1))), w); OR = G.transpose(0, 2, 1) @ W; OP = np.einsum('nji,nj->ni', G, wp - p) - np.einsum('nij,j->ni', OR, np.array(human.PALM)); OR[shown], OP[shown] = np.eye(3), 0
+            w = ramp(np.array([np.abs(np.nonzero(shown)[0] - i).min() if shown.any() else 99 for i in range(n)], float), 0, 7); W, wp = blend((G, palm), (H[None].repeat(n, 0), np.tile(spot, (n, 1))), w); OR = G.transpose(0, 2, 1) @ W; OP = np.einsum('nji,nj->ni', G, wp - p) - np.einsum('nij,j->ni', OR, np.array(human.PALM)); OR[shown], OP[shown] = np.eye(3), 0
             items['ItemAR'] = OR, OP
         two = None
         if tool in TWO and not item and (tool in GUNS or work and clip == 'idle'):
