@@ -1,5 +1,7 @@
 # Hemp 1.16.0: state and next step
 
+**All 76 jobs have realistic people since commit 8dd5403** (228 appearances, `render/crew.py`). Tested in the test copy only: Test 45, HempTest 35, HempLive 11, no crash. Not installed. Open: seven people with a forearm in the trunk, ragged clothes, pictures of every job in the game, joining over a slow connection.
+
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
 Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
 
