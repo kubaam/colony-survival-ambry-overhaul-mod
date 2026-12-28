@@ -186,7 +186,10 @@ def cord(b, p, r, colour, name='necklace', closed=True, gap=.0015):
 
 
 def necklace(b, colour='gold', pendant=True, r=.0021, front_=.462):
-    p = cord(b, around_neck(b, b.y(front_), b.y(.548)), r, paint(colour))
+    p = around_neck(b, b.y(front_), b.y(.548))
+    if hasattr(b, 'layer'):                                      # men wear it on the skin in the open collar; under the shirt it sinks into the body, or it would show through
+        p = around_neck(b, .575, .612, 40, b.solid); over = covered(b); u = unit((p - p.mean(0)) * (1, 0, 1)); p = p - u * np.array([.012 * (over.ray_cast(Vector(q + n * .10), Vector(-n))[3] < .097) for q, n in zip(p, u)])[:, None]
+    p = cord(b, p, r, paint(colour))
     if pendant: q, t = shape('ball', p[0] + (.003, -.014, 0), np.array((1., 0, 0)), (.0095, 1.25)); put(b, 'necklace', q, t, b.who['accent'], b.at['Torso'])
 
 

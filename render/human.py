@@ -867,16 +867,18 @@ OVER_SHIRT = 'vest', 'coat', 'cuirass', 'jacket'
 
 
 def wear(b, name, v, t, col, j, cloth=True):
-    if name in OVER_SHIRT and hasattr(b, 'layer') and np.ndim(j): j = b.shirt_bones[near_vertex(b.shirt[0], v)]          # moves exactly like the shirt under it
+    if name in OVER_SHIRT and name != 'vest' and hasattr(b, 'layer') and np.ndim(j): j = b.shirt_bones[near_vertex(b.shirt[0], v)]          # moves exactly like the shirt under it
     b.parts.append((name, v, np.asarray(t), np.broadcast_to(col, (len(v), 3)), np.broadcast_to(j, len(v)), cloth)); b.worn.append((v, np.asarray(t)))
 
 
-def tucked(v, t, outer, deep, reach=.006, rings=3):
-    """Moves what lies closely under outer cloth inwards, so it never shows through, and leaves out what lies well under it; reach is how far it may stick out and still be tucked, rings how much of it stays along the edge."""
+def tucked(v, t, outer, deep, reach=.006, rings=3, loose=.034, rim=0.):
+    """Moves what lies closely under outer cloth inwards, so it never shows through, and leaves out what lies well under it; reach is how far it may stick out and still be tucked, rings how much of it stays along the edge, loose how far away the outer cloth may hang, rim how far from the open edge of the outer cloth it stays in any case."""
     vs, ts, n = [], [], 0
     for q, f in outer: vs.append(q); ts.append(f + n); n += len(q)
     if not n: return v, t
-    over = tree(np.concatenate(vs), np.concatenate(ts)); n = normals(v, t); far = np.array([(over.ray_cast(Vector(p - d * reach), Vector(d), .034 + reach)[3] if d @ d else None) or np.nan for p, d in zip(v, n)]) - reach; hit = ~np.isnan(far); push = np.where(hit, np.maximum(deep, .006 - np.nan_to_num(far)), 0); free = grow(t, (~hit[t]).any(1), len(v), rings); return v - n * push[:, None], t[free] if free.any() else t
+    over = tree(np.concatenate(vs), np.concatenate(ts)); n = normals(v, t); far = np.array([(over.ray_cast(Vector(p - d * reach), Vector(d), loose + reach)[3] if d @ d else None) or np.nan for p, d in zip(v, n)]) - reach; hit = ~np.isnan(far); push = np.where(hit, np.maximum(deep, .006 - np.nan_to_num(far)), 0); kept = ~hit
+    if rim: p, f = np.concatenate(vs), np.concatenate(ts); p = p[at_border(f, len(p)) > 0]; kept |= np.array([np.linalg.norm(p - q, axis=1).min() < rim for q in v])
+    free = grow(t, kept[t].any(1), len(v), rings); return v - n * push[:, None], t[free] if free.any() else t
 
 
 def covered(b):
@@ -1012,9 +1014,29 @@ def quiver(b, colour=LEATHER):
     v, t = grid([[p - u * .013, p + (.003, 0, 0), p + u * .013] for p, u in line], closed=False); v, t = outward(v, t, v - (.2, 0, 0)); wear(b, 'quiver', v, t, np.multiply(colour, 1.1), b.bones(v), False)
 
 
+def riding(b, v, j, vest=False):
+    """Bones for everything around a vest, from the usual ones. The vest hangs on the trunk and only its shoulders follow the collarbone, by one step: a leap over several bones tears a tooth into the edge, and the head must not lift it. The shirt and the skin under it do the same and join the arm outside the armholes."""
+    i, w = b.near(v); free = np.zeros(len(v)) if vest else ramp((b.arm[i] * w).sum(1), .45, .80); share = ramp(np.abs(v[:, 2]), .05, .20) * ramp(v[:, 1], .40, .56); j = j.copy()
+    for s, sg in SIDE.items():
+        steps = [b.at[n] for n in ('Torso', f'Clavicle{s}1', f'Clavicle{s}', *(f'Shoulder{s}{k}' for k in (1, 2, 3)), f'Shoulder{s}')]; loose = [k for n, k in b.at.items() if n[:4] == 'Head' or n[:8] == 'UpperArm'] if vest else []; old = np.array([steps.index(k) if k in steps else 0 for k in j]); on = (v[:, 2] * sg > 0) & np.isin(j, steps + loose); j[on] = np.array(steps)[np.rint(share * (1 - free) + old * free).astype(int)[on]]
+    return j
+
+
+def eased(v, t, j, least=.017):
+    """Joins neighbours on different bones that lie closer than least, so the step between two bones is spread over a longer edge."""
+    for _ in range(200):
+        e = np.unique(np.sort(np.r_[t[:, :2], t[:, 1:], t[:, [2, 0]]], 1), axis=0); e = e[j[e[:, 0]] != j[e[:, 1]]]; far = np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1)
+        if not len(e) or far.min() >= least: break
+        a, c = e[far.argmin()]; v = v.copy(); v[a] = (v[a] + v[c]) / 2; t = np.where(t == c, a, t); t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])]
+    return pick(v, t)[:2]
+
+
 def vest(b, colour=TAN, front=.29, closed=False, gap=.010, count=360, low=.170, hole=.34, high=0.):
-    W = .200; field = lambda v, arm, along: np.min([v[:, 1] - low, (hole - arm) * .12, neckline(v - (0, high, 0), .385 if closed else .43, .095, .475 if closed else .505), np.where((v[:, 0] > .03) & (not closed), np.abs(v[:, 2]) - .008 - .070 * ramp(v[:, 1], front - .06, .43), 1)], 0); v, t = shell(b, field, gap, count, 6, .9); v, t = hem(v, t, .009); rim = np.arange(len(v)) >= len(v) - 0
-    wear(b, 'vest', v, t, np.multiply(colour, (1 + .14 * noise(v, .035, 70) + .08 * speckle(v, 71))[:, None]), b.bones(v))
+    usual = b.bones; field = lambda v, arm, along: np.min([v[:, 1] - low, (hole - arm) * .12, neckline(v - (0, high, 0), .385 if closed else .43, .095, .475 if closed else .505), np.where((v[:, 0] > .03) & (not closed), np.abs(v[:, 2]) - .008 - .070 * ramp(v[:, 1], front - .06, .43), 1)], 0); v, t = shell(b, field, gap, count, 6, .9); v, t = eased(v, t, riding(b, v, usual(v), True)); v, t = hem(v, t, .009); rim = np.arange(len(v)) >= len(v) - 0
+    wear(b, 'vest', v, t, np.multiply(colour, (1 + .14 * noise(v, .035, 70) + .08 * speckle(v, 71))[:, None]), riding(b, v, usual(v), True))
+    for i, p in enumerate(b.parts):
+        if p[0] == 'shirt': b.parts[i] = (*p[:4], riding(b, p[1], p[4]), p[5])
+    b.shirt_bones = riding(b, b.shirt[0], b.shirt_bones); b.bones = lambda v, t=None: riding(b, v, usual(v, t))
 
 
 def snug_trousers(b, colour=LODEN, top=None, low=-.50, gap=.0060, count=500, knees=.5, torn=False):
@@ -1149,7 +1171,10 @@ def clothes_on(b):
     for v, t in b.worn: ts.append(t + n); n += len(v)
     for i in range(len(b.parts) - 1, -1, -1):                   # inner layers keep clear of the outer ones
         q = b.parts[i]; outer = [p[1:3] for p in b.parts[i + 1:] if p[5]]
-        if q[5] and outer: b.parts[i] = (q[0], *(tucked(q[1], q[2], outer, *((.018, .022, 1) if q[0] == 'shirt' and any(p[0] == 'vest' for p in b.parts[i + 1:]) else (.012,))) if q[0] in ('shirt', 'trousers') else (tucked(q[1], q[2], outer, .012)[0], q[2])), *q[3:])
+        if q[5] and outer:
+            vested = q[0] == 'shirt' and any(p[0] == 'vest' for p in b.parts[i + 1:]); v, t = tucked(q[1], q[2], outer, *((.018, .022, 0, .065, .03) if vested else (.012,)))
+            if vested: v = push(v, b.solid, .0025, .03)          # not into the chest
+            b.parts[i] = (q[0], v, t if q[0] in ('shirt', 'trousers') else q[2], *q[3:])
     b.rest, b.bt = np.r_[bare[0], vs], np.concatenate(ts); mid, r = outline(b, levels, 36); b.rest, b.bt, b.arm = bare; b.girth['body'] = dict(levels=levels.round(4).tolist(), mid=mid.round(4).tolist(), r=r.round(4).tolist())
     vs, ts, n = [*b.out.v, b.rest], [*b.out.t, b.bt + b.out.n], b.out.n + len(b.rest)
     for _, v, t, *_ in b.parts: vs.append(v); ts.append(t + n); n += len(v)
@@ -1575,7 +1600,7 @@ def short(b):
 
 
 def swept_back(b):
-    s = Scalp(b, 112); s.cap(); goal = unit(np.array((-.93, -.22, 0))); s.swept(goal, count=23, second=12); nape(s, np.linspace(-.065, .065, 7), .055); s.done()
+    s = Scalp(b, 112); s.cap(); goal = unit(np.array((-.93, -.22, 0))); s.swept(goal, count=23, second=12); nape(s, np.linspace(-.065, .065, 7), .036); s.done()
 
 
 def tied_back(b):

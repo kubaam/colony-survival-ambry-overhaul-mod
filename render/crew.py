@@ -100,8 +100,9 @@ def gap(p, t):
 def check(name, job, female):
     """Bones, size, feet, hands on their things and arms outside the body, measured on the finished files."""
     import things
-    g = glb.read(f'{OUT}/{name}.glb'); joint = g['joint'][:, 0]; at = {n: i for i, n in enumerate(g['bones'])}; out = dict(tris=len(g['idx']), verts=len(g['pos']), kb=os.path.getsize(f'{OUT}/{name}.glb') // 1024, feet=0., hold=0., second=0., deep=0.); assert len(g['idx']) <= 21845, name
-    body = json.load(open(f'{OUT}/{name}.json'))['body']; levels, mid, r = (np.array(body[k]) for k in ('levels', 'mid', 'r')); tool = things.kit(job)[0][1]; item = things.kit(job)[0][2]
+    g = glb.read(f'{OUT}/{name}.glb'); joint = g['joint'][:, 0]; at = {n: i for i, n in enumerate(g['bones'])}; out = dict(tris=len(g['idx']), verts=len(g['pos']), kb=os.path.getsize(f'{OUT}/{name}.glb') // 1024, feet=0., hold=0., second=0., deep=0., vest=0.); assert len(g['idx']) <= 21845, name
+    about = json.load(open(f'{OUT}/{name}.json')); of = np.repeat([p[0] for p in about['parts']], [p[1] for p in about['parts']]); t = g['idx'][(of[g['idx']] == 'vest').all(1)]; vest = np.unique(np.sort(np.r_[t[:, :2], t[:, 1:], t[:, [2, 0]]], 1), axis=0); long_ = lambda a, c: np.linalg.norm(a - c, axis=1)
+    body = about['body']; levels, mid, r = (np.array(body[k]) for k in ('levels', 'mid', 'r')); tool = things.kit(job)[0][1]; item = things.kit(job)[0][2]
     for old, new in clip_names(job, female).items():
         for clip, (names, R, P) in poses(f'{OUT}/an/{new}.glb').items():
             assert names == g['bones'], (name, new, 'bones differ'); n = R.shape[1]; put = lambda on, k: np.einsum('nij,nj->ni', R[joint[on], k], g['pos'][on]) + P[joint[on], k]
@@ -115,6 +116,7 @@ def check(name, job, female):
                     if q[-1] == 'L' and tool == 'bow': continue
                     if P[at[q], k][1] > -900 and np.linalg.norm(P[at[q], k] - P[at['Hand' + q[-1]], k] ) < 1e-3: out['hold'] = max(out['hold'], gap(put(hands[q[-1]], k), faces(on, k)))
                 if tool in things.TWO and (not item or new.endswith('_w') and clip == 'idle') and P[at['ItemAR'], k][1] > -900 and np.linalg.norm(P[at['ItemAR'], k] - P[at['HandR'], k]) < 1e-3 and (tool in things.GUNS or new.endswith('_w') and clip == 'idle') and (P[at['ItemAR'], max(0, k - 11):k + 12, 1] > -900).all() and np.linalg.norm(P[at['ItemAR'], max(0, k - 11):k + 12] - P[at['HandR'], max(0, k - 11):k + 12], axis=1).max() < 1e-3: out['second'] = max(out['second'], gap(put(hands['L'], k), faces(things_['ItemAR'], k)))
+                if len(vest): out['vest'] = max(out['vest'], float((long_(put(vest[:, 0], k), put(vest[:, 1], k)) - long_(*g['pos'][vest.T])).max()))          # a tooth: neighbours that part
                 arm = np.nonzero(np.isin(joint, [at[b + s] for s in SIDE for b in ('LowerArm', 'Twist1', 'Twist2')]))[0]; p = np.einsum('ji,nj->ni', trunk[0][k], put(arm, k) - trunk[1][k]); y = np.clip((p[:, 1] - levels[0]) / (levels[1] - levels[0]), 0, len(levels) - 1.001); i = y.astype(int); w = (np.arctan2(p[:, 2], p[:, 0] - mid[i]) % (2 * np.pi) * r.shape[1] / (2 * np.pi)).astype(int) % r.shape[1]; inside = (r[i, w] - np.hypot(p[:, 0] - mid[i], p[:, 2]))[(p[:, 1] > levels[0]) & (p[:, 1] < levels[-1])]
                 if len(inside): out['deep'] = max(out['deep'], float(inside.max()))
     return out
@@ -124,7 +126,7 @@ def report(jobs):
     size = lambda files: sum(os.path.getsize(f) for f in files) / 1e6; people = [r['name'] for j in jobs for r in human.JOBS[j]]; used = {c for j in jobs for r in human.JOBS[j] for c in clip_names(j, r['sex'] == 'f').values()}
     with cf.ProcessPoolExecutor(WORKERS) as ex: found = dict(zip(people, ex.map(check, *zip(*[(r['name'], j, r['sex'] == 'f') for j in jobs for r in human.JOBS[j]]))))
     for n, q in found.items():
-        bad = [k for k, most in (('feet', .012), ('hold', .03), ('second', .03), ('deep', .03)) if q[k] > most]; print(f"{n:28}{q['verts']:6} vertices {q['tris']:6} triangles {q['kb']:5} KB   feet {q['feet'] * 1000:5.1f} mm   hand to thing {q['hold'] * 1000:5.1f} mm   second hand {q['second'] * 1000:5.1f} mm   forearm in trunk {q['deep'] * 1000:5.1f} mm {'  LOOK: ' + ', '.join(bad) if bad else ''}")
+        bad = [k for k, most in (('feet', .012), ('hold', .03), ('second', .03), ('deep', .03), ('vest', .12)) if q[k] > most]; print(f"{n:28}{q['verts']:6} vertices {q['tris']:6} triangles {q['kb']:5} KB   feet {q['feet'] * 1000:5.1f} mm   hand to thing {q['hold'] * 1000:5.1f} mm   second hand {q['second'] * 1000:5.1f} mm   forearm in trunk {q['deep'] * 1000:5.1f} mm   vest torn {q['vest'] * 1000:5.1f} mm {'  LOOK: ' + ', '.join(bad) if bad else ''}")
     a, d, c = size(f'{OUT}/{n}.glb' for n in people), size(f'{OUT}/{n}_dead.glb' for n in people), size(f'{OUT}/an/{n}.glb' for n in used); busy = [n for n in used if n[-2:] in ('_w', '_q')]; every = {c for j in human.JOBS for r in human.JOBS[j] for c in clip_names(j, r['sex'] == 'f').values()}; many = len([n for n in every if n[-2:] in ('_w', '_q')]); k = len(human.JOBS) / len(jobs)
     clips_ = size(f'{OUT}/an/{n}.glb' for n in busy) / len(busy) * many + size(f'{OUT}/an/{n}.glb' for n in used if n not in busy) / (len(used) - len(busy)) * (len(every) - many)
     print(f'{len(people)} people {a:.1f} MB, ragdolls {d:.1f} MB, {len(used)} clips {c:.1f} MB; at this rate all {len(human.JOBS)} jobs: {a * k:.0f}, {d * k:.0f} and {clips_:.0f} MB in {len(every)} clips')
