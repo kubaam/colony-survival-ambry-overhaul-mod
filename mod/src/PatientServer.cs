@@ -15,7 +15,7 @@ namespace AmbryColonists
     /// </summary>
     public class PatientServer : IOnPlayerConnectedEarly, IOnPlayerDisconnected, IOnPlayerMoved2, IOnUpdate
     {
-        private const double Patience = 300;
+        private const double Patience = 1800;                    // 288 MB of models take 6.5 minutes at 6 Mbit/s and 26 at 1.5; a closed connection still ends at once
         private const double Silence = 1;                      // clients send their position every 0.16 s, even when standing
         private const int Radius = 150;
 

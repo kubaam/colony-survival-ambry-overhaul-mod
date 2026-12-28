@@ -1,229 +1,229 @@
-job	appearance	sex	outfit	main colour	second colour	hair style	hair colour	face	pieces	things in the hands
-hempfarmer	hempfarmer_f1	f	field	cream	denim	side_braid	honey_blond	vesna	denim_shorts, work_top, tall_boots, gloves	hempsickle, hempbundle, hempstalk
-hempfarmer	hempfarmer_f2	f	field	sand	denim_light	fishtail_braid	chestnut	amara	denim_shorts, work_top, tall_boots, gloves	hempsickle, hempbundle, hempstalk
-hempfarmer	hempfarmer_m1	m	field	ochre	denim_dark	short	farmer	man_1	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	hempsickle, hempbundle, hempstalk
-barleyfarmer	barleyfarmer_f1	f	field	sand	denim_light	high_ponytail	auburn	ines	denim_shorts, work_top, tall_boots, gloves	sickle, basket, sheaf
-barleyfarmer	barleyfarmer_f2	f	field	ochre	denim_dark	half_up	honey_blond	lien	denim_shorts, work_top, tall_boots, gloves	sickle, basket, sheaf
-barleyfarmer	barleyfarmer_m1	m	field	cream	denim	tied_back	black	man_4	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	sickle, basket, sheaf
-wheatfarmer	wheatfarmer_f1	f	field	ochre	denim_dark	side_braid	platinum	amara	denim_shorts, work_top, tall_boots, gloves	sickle, basket, sheaf
-wheatfarmer	wheatfarmer_m1	m	field	cream	denim	tied_back	dark_brown	man_4	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	sickle, basket, sheaf
-wheatfarmer	wheatfarmer_m2	m	field	sand	denim_light	short	auburn	man_5	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	sickle, basket, sheaf
-flaxfarmer	flaxfarmer_f1	f	field	cream	denim	fishtail_braid	chestnut	lien	denim_shorts, work_top, tall_boots, gloves	sickle, basket, bunch
-flaxfarmer	flaxfarmer_f2	f	field	sand	denim_light	side_swept	copper	vesna	denim_shorts, work_top, tall_boots, gloves	sickle, basket, bunch
-flaxfarmer	flaxfarmer_m1	m	field	ochre	denim_dark	cropped	platinum	man_1	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	sickle, basket, bunch
-cabbagefarmer	cabbagefarmer_f1	f	field	sand	denim_light	half_up	honey_blond	signe	denim_shorts, work_top, tall_boots, gloves	knife, basket, cabbage
-cabbagefarmer	cabbagefarmer_f2	f	field	ochre	denim_dark	loose_waves	black	ines	denim_shorts, work_top, tall_boots, gloves	knife, basket, cabbage
-cabbagefarmer	cabbagefarmer_m1	m	field	cream	denim	swept_back	chestnut	man_2	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	knife, basket, cabbage
-composter	composter_f1	f	field	ochre	denim_dark	loose_bun	dark_brown	vesna	denim_shorts, work_top, tall_boots, gloves	fork
-composter	composter_m1	m	field	cream	denim	swept_back	auburn	man_2	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	fork
-composter	composter_m2	m	field	sand	denim_light	tied_back	honey_blond	man_3	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	fork
-chickenfarmer	chickenfarmer_f1	f	field	cream	denim	side_swept	copper	ines	denim_shorts, work_top, tall_boots, gloves	hen, hen
-chickenfarmer	chickenfarmer_f2	f	field	sand	denim_light	side_braid	platinum	lien	denim_shorts, work_top, tall_boots, gloves	hen, hen
-chickenfarmer	chickenfarmer_m1	m	field	ochre	denim_dark	short	dark_brown	man_4	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	hen, hen
-beekeeper	beekeeper_f1	f	field	sand	denim_light	high_ponytail	dark_brown	amara	denim_shorts, work_top, tall_boots, gloves	jar, rag, comb
-beekeeper	beekeeper_f2	f	field	ochre	denim_dark	half_up	auburn	signe	denim_shorts, work_top, tall_boots, gloves	jar, rag, comb
-beekeeper	beekeeper_m1	m	field	cream	denim	cropped	honey_blond	man_5	shirt_and_trousers, belt_and_buttons, boots_with_soles, gloves, straw_hat	jar, rag, comb
-alkanetfarmer	alkanetfarmer_f1	f	meadow	sand	wine	side_braid	copper	lien	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-alkanetfarmer	alkanetfarmer_m1	m	meadow	cream	loden	cropped	platinum	man_5	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-alkanetfarmer	alkanetfarmer_m2	m	meadow	white	indigo	swept_back	dark_brown	man_1	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-cottonfarmer	cottonfarmer_f1	f	meadow	cream	loden	fishtail_braid	black	signe	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket
-cottonfarmer	cottonfarmer_f2	f	meadow	white	indigo	side_swept	chestnut	ines	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket
-cottonfarmer	cottonfarmer_m1	m	meadow	sand	wine	tied_back	copper	man_2	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket
-hollyhockfarmer	hollyhockfarmer_f1	f	meadow	white	indigo	half_up	auburn	vesna	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-hollyhockfarmer	hollyhockfarmer_f2	f	meadow	sand	wine	loose_waves	honey_blond	amara	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-hollyhockfarmer	hollyhockfarmer_m1	m	meadow	cream	loden	short	black	man_3	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-wisteriafarmer	wisteriafarmer_f1	f	meadow	sand	wine	loose_bun	platinum	ines	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-wisteriafarmer	wisteriafarmer_m1	m	meadow	cream	loden	short	dark_brown	man_3	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-wisteriafarmer	wisteriafarmer_m2	m	meadow	white	indigo	cropped	auburn	man_4	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-wolfsbanefarmer	wolfsbanefarmer_f1	f	meadow	cream	loden	side_swept	chestnut	amara	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-wolfsbanefarmer	wolfsbanefarmer_f2	f	meadow	white	indigo	side_braid	copper	signe	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket, bunch
-wolfsbanefarmer	wolfsbanefarmer_m1	m	meadow	sand	wine	swept_back	platinum	man_5	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket, bunch
-berryfarmer	berryfarmer_f1	f	meadow	white	indigo	loose_waves	honey_blond	lien	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket
-berryfarmer	berryfarmer_f2	f	meadow	sand	wine	fishtail_braid	black	vesna	bare_hands, denim_shorts, skirt, work_top, tall_boots	basket
-berryfarmer	berryfarmer_m1	m	meadow	cream	loden	tied_back	chestnut	man_1	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	basket
-herbalist	herbalist_f1	f	meadow	sand	wine	side_braid	chestnut	signe	bare_hands, denim_shorts, skirt, work_top, tall_boots	flask, knife, greens
-herbalist	herbalist_m1	m	meadow	cream	loden	tied_back	copper	man_1	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	flask, knife, greens
-herbalist	herbalist_m2	m	meadow	white	indigo	short	platinum	man_2	bare_hands, shirt_and_trousers, belt_and_buttons, boots_with_soles, straw_hat	flask, knife, greens
-chestmaker	chestmaker_f1	f	workshop	red	denim	fishtail_braid	honey_blond	vesna	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	saw, chest, hammer, chest
-chestmaker	chestmaker_f2	f	workshop	blue	denim_light	side_swept	black	amara	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	saw, chest, hammer, chest
-chestmaker	chestmaker_m1	m	workshop	green	denim_dark	cropped	chestnut	man_3	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	saw, chest, hammer, chest
-jobblockcrafter	jobblockcrafter_f1	f	workshop	blue	denim_light	half_up	dark_brown	ines	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	saw, hammer, board
-jobblockcrafter	jobblockcrafter_f2	f	workshop	green	denim_dark	loose_waves	auburn	lien	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	saw, hammer, board
-jobblockcrafter	jobblockcrafter_m1	m	workshop	rust	denim	swept_back	honey_blond	man_4	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	saw, hammer, board
-jobblockcrafteradvanced	jobblockcrafteradvanced_f1	f	workshop	green	denim_dark	loose_bun	copper	amara	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	saw, gear, wrench, gear
-jobblockcrafteradvanced	jobblockcrafteradvanced_m1	m	workshop	rust	denim	swept_back	platinum	man_4	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	saw, gear, wrench, gear
-jobblockcrafteradvanced	jobblockcrafteradvanced_m2	m	workshop	violet	denim_black	tied_back	dark_brown	man_5	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	saw, gear, wrench, gear
-woodcutter	woodcutter_f1	f	workshop	rust	denim	side_swept	black	lien	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	axe, logs, logs
-woodcutter	woodcutter_f2	f	workshop	violet	denim_black	side_braid	chestnut	vesna	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	axe, logs, logs
-woodcutter	woodcutter_m1	m	workshop	red	denim	short	copper	man_1	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	axe, logs, logs
-fletcher	fletcher_f1	f	workshop	violet	denim_black	loose_waves	auburn	signe	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	arrows, knife, arrows
-fletcher	fletcher_f2	f	workshop	red	denim	fishtail_braid	honey_blond	ines	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	arrows, knife, arrows
-fletcher	fletcher_m1	m	workshop	blue	denim_light	cropped	black	man_2	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	arrows, knife, arrows
-roper	roper_f1	f	workshop	red	denim	high_ponytail	platinum	vesna	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	rope, knife, rope
-roper	roper_m1	m	workshop	blue	denim_light	cropped	dark_brown	man_2	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	rope, knife, rope
-roper	roper_m2	m	workshop	green	denim_dark	swept_back	auburn	man_3	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	rope, knife, rope
-tinkerer	tinkerer_f1	f	workshop	blue	denim_light	fishtail_braid	auburn	ines	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	wrench, gear, hammer, gear
-tinkerer	tinkerer_f2	f	workshop	green	denim_dark	side_swept	honey_blond	lien	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	wrench, gear, hammer, gear
-tinkerer	tinkerer_m1	m	workshop	rust	denim	tied_back	black	man_4	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	wrench, gear, hammer, gear
-papermaker	papermaker_f1	f	workshop	green	denim_dark	half_up	platinum	amara	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	sheets, rag, sheets
-papermaker	papermaker_f2	f	workshop	rust	denim	loose_waves	dark_brown	signe	bare_hands, denim_shorts, knotted_shirt, tool_belt, laced_boots	sheets, rag, sheets
-papermaker	papermaker_m1	m	workshop	violet	denim_black	short	auburn	man_5	bare_hands, shirt_and_trousers, tool_belt, boots_with_soles	sheets, rag, sheets
-constructor	constructor_f1	f	builder	black	denim_light	loose_bun	chestnut	lien	bare_hands, work_top, dungarees, tool_belt, laced_boots	hammer, bricks, rag, board
-constructor	constructor_m1	m	builder	white	denim	short	copper	man_5	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	hammer, bricks, rag, board
-constructor	constructor_m2	m	builder	ochre	denim_dark	cropped	platinum	man_1	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	hammer, bricks, rag, board
-concreteworker	concreteworker_f1	f	builder	white	denim	side_swept	honey_blond	signe	bare_hands, work_top, dungarees, tool_belt, laced_boots	shovel, sack
-concreteworker	concreteworker_f2	f	builder	ochre	denim_dark	side_braid	black	ines	bare_hands, work_top, dungarees, tool_belt, laced_boots	shovel, sack
-concreteworker	concreteworker_m1	m	builder	black	denim_light	swept_back	chestnut	man_2	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	shovel, sack
-stonemason	stonemason_f1	f	builder	ochre	denim_dark	loose_waves	dark_brown	vesna	bare_hands, work_top, dungarees, tool_belt, laced_boots	hammer, bricks, rag, bricks
-stonemason	stonemason_f2	f	builder	black	denim_light	fishtail_braid	auburn	amara	bare_hands, work_top, dungarees, tool_belt, laced_boots	hammer, bricks, rag, bricks
-stonemason	stonemason_m1	m	builder	white	denim	tied_back	honey_blond	man_3	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	hammer, bricks, rag, bricks
-electrician	electrician_f1	f	builder	black	denim_light	high_ponytail	copper	ines	bare_hands, work_top, dungarees, tool_belt, laced_boots	wrench, spool, wrench, gear
-electrician	electrician_m1	m	builder	white	denim	tied_back	platinum	man_3	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	wrench, spool, wrench, gear
-electrician	electrician_m2	m	builder	ochre	denim_dark	short	dark_brown	man_4	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	wrench, spool, wrench, gear
-engineer	engineer_f1	f	builder	white	denim	side_braid	black	amara	bare_hands, work_top, dungarees, tool_belt, laced_boots	wrench, scroll, quill, scroll
-engineer	engineer_f2	f	builder	ochre	denim_dark	loose_bun	chestnut	signe	bare_hands, work_top, dungarees, tool_belt, laced_boots	wrench, scroll, quill, scroll
-engineer	engineer_m1	m	builder	black	denim_light	cropped	copper	man_5	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	wrench, scroll, quill, scroll
-waterpump	waterpump_f1	f	builder	ochre	denim_dark	half_up	copper	lien	bare_hands, work_top, dungarees, tool_belt, laced_boots	wrench, pail, pail
-waterpump	waterpump_f2	f	builder	black	denim_light	loose_waves	platinum	vesna	bare_hands, work_top, dungarees, tool_belt, laced_boots	wrench, pail, pail
-waterpump	waterpump_m1	m	builder	white	denim	swept_back	dark_brown	man_1	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	wrench, pail, pail
-trapfixer	trapfixer_f1	f	builder	black	denim_light	loose_bun	black	signe	bare_hands, work_top, dungarees, tool_belt, laced_boots	hammer, gear, wrench, gear
-trapfixer	trapfixer_m1	m	builder	white	denim	swept_back	chestnut	man_1	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	hammer, gear, wrench, gear
-trapfixer	trapfixer_m2	m	builder	ochre	denim_dark	tied_back	copper	man_2	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	hammer, gear, wrench, gear
-cottonengine	cottonengine_f1	f	builder	white	denim	side_swept	auburn	vesna	bare_hands, work_top, dungarees, tool_belt, laced_boots	spool, scissors, spool
-cottonengine	cottonengine_f2	f	builder	ochre	denim_dark	side_braid	honey_blond	amara	bare_hands, work_top, dungarees, tool_belt, laced_boots	spool, scissors, spool
-cottonengine	cottonengine_m1	m	builder	black	denim_light	short	black	man_3	bare_hands, shirt_and_trousers, dungarees, tool_belt, boots_with_soles	spool, scissors, spool
-miner	miner_f1	f	mine	black	denim_dark	loose_waves	platinum	ines	denim_shorts, halter_top, tool_belt, laced_boots, gloves	pickaxe
-miner	miner_f2	f	mine	loden	khaki	fishtail_braid	dark_brown	lien	denim_shorts, halter_top, tool_belt, laced_boots, gloves	pickaxe
-miner	miner_m1	m	mine	sand	khaki	cropped	auburn	man_4	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	pickaxe
-grinder	grinder_f1	f	mine	loden	khaki	high_ponytail	chestnut	amara	denim_shorts, halter_top, tool_belt, laced_boots, gloves	sack, rag, sack
-grinder	grinder_m1	m	mine	sand	khaki	cropped	copper	man_4	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	sack, rag, sack
-grinder	grinder_m2	m	mine	black	denim_dark	swept_back	platinum	man_5	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	sack, rag, sack
-machinist	machinist_f1	f	mine	sand	khaki	side_braid	honey_blond	lien	denim_shorts, halter_top, tool_belt, laced_boots, gloves	wrench, gear, hammer, gear
-machinist	machinist_f2	f	mine	black	denim_dark	loose_bun	black	vesna	denim_shorts, halter_top, tool_belt, laced_boots, gloves	wrench, gear, hammer, gear
-machinist	machinist_m1	m	mine	loden	khaki	tied_back	chestnut	man_1	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	wrench, gear, hammer, gear
-metallathe	metallathe_f1	f	mine	black	denim_dark	fishtail_braid	dark_brown	signe	denim_shorts, halter_top, tool_belt, laced_boots, gloves	wrench, rag, gear
-metallathe	metallathe_f2	f	mine	loden	khaki	side_swept	auburn	ines	denim_shorts, halter_top, tool_belt, laced_boots, gloves	wrench, rag, gear
-metallathe	metallathe_m1	m	mine	sand	khaki	short	honey_blond	man_2	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	wrench, rag, gear
-hempworker	hempworker_f1	f	mine	loden	khaki	loose_bun	honey_blond	vesna	denim_shorts, halter_top, tool_belt, laced_boots, gloves	snips, hempbud, presslever, hempjoint
-hempworker	hempworker_m1	m	mine	sand	khaki	short	black	man_2	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	snips, hempbud, presslever, hempjoint
-hempworker	hempworker_m2	m	mine	black	denim_dark	cropped	chestnut	man_3	shirt_and_trousers, vest, tool_belt, boots_with_soles, gloves	snips, hempbud, presslever, hempjoint
-armourer	armourer_f1	f	forge	sand	charcoal	side_swept	dark_brown	ines	snug_trousers, halter_top, apron, tall_boots, gloves	hammer, gear, wrench, gear
-armourer	armourer_f2	f	forge	cream	denim_dark	side_braid	auburn	lien	snug_trousers, halter_top, apron, tall_boots, gloves	hammer, gear, wrench, gear
-armourer	armourer_m1	m	forge	wine	black	swept_back	honey_blond	man_4	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	hammer, gear, wrench, gear
-blastfurnace	blastfurnace_f1	f	forge	cream	denim_dark	loose_waves	copper	amara	snug_trousers, halter_top, apron, tall_boots, gloves	tongs, hammer, ingot
-blastfurnace	blastfurnace_f2	f	forge	wine	black	fishtail_braid	platinum	signe	snug_trousers, halter_top, apron, tall_boots, gloves	tongs, hammer, ingot
-blastfurnace	blastfurnace_m1	m	forge	sand	charcoal	tied_back	dark_brown	man_5	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	tongs, hammer, ingot
-bloomery	bloomery_f1	f	forge	wine	black	high_ponytail	black	lien	snug_trousers, halter_top, apron, tall_boots, gloves	tongs, hammer, ingot
-bloomery	bloomery_m1	m	forge	sand	charcoal	tied_back	chestnut	man_5	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	tongs, hammer, ingot
-bloomery	bloomery_m2	m	forge	cream	denim_dark	short	copper	man_1	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	tongs, hammer, ingot
-coppersmith	coppersmith_f1	f	forge	sand	charcoal	side_braid	auburn	signe	snug_trousers, halter_top, apron, tall_boots, gloves	hammer, pot, rag, pot
-coppersmith	coppersmith_f2	f	forge	cream	denim_dark	loose_bun	honey_blond	ines	snug_trousers, halter_top, apron, tall_boots, gloves	hammer, pot, rag, pot
-coppersmith	coppersmith_m1	m	forge	wine	black	cropped	black	man_2	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	hammer, pot, rag, pot
-glassblower	glassblower_f1	f	forge	cream	denim_dark	fishtail_braid	platinum	vesna	snug_trousers, halter_top, apron, tall_boots, gloves	blowpipe, rag, flask
-glassblower	glassblower_f2	f	forge	wine	black	side_swept	dark_brown	amara	snug_trousers, halter_top, apron, tall_boots, gloves	blowpipe, rag, flask
-glassblower	glassblower_m1	m	forge	sand	charcoal	swept_back	auburn	man_3	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	blowpipe, rag, flask
-gunsmith	gunsmith_f1	f	forge	wine	black	half_up	chestnut	ines	snug_trousers, halter_top, apron, tall_boots, gloves	pistol, rag, gunpart
-gunsmith	gunsmith_m1	m	forge	sand	charcoal	swept_back	copper	man_3	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	pistol, rag, gunpart
-gunsmith	gunsmith_m2	m	forge	cream	denim_dark	tied_back	platinum	man_4	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	pistol, rag, gunpart
-kiln	kiln_f1	f	forge	sand	charcoal	side_swept	platinum	amara	snug_trousers, halter_top, apron, tall_boots, gloves	shovel, rag, pot
-kiln	kiln_f2	f	forge	cream	denim_dark	side_braid	dark_brown	signe	snug_trousers, halter_top, apron, tall_boots, gloves	shovel, rag, pot
-kiln	kiln_m1	m	forge	wine	black	short	auburn	man_5	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	shovel, rag, pot
-smelter	smelter_f1	f	forge	cream	denim_dark	loose_waves	chestnut	lien	snug_trousers, halter_top, apron, tall_boots, gloves	tongs, hammer, ingot
-smelter	smelter_f2	f	forge	wine	black	fishtail_braid	copper	vesna	snug_trousers, halter_top, apron, tall_boots, gloves	tongs, hammer, ingot
-smelter	smelter_m1	m	forge	sand	charcoal	cropped	platinum	man_1	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	tongs, hammer, ingot
-tanner	tanner_f1	f	forge	wine	black	high_ponytail	honey_blond	signe	snug_trousers, halter_top, apron, tall_boots, gloves	knife, hide, rag, hide
-tanner	tanner_m1	m	forge	sand	charcoal	cropped	black	man_1	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	knife, hide, rag, hide
-tanner	tanner_m2	m	forge	cream	denim_dark	swept_back	chestnut	man_2	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	knife, hide, rag, hide
-dyer	dyer_f1	f	forge	sand	charcoal	side_braid	dark_brown	vesna	snug_trousers, halter_top, apron, tall_boots, gloves	pail, rag, cloth
-dyer	dyer_f2	f	forge	cream	denim_dark	loose_bun	auburn	amara	snug_trousers, halter_top, apron, tall_boots, gloves	pail, rag, cloth
-dyer	dyer_m1	m	forge	wine	black	tied_back	honey_blond	man_3	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	pail, rag, cloth
-potter	potter_f1	f	forge	cream	denim_dark	fishtail_braid	copper	ines	snug_trousers, halter_top, apron, tall_boots, gloves	pot, brush, pot
-potter	potter_f2	f	forge	wine	black	side_swept	platinum	lien	snug_trousers, halter_top, apron, tall_boots, gloves	pot, brush, pot
-potter	potter_m1	m	forge	sand	charcoal	short	dark_brown	man_4	shirt_and_trousers, waistband, apron, boots_with_soles, gloves	pot, brush, pot
-baker	baker_f1	f	kitchen	sand	loden	half_up	black	amara	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	pin, loaf, knife, loaf
-baker	baker_m1	m	kitchen	cream	wine	short	chestnut	man_4	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	pin, loaf, knife, loaf
-baker	baker_m2	m	kitchen	white	indigo	cropped	copper	man_5	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	pin, loaf, knife, loaf
-brewer	brewer_f1	f	kitchen	cream	wine	loose_bun	auburn	lien	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	ladle, pail, mug, jar
-brewer	brewer_f2	f	kitchen	white	indigo	high_ponytail	honey_blond	vesna	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	ladle, pail, mug, jar
-brewer	brewer_m1	m	kitchen	sand	loden	swept_back	black	man_1	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	ladle, pail, mug, jar
-cook	cook_f1	f	kitchen	white	indigo	loose_waves	black	signe	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	ladle, pan, knife, greens
-cook	cook_f2	f	kitchen	sand	loden	fishtail_braid	chestnut	ines	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	ladle, pan, knife, greens
-cook	cook_m1	m	kitchen	cream	wine	tied_back	copper	man_2	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	ladle, pan, knife, greens
-firepit	firepit_f1	f	kitchen	sand	loden	high_ponytail	auburn	vesna	bare_hands, denim_shorts, skirt, work_top, apron, laced_boots	torch, pan, knife, fish
-firepit	firepit_m1	m	kitchen	cream	wine	tied_back	honey_blond	man_2	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	torch, pan, knife, fish
-firepit	firepit_m2	m	kitchen	white	indigo	short	black	man_3	bare_hands, shirt_and_trousers, waistband, apron, boots_with_soles	torch, pan, knife, fish
-alchemist	alchemist_f1	f	lab	teal	charcoal	side_braid	platinum	ines	snug_trousers, work_top, coat, tall_boots, gloves	flask, vial, flask
-alchemist	alchemist_f2	f	lab	wine	black	loose_bun	dark_brown	lien	snug_trousers, work_top, coat, tall_boots, gloves	flask, vial, flask
-alchemist	alchemist_m1	m	lab	indigo	charcoal	cropped	auburn	man_4	shirt_and_trousers, coat, waistband, boots_with_soles, gloves	flask, vial, flask
-chemist	chemist_f1	f	lab	wine	black	fishtail_braid	chestnut	amara	snug_trousers, work_top, coat, tall_boots, gloves	flask, flask
-chemist	chemist_f2	f	lab	indigo	charcoal	side_swept	copper	signe	snug_trousers, work_top, coat, tall_boots, gloves	flask, flask
-chemist	chemist_m1	m	lab	teal	charcoal	swept_back	platinum	man_5	shirt_and_trousers, coat, waistband, boots_with_soles, gloves	flask, flask
-researcher	researcher_f1	f	lab	indigo	charcoal	half_up	honey_blond	lien	snug_trousers, work_top, coat, tall_boots, gloves	flask, vial, flask
-researcher	researcher_m1	m	lab	teal	charcoal	swept_back	black	man_5	shirt_and_trousers, coat, waistband, boots_with_soles, gloves	flask, vial, flask
-researcher	researcher_m2	m	lab	wine	black	tied_back	chestnut	man_1	shirt_and_trousers, coat, waistband, boots_with_soles, gloves	flask, vial, flask
-artist	artist_f1	f	desk	white	wine	loose_bun	dark_brown	signe	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	brush, palette, rag, palette
-artist	artist_f2	f	desk	cream	teal	high_ponytail	auburn	ines	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	brush, palette, rag, palette
-artist	artist_m1	m	desk	sand	indigo	short	honey_blond	man_2	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	brush, palette, rag, palette
-clockmaker	clockmaker_f1	f	desk	cream	teal	side_swept	copper	vesna	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	tweezers, gear, wrench, gear
-clockmaker	clockmaker_f2	f	desk	sand	indigo	side_braid	platinum	amara	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	tweezers, gear, wrench, gear
-clockmaker	clockmaker_m1	m	desk	white	wine	cropped	dark_brown	man_3	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	tweezers, gear, wrench, gear
-jeweller	jeweller_f1	f	desk	sand	indigo	high_ponytail	dark_brown	ines	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	gem, tweezers, ring
-jeweller	jeweller_m1	m	desk	white	wine	cropped	auburn	man_3	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	gem, tweezers, ring
-jeweller	jeweller_m2	m	desk	cream	teal	swept_back	honey_blond	man_4	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	gem, tweezers, ring
-printingpress	printingpress_f1	f	desk	white	wine	side_braid	copper	amara	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	sheets, rag, sheets
-printingpress	printingpress_f2	f	desk	cream	teal	loose_bun	platinum	signe	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	sheets, rag, sheets
-printingpress	printingpress_m1	m	desk	sand	indigo	tied_back	dark_brown	man_5	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	sheets, rag, sheets
-sanctifier	sanctifier_f1	f	desk	cream	teal	fishtail_braid	black	lien	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	staff, book
-sanctifier	sanctifier_f2	f	desk	sand	indigo	side_swept	chestnut	vesna	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	staff, book
-sanctifier	sanctifier_m1	m	desk	white	wine	short	copper	man_1	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	staff, book
-scribe	scribe_f1	f	desk	sand	indigo	half_up	auburn	signe	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	quill, book, seal, scroll
-scribe	scribe_m1	m	desk	white	wine	short	honey_blond	man_1	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	quill, book, seal, scroll
-scribe	scribe_m2	m	desk	cream	teal	cropped	black	man_2	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	quill, book, seal, scroll
-tabulator	tabulator_f1	f	desk	white	wine	loose_bun	platinum	vesna	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	book, quill, book
-tabulator	tabulator_f2	f	desk	cream	teal	high_ponytail	dark_brown	amara	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	book, quill, book
-tabulator	tabulator_m1	m	desk	sand	indigo	swept_back	auburn	man_3	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	book, quill, book
-tailor	tailor_f1	f	desk	cream	teal	side_swept	chestnut	ines	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	scissors, spool, needle, cloth
-tailor	tailor_f2	f	desk	sand	indigo	side_braid	copper	lien	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	scissors, spool, needle, cloth
-tailor	tailor_m1	m	desk	white	wine	tied_back	platinum	man_4	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	scissors, spool, needle, cloth
-trader	trader_f1	f	desk	sand	indigo	loose_waves	honey_blond	amara	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	purse, coin, purse
-trader	trader_m1	m	desk	white	wine	tied_back	black	man_4	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	purse, coin, purse
-trader	trader_m2	m	desk	cream	teal	short	chestnut	man_5	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	purse, coin, purse
-writer	writer_f1	f	desk	white	wine	side_braid	chestnut	lien	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	quill, book, mug, book
-writer	writer_f2	f	desk	cream	teal	loose_bun	copper	vesna	bare_hands, denim_shorts, skirt, blouse, corset_belt, tall_boots	quill, book, mug, book
-writer	writer_m1	m	desk	sand	indigo	cropped	platinum	man_1	bare_hands, shirt_and_trousers, waistband, vest, boots_with_soles	quill, book, mug, book
-fisherman	fisherman_f1	f	wild	loden	khaki	fishtail_braid	honey_blond	signe	bare_hands, denim_shorts, work_shirt, arm_wraps, tool_belt, thigh_strap, laced_boots	rod, fish, knife, fish
-fisherman	fisherman_f2	f	wild	tan	khaki	side_swept	black	ines	bare_hands, denim_shorts, work_shirt, arm_wraps, tool_belt, thigh_strap, laced_boots	rod, fish, knife, fish
-fisherman	fisherman_m1	m	wild	khaki	loden	swept_back	chestnut	man_2	bare_hands, shirt_and_trousers, vest, tool_belt, boots_with_soles	rod, fish, knife, fish
-forester	forester_f1	f	wild	tan	khaki	half_up	dark_brown	vesna	bare_hands, denim_shorts, work_shirt, arm_wraps, tool_belt, thigh_strap, laced_boots	axe, shovel, sapling
-forester	forester_m1	m	wild	khaki	loden	swept_back	auburn	man_2	bare_hands, shirt_and_trousers, vest, tool_belt, boots_with_soles	axe, shovel, sapling
-forester	forester_m2	m	wild	loden	khaki	tied_back	honey_blond	man_3	bare_hands, shirt_and_trousers, vest, tool_belt, boots_with_soles	axe, shovel, sapling
-watergatherer	watergatherer_f1	f	wild	khaki	loden	loose_bun	copper	ines	bare_hands, denim_shorts, work_shirt, arm_wraps, tool_belt, thigh_strap, laced_boots	pail, pail, pail
-watergatherer	watergatherer_f2	f	wild	loden	khaki	high_ponytail	platinum	lien	bare_hands, denim_shorts, work_shirt, arm_wraps, tool_belt, thigh_strap, laced_boots	pail, pail, pail
-watergatherer	watergatherer_m1	m	wild	tan	khaki	short	dark_brown	man_4	bare_hands, shirt_and_trousers, vest, tool_belt, boots_with_soles	pail, pail, pail
-bowguard	bowguard_f1	f	guard	leather	charcoal	high_ponytail	black	amara	bare_hands, denim_shorts, armour, quiver, tool_belt, thigh_strap, over_knee_boots	bow
-bowguard	bowguard_f2	f	guard	wine	black	side_braid	chestnut	signe	bare_hands, denim_shorts, armour, quiver, tool_belt, thigh_strap, over_knee_boots	bow
-bowguard	bowguard_m1	m	guard	tan	khaki	cropped	copper	man_5	bare_hands, shirt_and_trousers, armour, quiver, tool_belt, boots_with_soles	bow
-crossbowguard	crossbowguard_f1	f	guard	wine	black	loose_waves	auburn	lien	bare_hands, denim_shorts, armour, tool_belt, thigh_strap, over_knee_boots	crossbow
-crossbowguard	crossbowguard_m1	m	guard	tan	khaki	cropped	honey_blond	man_5	bare_hands, shirt_and_trousers, armour, tool_belt, boots_with_soles	crossbow
-crossbowguard	crossbowguard_m2	m	guard	leather	charcoal	swept_back	black	man_1	bare_hands, shirt_and_trousers, armour, tool_belt, boots_with_soles	crossbow
-slingguard	slingguard_f1	f	guard	tan	khaki	high_ponytail	platinum	signe	bare_hands, denim_shorts, armour, tool_belt, thigh_strap, over_knee_boots	sling
-slingguard	slingguard_f2	f	guard	leather	charcoal	half_up	dark_brown	ines	bare_hands, denim_shorts, armour, tool_belt, thigh_strap, over_knee_boots	sling
-slingguard	slingguard_m1	m	guard	wine	black	tied_back	auburn	man_2	bare_hands, shirt_and_trousers, armour, tool_belt, boots_with_soles	sling
-poisonguard	poisonguard_f1	f	guard	leather	charcoal	fishtail_braid	auburn	vesna	bare_hands, denim_shorts, armour, tool_belt, thigh_strap, over_knee_boots	flask
-poisonguard	poisonguard_f2	f	guard	wine	black	side_swept	honey_blond	amara	bare_hands, denim_shorts, armour, tool_belt, thigh_strap, over_knee_boots	flask
-poisonguard	poisonguard_m1	m	guard	tan	khaki	short	black	man_3	bare_hands, shirt_and_trousers, armour, tool_belt, boots_with_soles	flask
-musketguard	musketguard_f1	f	gunner	charcoal	loden	half_up	platinum	ines	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	musket
-musketguard	musketguard_m1	m	gunner	loden	khaki	short	dark_brown	man_3	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	musket
-musketguard	musketguard_m2	m	gunner	khaki	charcoal	cropped	auburn	man_4	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	musket
-rifleman	rifleman_f1	f	gunner	loden	khaki	loose_bun	chestnut	amara	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	rifle
-rifleman	rifleman_f2	f	gunner	khaki	charcoal	high_ponytail	copper	signe	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	rifle
-rifleman	rifleman_m1	m	gunner	charcoal	loden	swept_back	platinum	man_5	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	rifle
-gunner	gunner_f1	f	gunner	khaki	charcoal	side_swept	honey_blond	lien	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	machinegun
-gunner	gunner_f2	f	gunner	charcoal	loden	side_braid	black	vesna	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	machinegun
-gunner	gunner_m1	m	gunner	loden	khaki	tied_back	chestnut	man_1	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	machinegun
-handcannonguard	handcannonguard_f1	f	gunner	charcoal	loden	loose_waves	dark_brown	signe	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	handcannon
-handcannonguard	handcannonguard_m1	m	gunner	loden	khaki	tied_back	auburn	man_1	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	handcannon
-handcannonguard	handcannonguard_m2	m	gunner	khaki	charcoal	short	honey_blond	man_2	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	handcannon
-grenadelauncherguard	grenadelauncherguard_f1	f	gunner	loden	khaki	high_ponytail	copper	vesna	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	bomb
-grenadelauncherguard	grenadelauncherguard_f2	f	gunner	khaki	charcoal	half_up	platinum	amara	bare_hands, cargo_trousers, work_top, field_jacket, tool_belt, thigh_strap, laced_boots	bomb
-grenadelauncherguard	grenadelauncherguard_m1	m	gunner	charcoal	loden	cropped	dark_brown	man_3	bare_hands, shirt_and_trousers, field_jacket, pockets, tool_belt, boots_with_soles	bomb
+job	appearance	sex	outfit	main colour	second colour	accent	material	hair style	hair colour	face	belt	extras	things in the hands
+hempfarmer	hempfarmer_f1	f	field	hemp	light_denim	straw	linen_weave,mud	loose_waves	honey_blond	vesna	seeds	hoops,necklace	hempsickle, hempbundle, hempstalk
+hempfarmer	hempfarmer_f2	f	field	cream	denim	mustard	linen_weave,mud	loose_bun	chestnut	amara	seeds	flower,wristband	hempsickle, hempbundle, hempstalk
+hempfarmer	hempfarmer_m1	m	field	moss	dark_denim	cream	linen_weave,mud	short	farmer	man_1	seeds	neckerchief	hempsickle, hempbundle, hempstalk
+barleyfarmer	barleyfarmer_f1	f	field	mustard	denim	brick	linen_weave,dust,trim	fishtail_braid	auburn	ines	knives	earrings,beads	sickle, basket, sheaf
+barleyfarmer	barleyfarmer_f2	f	field	pale_straw	dark_denim	teal	linen_weave,dust,trim	low_braids	honey_blond	lien	knives	ribbon,bangle	sickle, basket, sheaf
+barleyfarmer	barleyfarmer_m1	m	field	deep_straw	coffee	brick	linen_weave,dust,trim	tied_back	black	man_4	knives	neckerchief	sickle, basket, sheaf
+wheatfarmer	wheatfarmer_f1	f	field	honey	dark_denim	royal	linen_weave,dust,trim	side_swept	platinum	amara	knives	ribbon,necklace	sickle, basket, sheaf
+wheatfarmer	wheatfarmer_m1	m	field	pale_honey	denim	scarlet	linen_weave,dust,trim	tied_back	dark_brown	man_4	knives	neckerchief,wristband	sickle, basket, sheaf
+wheatfarmer	wheatfarmer_m2	m	field	ochre	chestnut	royal	linen_weave,dust,trim	short	auburn	man_5	knives	neckerchief,wristband	sickle, basket, sheaf
+flaxfarmer	flaxfarmer_f1	f	field	sky	indigo	white	linen_weave,embroidery,trim	short_bob	chestnut	lien	seeds	flower,studs	sickle, basket, bunch
+flaxfarmer	flaxfarmer_f2	f	field	pale_sky	denim	honey	linen_weave,embroidery,trim	fishtail_braid	copper	vesna	seeds	earrings,necklace	sickle, basket, bunch
+flaxfarmer	flaxfarmer_m1	m	field	royal	coffee	white	linen_weave,embroidery,trim	cropped	platinum	man_1	seeds	cord_pendant	sickle, basket, bunch
+cabbagefarmer	cabbagefarmer_f1	f	field	leaf	chestnut	cream	wool,mud	high_ponytail	honey_blond	signe	knives	neckerchief,studs	knife, basket, cabbage
+cabbagefarmer	cabbagefarmer_f2	f	field	pale_leaf	dark_denim	pumpkin	wool,mud	side_swept	black	ines	knives	hoops,wristband	knife, basket, cabbage
+cabbagefarmer	cabbagefarmer_m1	m	field	bottle	denim	cream	wool,mud	swept_back	chestnut	man_2	knives	neckerchief	knife, basket, cabbage
+composter	composter_f1	f	field	coffee	olive	leaf	waxed,mud,moss	half_up	dark_brown	vesna	trowel	neckerchief,silver_studs	fork
+composter	composter_m1	m	field	khaki	dark_olive	honey	waxed,mud,moss	swept_back	auburn	man_2	trowel	neckerchief	fork
+composter	composter_m2	m	field	dark_clay	denim	leaf	waxed,mud,moss	tied_back	honey_blond	man_3	trowel	neckerchief	fork
+chickenfarmer	chickenfarmer_f1	f	field	scarlet	cream	honey	checks,dust	crown_braid	copper	ines	seeds	earrings,ribbon	hen, hen
+chickenfarmer	chickenfarmer_f2	f	field	white	denim	white	checks,dust	high_ponytail	platinum	lien	seeds	flower,beads	hen, hen
+chickenfarmer	chickenfarmer_m1	m	field	rust	coffee	honey	checks,dust	short	dark_brown	man_4	seeds	neckerchief	hen, hen
+beekeeper	beekeeper_f1	f	field	amber	black_denim	coal	bands,pollen	curls	dark_brown	amara	herbs	earrings,necklace	jar, rag, comb
+beekeeper	beekeeper_f2	f	field	pale_amber	coffee	white	bands,pollen	half_up	auburn	signe	herbs	hoops,ribbon	jar, rag, comb
+beekeeper	beekeeper_m1	m	field	pale_mustard	dark_denim	coal	bands,pollen	cropped	honey_blond	man_5	herbs	neckerchief	jar, rag, comb
+alkanetfarmer	alkanetfarmer_f1	f	meadow	violet	sage	rose	linen_weave,trim,juice	side_braid	copper	lien	herbs	flower,earrings	basket, bunch
+alkanetfarmer	alkanetfarmer_m1	m	meadow	pale_violet	dark_sage	honey	linen_weave,trim,juice	cropped	platinum	man_5	herbs	neckerchief	basket, bunch
+alkanetfarmer	alkanetfarmer_m2	m	meadow	plum	moss	rose	linen_weave,trim,juice	swept_back	dark_brown	man_1	herbs	neckerchief	basket, bunch
+cottonfarmer	cottonfarmer_f1	f	meadow	white	sky	scarlet	linen_weave,trim	loose_bun	black	signe	seeds	pearls,ribbon	basket
+cottonfarmer	cottonfarmer_f2	f	meadow	cream	royal	navy	linen_weave,trim	curls	chestnut	ines	seeds	beads,flower	basket
+cottonfarmer	cottonfarmer_m1	m	meadow	pale_ice	denim	scarlet	linen_weave,trim	tied_back	copper	man_2	seeds	cord_pendant	basket
+hollyhockfarmer	hollyhockfarmer_f1	f	meadow	rose	bottle	honey	embroidery,trim	low_braids	auburn	vesna	herbs	flower,hoops	basket, bunch
+hollyhockfarmer	hollyhockfarmer_f2	f	meadow	pale_rose	moss	white	embroidery,trim	side_braid	honey_blond	amara	herbs	earrings,necklace	basket, bunch
+hollyhockfarmer	hollyhockfarmer_m1	m	meadow	crimson	dark_olive	honey	embroidery,trim	short	black	man_3	herbs	neckerchief	basket, bunch
+wisteriafarmer	wisteriafarmer_f1	f	meadow	lavender	plum	white	embroidery,trim	loose_waves	platinum	ines	herbs	flower,pearls	basket, bunch
+wisteriafarmer	wisteriafarmer_m1	m	meadow	pale_lavender	violet	honey	embroidery,trim	short	dark_brown	man_3	herbs	cord_pendant	basket, bunch
+wisteriafarmer	wisteriafarmer_m2	m	meadow	deep_lavender	navy	white	embroidery,trim	cropped	auburn	man_4	herbs	cord_pendant	basket, bunch
+wolfsbanefarmer	wolfsbanefarmer_f1	f	meadow	navy	ash	lavender	wool,trim,moss	fishtail_braid	chestnut	amara	herbs	choker,studs	basket, bunch
+wolfsbanefarmer	wolfsbanefarmer_f2	f	meadow	royal	slate	silver	wool,trim,moss	low_braids	copper	signe	herbs	necklace,pin	basket, bunch
+wolfsbanefarmer	wolfsbanefarmer_m1	m	meadow	petrol	stone	lavender	wool,trim,moss	swept_back	platinum	man_5	herbs	neckerchief	basket, bunch
+berryfarmer	berryfarmer_f1	f	meadow	berry	cream	leaf	juice,trim	side_swept	honey_blond	lien	seeds	earrings,ribbon	basket
+berryfarmer	berryfarmer_f2	f	meadow	deep_crimson	moss	honey	juice,trim	loose_waves	black	vesna	seeds	flower,beads	basket
+berryfarmer	berryfarmer_m1	m	meadow	deep_berry	olive	leaf	juice,trim	tied_back	chestnut	man_1	seeds	neckerchief	basket
+herbalist	herbalist_f1	f	meadow	sage	cream	honey	linen_weave,embroidery,moss	short_bob	chestnut	signe	herbs	beads,flower	flask, knife, greens
+herbalist	herbalist_m1	m	meadow	moss	chestnut	rust	linen_weave,embroidery,moss	tied_back	copper	man_1	herbs	cord_pendant,tattoo	flask, knife, greens
+herbalist	herbalist_m2	m	meadow	dark_leaf	coffee	honey	linen_weave,embroidery,moss	short	platinum	man_2	herbs	cord_pendant,tattoo	flask, knife, greens
+chestmaker	chestmaker_f1	f	workshop	scarlet	denim	honey	dust	high_ponytail	honey_blond	vesna	chisels	hoops,pencil	saw, chest, hammer, chest
+chestmaker	chestmaker_f2	f	workshop	rust	light_denim	teal	dust	side_swept	black	amara	chisels	earrings,neckerchief	saw, chest, hammer, chest
+chestmaker	chestmaker_m1	m	workshop	brick	dark_denim	honey	dust	cropped	chestnut	man_3	chisels	pencil	saw, chest, hammer, chest
+jobblockcrafter	jobblockcrafter_f1	f	workshop	royal	olive	pumpkin	patches,dust	half_up	dark_brown	ines	rule	pencil,necklace	saw, hammer, board
+jobblockcrafter	jobblockcrafter_f2	f	workshop	petrol	coffee	honey	patches,dust	short_bob	auburn	lien	rule	studs,ribbon	saw, hammer, board
+jobblockcrafter	jobblockcrafter_m1	m	workshop	sky	denim	pumpkin	patches,dust	swept_back	honey_blond	man_4	rule	pencil,wristband	saw, hammer, board
+jobblockcrafteradvanced	jobblockcrafteradvanced_f1	f	workshop	violet	black_denim	brass	grease	crown_braid	copper	amara	gears	goggles,hoops	saw, gear, wrench, gear
+jobblockcrafteradvanced	jobblockcrafteradvanced_m1	m	workshop	plum	slate	honey	grease	swept_back	platinum	man_4	gears	goggles	saw, gear, wrench, gear
+jobblockcrafteradvanced	jobblockcrafteradvanced_m2	m	workshop	lavender	dark_denim	brass	grease	tied_back	dark_brown	man_5	gears	goggles	saw, gear, wrench, gear
+woodcutter	woodcutter_f1	f	workshop	deep_brick	dark_denim	cream	moss	curls	black	lien	hammers	tattoo,studs	axe, logs, logs
+woodcutter	woodcutter_f2	f	workshop	crimson	denim	moss	moss	half_up	chestnut	vesna	hammers	ribbon,wristband	axe, logs, logs
+woodcutter	woodcutter_m1	m	workshop	pumpkin	coffee	cream	moss	short	copper	man_1	hammers	tattoo	axe, logs, logs
+fletcher	fletcher_f1	f	workshop	moss	chestnut	white	waxed	side_braid	auburn	signe	bolts	earrings,wristband	arrows, knife, arrows
+fletcher	fletcher_f2	f	workshop	olive	denim	scarlet	waxed	crown_braid	honey_blond	ines	bolts	pin,cord_pendant	arrows, knife, arrows
+fletcher	fletcher_m1	m	workshop	bottle	coffee	white	waxed	cropped	black	man_2	bolts	cord_pendant	arrows, knife, arrows
+roper	roper_f1	f	workshop	straw	denim	royal	linen_weave	loose_bun	platinum	vesna	rope	ribbon,bracelets	rope, knife, rope
+roper	roper_m1	m	workshop	sand	dark_denim	brick	linen_weave	cropped	dark_brown	man_2	rope	neckerchief	rope, knife, rope
+roper	roper_m2	m	workshop	mustard	coffee	royal	linen_weave	swept_back	auburn	man_3	rope	neckerchief	rope, knife, rope
+tinkerer	tinkerer_f1	f	workshop	teal	coffee	copper	grease,patches	low_braids	auburn	ines	gears	goggles,studs	wrench, gear, hammer, gear
+tinkerer	tinkerer_f2	f	workshop	jade	black_denim	honey	grease,patches	side_braid	honey_blond	lien	gears	pencil,hoops	wrench, gear, hammer, gear
+tinkerer	tinkerer_m1	m	workshop	pale_teal	denim	copper	grease,patches	tied_back	black	man_4	gears	goggles	wrench, gear, hammer, gear
+papermaker	papermaker_f1	f	workshop	cream	indigo	rose	stripes,chalk	loose_waves	platinum	amara	papers	pearls,ribbon	sheets, rag, sheets
+papermaker	papermaker_f2	f	workshop	white	dark_denim	teal	stripes,chalk	loose_bun	dark_brown	signe	papers	flower,pencil	sheets, rag, sheets
+papermaker	papermaker_m1	m	workshop	linen	slate	rose	stripes,chalk	short	auburn	man_5	papers	pencil	sheets, rag, sheets
+constructor	constructor_f1	f	builder	pumpkin	denim	honey	dust,patches	fishtail_braid	chestnut	lien	hammers	pencil,studs	hammer, bricks, rag, board
+constructor	constructor_m1	m	builder	amber	dark_denim	white	dust,patches	short	copper	man_5	hammers	pencil	hammer, bricks, rag, board
+constructor	constructor_m2	m	builder	rust	light_denim	honey	dust,patches	cropped	platinum	man_1	hammers	pencil	hammer, bricks, rag, board
+concreteworker	concreteworker_f1	f	builder	stone	olive	honey	cement	side_swept	honey_blond	signe	trowel	neckerchief,studs	shovel, sack
+concreteworker	concreteworker_f2	f	builder	ash	denim	scarlet	cement	loose_waves	black	ines	trowel	ribbon,wristband	shovel, sack
+concreteworker	concreteworker_m1	m	builder	slate	khaki	honey	cement	swept_back	chestnut	man_2	trowel	neckerchief	shovel, sack
+stonemason	stonemason_f1	f	builder	ice	slate	rust	dust,chalk	short_bob	dark_brown	vesna	hammers	hoops,bangle	hammer, bricks, rag, bricks
+stonemason	stonemason_f2	f	builder	white	petrol	teal	dust,chalk	fishtail_braid	auburn	amara	hammers	earrings,neckerchief	hammer, bricks, rag, bricks
+stonemason	stonemason_m1	m	builder	sand	denim	rust	dust,chalk	tied_back	honey_blond	man_3	hammers	neckerchief,wristband	hammer, bricks, rag, bricks
+electrician	electrician_f1	f	builder	honey	navy	scarlet	faded	high_ponytail	copper	ines	wires	goggles,studs	wrench, spool, wrench, gear
+electrician	electrician_m1	m	builder	mustard	black_denim	copper	faded	tied_back	platinum	man_3	wires	pencil	wrench, spool, wrench, gear
+electrician	electrician_m2	m	builder	straw	indigo	scarlet	faded	short	dark_brown	man_4	wires	pencil	wrench, spool, wrench, gear
+engineer	engineer_f1	f	builder	royal	khaki	brass	grease	half_up	black	amara	rule	goggles,hoops	wrench, scroll, quill, scroll
+engineer	engineer_f2	f	builder	sky	chestnut	honey	grease	short_bob	chestnut	signe	rule	pencil,silver_chain	wrench, scroll, quill, scroll
+engineer	engineer_m1	m	builder	indigo	coffee	brass	grease	cropped	copper	man_5	rule	goggles	wrench, scroll, quill, scroll
+waterpump	waterpump_f1	f	builder	teal	light_denim	copper	waxed,salt	crown_braid	copper	lien	gears	ribbon,studs	wrench, pail, pail
+waterpump	waterpump_f2	f	builder	petrol	denim	honey	waxed,salt	high_ponytail	platinum	vesna	gears	neckerchief,bangle	wrench, pail, pail
+waterpump	waterpump_m1	m	builder	jade	dark_denim	copper	waxed,salt	swept_back	dark_brown	man_1	gears	neckerchief	wrench, pail, pail
+trapfixer	trapfixer_f1	f	builder	brick	slate	silver	grease,scorch	curls	black	signe	rule	tattoo,silver_studs	hammer, gear, wrench, gear
+trapfixer	trapfixer_m1	m	builder	crimson	coal	honey	grease,scorch	swept_back	chestnut	man_1	rule	tattoo	hammer, gear, wrench, gear
+trapfixer	trapfixer_m2	m	builder	scarlet	black_denim	silver	grease,scorch	tied_back	copper	man_2	rule	tattoo	hammer, gear, wrench, gear
+cottonengine	cottonengine_f1	f	builder	lavender	indigo	white	stripes	side_braid	auburn	vesna	wires	flower,pearls	spool, scissors, spool
+cottonengine	cottonengine_f2	f	builder	violet	navy	honey	stripes	crown_braid	honey_blond	amara	wires	earrings,ribbon	spool, scissors, spool
+cottonengine	cottonengine_m1	m	builder	cream	denim	white	stripes	short	black	man_3	wires	neckerchief	spool, scissors, spool
+miner	miner_f1	f	mine	moss	coal	honey	soot,dust,patches	loose_bun	platinum	ines	picks	neckerchief,silver_studs	pickaxe
+miner	miner_f2	f	mine	brick	black_denim	rust	soot,dust,patches	curls	dark_brown	lien	picks	tattoo,wristband	pickaxe
+miner	miner_m1	m	mine	ochre	soot	honey	soot,dust,patches	cropped	auburn	man_4	picks	neckerchief	pickaxe
+grinder	grinder_f1	f	mine	cream	khaki	brick	flour	low_braids	chestnut	amara	towel	ribbon,studs	sack, rag, sack
+grinder	grinder_m1	m	mine	white	coffee	royal	flour	cropped	copper	man_4	towel	neckerchief	sack, rag, sack
+grinder	grinder_m2	m	mine	straw	chestnut	brick	flour	swept_back	platinum	man_5	towel	neckerchief	sack, rag, sack
+machinist	machinist_f1	f	mine	petrol	olive	copper	grease,waxed	loose_waves	honey_blond	lien	gears	goggles,silver_studs	wrench, gear, hammer, gear
+machinist	machinist_f2	f	mine	slate	denim	scarlet	grease,waxed	loose_bun	black	vesna	gears	wristband,hoops	wrench, gear, hammer, gear
+machinist	machinist_m1	m	mine	navy	khaki	copper	grease,waxed	tied_back	chestnut	man_1	gears	goggles	wrench, gear, hammer, gear
+metallathe	metallathe_f1	f	mine	steel	indigo	brass	grease	fishtail_braid	dark_brown	signe	rule	goggles,studs	wrench, rag, gear
+metallathe	metallathe_f2	f	mine	ash	black_denim	scarlet	grease	low_braids	auburn	ines	rule	neckerchief,bangle	wrench, rag, gear
+metallathe	metallathe_m1	m	mine	pale_slate	dark_denim	brass	grease	short	honey_blond	man_2	rule	goggles,wristband	wrench, rag, gear
+hempworker	hempworker_f1	f	mine	hemp	dark_olive	cream	linen_weave,embroidery,trim	side_swept	honey_blond	vesna	scissors	hoops,cord_pendant	snips, hempbud, presslever, hempjoint
+hempworker	hempworker_m1	m	mine	sage	sand	straw	linen_weave,embroidery,trim	short	black	man_2	scissors	cord_pendant	snips, hempbud, presslever, hempjoint
+hempworker	hempworker_m2	m	mine	deep_hemp	coffee	cream	linen_weave,embroidery,trim	cropped	chestnut	man_3	scissors	cord_pendant	snips, hempbud, presslever, hempjoint
+armourer	armourer_f1	f	forge	slate	coal	brass	worn_leather,grease	short_bob	dark_brown	ines	hammers	silver_studs,tattoo	hammer, gear, wrench, gear
+armourer	armourer_f2	f	forge	steel	coffee	scarlet	worn_leather,grease	fishtail_braid	auburn	lien	hammers	wristband,studs	hammer, gear, wrench, gear
+armourer	armourer_m1	m	forge	petrol	black_denim	brass	worn_leather,grease	swept_back	honey_blond	man_4	hammers	tattoo	hammer, gear, wrench, gear
+blastfurnace	blastfurnace_f1	f	forge	rust	soot	amber	soot,scorch,patches	high_ponytail	copper	amara	tongs	goggles,studs	tongs, hammer, ingot
+blastfurnace	blastfurnace_f2	f	forge	deep_rust	coal	honey	soot,scorch,patches	side_swept	platinum	signe	tongs	tattoo,studs	tongs, hammer, ingot
+blastfurnace	blastfurnace_m1	m	forge	pumpkin	black_denim	amber	soot,scorch,patches	tied_back	dark_brown	man_5	tongs	goggles	tongs, hammer, ingot
+bloomery	bloomery_f1	f	forge	brick	coal	honey	scorch,soot	half_up	black	lien	tongs	neckerchief,studs	tongs, hammer, ingot
+bloomery	bloomery_m1	m	forge	deep_brick	coffee	amber	scorch,soot	tied_back	chestnut	man_5	tongs	neckerchief	tongs, hammer, ingot
+bloomery	bloomery_m2	m	forge	terracotta	soot	honey	scorch,soot	short	copper	man_1	tongs	neckerchief	tongs, hammer, ingot
+coppersmith	coppersmith_f1	f	forge	bottle	coffee	copper	worn_leather,scorch	crown_braid	auburn	signe	hammers	hoops,necklace	hammer, pot, rag, pot
+coppersmith	coppersmith_f2	f	forge	jade	chestnut	brass	worn_leather,scorch	high_ponytail	honey_blond	ines	hammers	bangle,studs	hammer, pot, rag, pot
+coppersmith	coppersmith_m1	m	forge	deep_jade	coffee	copper	worn_leather,scorch	cropped	black	man_2	hammers	neckerchief	hammer, pot, rag, pot
+glassblower	glassblower_f1	f	forge	ice	navy	scarlet	faded,scorch	curls	platinum	vesna	tongs	pearls,pin	blowpipe, rag, flask
+glassblower	glassblower_f2	f	forge	sky	indigo	honey	faded,scorch	half_up	dark_brown	amara	tongs	earrings,neckerchief	blowpipe, rag, flask
+glassblower	glassblower_m1	m	forge	teal	dark_denim	scarlet	faded,scorch	swept_back	auburn	man_3	tongs	goggles	blowpipe, rag, flask
+gunsmith	gunsmith_f1	f	forge	khaki	chestnut	brass	grease,waxed	side_braid	chestnut	ines	cartridges	goggles,studs	pistol, rag, gunpart
+gunsmith	gunsmith_m1	m	forge	olive	coal	silver	grease,waxed	swept_back	copper	man_3	cartridges	goggles	pistol, rag, gunpart
+gunsmith	gunsmith_m2	m	forge	navy	coffee	brass	grease,waxed	tied_back	platinum	man_4	cartridges	goggles	pistol, rag, gunpart
+kiln	kiln_f1	f	forge	stone	slate	cream	clay,scorch	loose_bun	platinum	amara	tongs	neckerchief,hoops	shovel, rag, pot
+kiln	kiln_f2	f	forge	ash	coffee	honey	clay,scorch	curls	dark_brown	signe	tongs	ribbon,wristband	shovel, rag, pot
+kiln	kiln_m1	m	forge	indigo	soot	cream	clay,scorch	short	auburn	man_5	tongs	neckerchief	shovel, rag, pot
+smelter	smelter_f1	f	forge	coal	rust	amber	soot,scorch	low_braids	chestnut	lien	tongs	goggles,silver_studs	tongs, hammer, ingot
+smelter	smelter_f2	f	forge	soot	brick	copper	soot,scorch	side_braid	copper	vesna	tongs	tattoo,studs	tongs, hammer, ingot
+smelter	smelter_m1	m	forge	deep_slate	chestnut	amber	soot,scorch	cropped	platinum	man_1	tongs	goggles	tongs, hammer, ingot
+tanner	tanner_f1	f	forge	chestnut	dark_olive	cream	worn_leather,patches	loose_waves	honey_blond	signe	knives	hoops,cord_pendant	knife, hide, rag, hide
+tanner	tanner_m1	m	forge	leather	olive	moss	worn_leather,patches	cropped	black	man_1	knives	cord_pendant,wristband	knife, hide, rag, hide
+tanner	tanner_m2	m	forge	ochre	linen	cream	worn_leather,patches	swept_back	chestnut	man_2	knives	cord_pendant,wristband	knife, hide, rag, hide
+dyer	dyer_f1	f	forge	white	violet	rose	dye	fishtail_braid	dark_brown	vesna	towel	hoops,beads	pail, rag, cloth
+dyer	dyer_f2	f	forge	cream	teal	royal	dye	low_braids	auburn	amara	towel	earrings,ribbon	pail, rag, cloth
+dyer	dyer_m1	m	forge	pale_lavender	scarlet	honey	dye	tied_back	honey_blond	man_3	towel	neckerchief	pail, rag, cloth
+potter	potter_f1	f	forge	sage	coffee	terracotta	clay	side_swept	copper	ines	towel	earrings,bracelets	pot, brush, pot
+potter	potter_f2	f	forge	moss	brick	honey	clay	loose_waves	platinum	lien	towel	flower,neckerchief	pot, brush, pot
+potter	potter_m1	m	forge	linen	chestnut	terracotta	clay	short	dark_brown	man_4	towel	neckerchief	pot, brush, pot
+baker	baker_f1	f	kitchen	cream	navy	scarlet	flour,trim	short_bob	black	amara	spoons	ribbon,pearls	pin, loaf, knife, loaf
+baker	baker_m1	m	kitchen	white	coffee	honey	flour,trim	short	chestnut	man_4	spoons	neckerchief	pin, loaf, knife, loaf
+baker	baker_m2	m	kitchen	pale_cream	chestnut	scarlet	flour,trim	cropped	copper	man_5	spoons	neckerchief	pin, loaf, knife, loaf
+brewer	brewer_f1	f	kitchen	amber	bottle	cream	waxed,trim	high_ponytail	auburn	lien	towel	hoops,neckerchief	ladle, pail, mug, jar
+brewer	brewer_f2	f	kitchen	honey	dark_moss	white	waxed,trim	side_swept	honey_blond	vesna	towel	earrings,ribbon	ladle, pail, mug, jar
+brewer	brewer_m1	m	kitchen	mustard	coffee	cream	waxed,trim	swept_back	black	man_1	towel	neckerchief	ladle, pail, mug, jar
+cook	cook_f1	f	kitchen	ice	scarlet	white	checks,flour	half_up	black	signe	spoons	earrings,ribbon	ladle, pan, knife, greens
+cook	cook_f2	f	kitchen	pale_ice	crimson	honey	checks,flour	short_bob	chestnut	ines	spoons	hoops,neckerchief	ladle, pan, knife, greens
+cook	cook_m1	m	kitchen	pale_sky	brick	white	checks,flour	tied_back	copper	man_2	spoons	neckerchief	ladle, pan, knife, greens
+firepit	firepit_f1	f	kitchen	terracotta	soot	honey	soot,trim	crown_braid	auburn	vesna	spoons	hoops,beads	torch, pan, knife, fish
+firepit	firepit_m1	m	kitchen	slate	soot	cream	soot,trim	tied_back	honey_blond	man_2	spoons	neckerchief	torch, pan, knife, fish
+firepit	firepit_m2	m	kitchen	crimson	coffee	honey	soot,trim	short	black	man_3	spoons	neckerchief	torch, pan, knife, fish
+alchemist	alchemist_f1	f	lab	bottle	plum	brass	waxed,embroidery,trim	curls	platinum	ines	vials	goggles,necklace	flask, vial, flask
+alchemist	alchemist_f2	f	lab	deep_bottle	navy	gold	waxed,embroidery,trim	half_up	dark_brown	lien	vials	hoops,choker	flask, vial, flask
+alchemist	alchemist_m1	m	lab	moss	coffee	brass	waxed,embroidery,trim	cropped	auburn	man_4	vials	goggles	flask, vial, flask
+chemist	chemist_f1	f	lab	jade	dark_denim	brass	faded,trim	side_braid	chestnut	amara	vials	goggles,studs	flask, flask
+chemist	chemist_f2	f	lab	teal	slate	white	faded,trim	crown_braid	copper	signe	vials	pencil,pearls	flask, flask
+chemist	chemist_m1	m	lab	deep_jade	black_denim	brass	faded,trim	swept_back	platinum	man_5	vials	goggles	flask, flask
+researcher	researcher_f1	f	lab	white	navy	gold	trim,ink	loose_bun	honey_blond	lien	quills	pearls,pencil	flask, vial, flask
+researcher	researcher_m1	m	lab	pale_ice	indigo	sky	trim,ink	swept_back	black	man_5	quills	pencil	flask, vial, flask
+researcher	researcher_m2	m	lab	cream	royal	gold	trim,ink	tied_back	chestnut	man_1	quills	pencil	flask, vial, flask
+artist	artist_f1	f	desk	sky	navy	scarlet	paint	low_braids	dark_brown	signe	brushes	hoops,flower	brush, palette, rag, palette
+artist	artist_f2	f	desk	white	indigo	honey	paint	side_braid	auburn	ines	brushes	bracelets,ribbon	brush, palette, rag, palette
+artist	artist_m1	m	desk	straw	plum	royal	paint	short	honey_blond	man_2	brushes	neckerchief	brush, palette, rag, palette
+clockmaker	clockmaker_f1	f	desk	petrol	chestnut	brass	wool,trim	loose_waves	copper	vesna	gears	necklace,studs	tweezers, gear, wrench, gear
+clockmaker	clockmaker_f2	f	desk	teal	navy	gold	wool,trim	loose_bun	platinum	amara	gears	pearls,pin	tweezers, gear, wrench, gear
+clockmaker	clockmaker_m1	m	desk	navy	coal	brass	wool,trim	cropped	dark_brown	man_3	gears	watch	tweezers, gear, wrench, gear
+jeweller	jeweller_f1	f	desk	plum	navy	gold	embroidery,trim	fishtail_braid	dark_brown	ines	loupe	earrings,necklace,bracelets,pin	gem, tweezers, ring
+jeweller	jeweller_m1	m	desk	violet	indigo	silver	embroidery,trim	cropped	auburn	man_3	loupe	watch,studs	gem, tweezers, ring
+jeweller	jeweller_m2	m	desk	berry	coal	gold	embroidery,trim	swept_back	honey_blond	man_4	loupe	watch,studs	gem, tweezers, ring
+printingpress	printingpress_f1	f	desk	slate	black_denim	scarlet	ink,stripes	side_swept	copper	amara	papers	pencil,studs	sheets, rag, sheets
+printingpress	printingpress_f2	f	desk	ash	coal	honey	ink,stripes	loose_waves	platinum	signe	papers	ribbon,silver_chain	sheets, rag, sheets
+printingpress	printingpress_m1	m	desk	steel	indigo	scarlet	ink,stripes	tied_back	dark_brown	man_5	papers	pencil	sheets, rag, sheets
+sanctifier	sanctifier_f1	f	desk	cream	crimson	gold	embroidery,trim	short_bob	black	lien	keys	choker,pearls	staff, book
+sanctifier	sanctifier_f2	f	desk	deep_white	wine	brass	embroidery,trim	fishtail_braid	chestnut	vesna	keys	necklace,pin	staff, book
+sanctifier	sanctifier_m1	m	desk	deep_straw	violet	gold	embroidery,trim	short	copper	man_1	keys	cord_pendant	staff, book
+scribe	scribe_f1	f	desk	indigo	ash	white	ink,trim	high_ponytail	auburn	signe	quills	pencil,pearls	quill, book, seal, scroll
+scribe	scribe_m1	m	desk	royal	khaki	honey	ink,trim	short	honey_blond	man_1	quills	watch	quill, book, seal, scroll
+scribe	scribe_m2	m	desk	deep_indigo	coffee	white	ink,trim	cropped	black	man_2	quills	watch	quill, book, seal, scroll
+tabulator	tabulator_f1	f	desk	olive	coffee	cream	checks	half_up	platinum	vesna	keys	pearls,pencil	book, quill, book
+tabulator	tabulator_f2	f	desk	khaki	dark_denim	rust	checks	short_bob	dark_brown	amara	keys	ribbon,studs	book, quill, book
+tabulator	tabulator_m1	m	desk	moss	slate	cream	checks	swept_back	auburn	man_3	keys	watch	book, quill, book
+tailor	tailor_f1	f	desk	rose	teal	honey	stripes,trim	crown_braid	chestnut	ines	scissors	tape,hoops	scissors, spool, needle, cloth
+tailor	tailor_f2	f	desk	lavender	petrol	white	stripes,trim	high_ponytail	copper	lien	scissors	tape,earrings,ribbon	scissors, spool, needle, cloth
+tailor	tailor_m1	m	desk	crimson	navy	honey	stripes,trim	tied_back	platinum	man_4	scissors	tape	scissors, spool, needle, cloth
+trader	trader_f1	f	desk	mustard	wine	gold	embroidery,trim	curls	honey_blond	amara	coins	hoops,necklace,bracelets	purse, coin, purse
+trader	trader_m1	m	desk	ochre	plum	teal	embroidery,trim	tied_back	black	man_4	coins	watch	purse, coin, purse
+trader	trader_m2	m	desk	pumpkin	coffee	gold	embroidery,trim	short	chestnut	man_5	coins	watch	purse, coin, purse
+writer	writer_f1	f	desk	brick	slate	cream	wool,ink	side_braid	chestnut	lien	quills	pencil,necklace	quill, book, mug, book
+writer	writer_f2	f	desk	terracotta	navy	honey	wool,ink	crown_braid	copper	vesna	quills	pearls,ribbon	quill, book, mug, book
+writer	writer_m1	m	desk	chestnut	olive	cream	wool,ink	cropped	platinum	man_1	quills	pencil	quill, book, mug, book
+fisherman	fisherman_f1	f	wild	petrol	khaki	scarlet	bands,salt	loose_bun	honey_blond	signe	hooks	hoops,cord_pendant	rod, fish, knife, fish
+fisherman	fisherman_f2	f	wild	navy	white	white	bands,salt	curls	black	ines	hooks	ribbon,wristband	rod, fish, knife, fish
+fisherman	fisherman_m1	m	wild	slate	denim	scarlet	bands,salt	swept_back	chestnut	man_2	hooks	neckerchief	rod, fish, knife, fish
+forester	forester_f1	f	wild	moss	chestnut	pumpkin	waxed,moss	low_braids	dark_brown	vesna	hammers	tattoo,studs	axe, shovel, sapling
+forester	forester_m1	m	wild	bottle	coffee	honey	waxed,moss	swept_back	auburn	man_2	hammers	tattoo	axe, shovel, sapling
+forester	forester_m2	m	wild	olive	khaki	pumpkin	waxed,moss	tied_back	honey_blond	man_3	hammers	tattoo	axe, shovel, sapling
+watergatherer	watergatherer_f1	f	wild	sky	coffee	white	faded,salt	loose_waves	copper	ines	rope	flower,studs	pail, pail, pail
+watergatherer	watergatherer_f2	f	wild	teal	denim	honey	faded,salt	loose_bun	platinum	lien	rope	hoops,bangle	pail, pail, pail
+watergatherer	watergatherer_m1	m	wild	ice	coffee	white	faded,salt	short	dark_brown	man_4	rope	cord_pendant	pail, pail, pail
+bowguard	bowguard_f1	f	guard	bottle	khaki	honey	worn_leather	fishtail_braid	black	amara	bolts	studs,ribbon	bow
+bowguard	bowguard_f2	f	guard	moss	coffee	white	worn_leather	low_braids	chestnut	signe	bolts	earrings,tattoo	bow
+bowguard	bowguard_m1	m	guard	olive	leather	honey	worn_leather	cropped	copper	man_5	bolts	tattoo	bow
+crossbowguard	crossbowguard_f1	f	guard	brick	coal	steel	worn_leather	side_swept	auburn	lien	bolts	silver_studs,choker	crossbow
+crossbowguard	crossbowguard_m1	m	guard	wine	khaki	honey	worn_leather	cropped	honey_blond	man_5	bolts	wristband	crossbow
+crossbowguard	crossbowguard_m2	m	guard	chestnut	slate	steel	worn_leather	swept_back	black	man_1	bolts	wristband	crossbow
+slingguard	slingguard_f1	f	guard	tan	olive	teal	worn_leather,dust	short_bob	platinum	signe	stones	cord_pendant,hoops	sling
+slingguard	slingguard_f2	f	guard	mustard	denim	scarlet	worn_leather,dust	fishtail_braid	dark_brown	ines	stones	beads,studs	sling
+slingguard	slingguard_m1	m	guard	sand	khaki	teal	worn_leather,dust	tied_back	auburn	man_2	stones	cord_pendant	sling
+poisonguard	poisonguard_f1	f	guard	plum	black_denim	jade	worn_leather,waxed	high_ponytail	auburn	vesna	vials	choker,silver_studs	flask
+poisonguard	poisonguard_f2	f	guard	violet	soot	honey	worn_leather,waxed	side_swept	honey_blond	amara	vials	tattoo,earrings	flask
+poisonguard	poisonguard_m1	m	guard	berry	coal	jade	worn_leather,waxed	short	black	man_3	vials	tattoo	flask
+musketguard	musketguard_f1	f	gunner	navy	khaki	scarlet	wool,trim	half_up	platinum	ines	horn	ribbon,studs	musket
+musketguard	musketguard_m1	m	gunner	indigo	stone	honey	wool,trim	short	dark_brown	man_3	horn	neckerchief	musket
+musketguard	musketguard_m2	m	gunner	royal	sand	scarlet	wool,trim	cropped	auburn	man_4	horn	neckerchief	musket
+rifleman	rifleman_f1	f	gunner	olive	slate	honey	waxed,dust	crown_braid	chestnut	amara	cartridges	studs,neckerchief	rifle
+rifleman	rifleman_f2	f	gunner	khaki	coffee	rust	waxed,dust	high_ponytail	copper	signe	cartridges	ribbon,silver_studs	rifle
+rifleman	rifleman_m1	m	gunner	moss	dark_denim	honey	waxed,dust	swept_back	platinum	man_5	cartridges	neckerchief	rifle
+gunner	gunner_f1	f	gunner	slate	olive	amber	faded,grease	curls	honey_blond	lien	cartridges	goggles,studs	machinegun
+gunner	gunner_f2	f	gunner	coal	khaki	scarlet	faded,grease	half_up	black	vesna	cartridges	tattoo,silver_studs	machinegun
+gunner	gunner_m1	m	gunner	steel	moss	amber	faded,grease	tied_back	chestnut	man_1	cartridges	goggles	machinegun
+handcannonguard	handcannonguard_f1	f	gunner	rust	black_denim	brass	worn_leather,scorch	side_braid	dark_brown	signe	horn	hoops,neckerchief	handcannon
+handcannonguard	handcannonguard_m1	m	gunner	brick	coal	honey	worn_leather,scorch	tied_back	auburn	man_1	horn	neckerchief	handcannon
+handcannonguard	handcannonguard_m2	m	gunner	wine	coffee	brass	worn_leather,scorch	short	honey_blond	man_2	horn	neckerchief	handcannon
+grenadelauncherguard	grenadelauncherguard_f1	f	gunner	mustard	bottle	coal	grease,dust	loose_bun	copper	vesna	cartridges	goggles,silver_studs	bomb
+grenadelauncherguard	grenadelauncherguard_f2	f	gunner	pale_ochre	dark_olive	scarlet	grease,dust	curls	platinum	amara	cartridges	wristband,studs	bomb
+grenadelauncherguard	grenadelauncherguard_m1	m	gunner	ochre	olive	coal	grease,dust	cropped	dark_brown	man_3	cartridges	goggles,tattoo	bomb

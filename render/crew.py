@@ -2,7 +2,6 @@
 
   CS_GAME=... HUMAN_ASSETS=... python crew.py [job ...]     all 76 jobs without names; needs render/an (anim.py). Writes render/people, checks everything and prints sizes.
   python crew.py --clips [job ...]                           only the clips and the checks
-  python crew.py --table                                     writes people.tsv
 
 mod/build.py uses the new people for every job that has all three of them and all its clips in render/people, the old ones for the rest.
 """
@@ -48,7 +47,7 @@ def clip_names(job, female):
 def girth(names):
     """The trunk that holds the clothes of all these people."""
     b = [json.load(open(f'{OUT}/{n}.json'))['body'] for n in names]; mid = np.mean([q['mid'] for q in b], 0); a = np.arange(len(b[0]['r'][0])) * 2 * np.pi / len(b[0]['r'][0])
-    return dict(levels=b[0]['levels'], mid=mid.tolist(), r=np.max([np.array(q['r']) + np.abs(np.array(q['mid']) - mid)[:, None] * np.abs(np.cos(a)) for q in b], 0).tolist())
+    return dict(levels=b[0]['levels'], mid=mid.tolist(), r=np.max([np.array(q['r']) + np.abs(np.array(q['mid']) - mid)[:, None] * np.abs(np.cos(a)) for q in b], 0).tolist(), arm=max(q['arm'] for q in b))
 
 
 def make_clip(a):
@@ -91,13 +90,11 @@ def poses(path):
     return out
 
 
-SAMPLES = np.array([(1, 0, 0), (0, 1, 0), (0, 0, 1), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.75, .25, 0), (.25, .75, 0), (0, .75, .25), (0, .25, .75), (.75, 0, .25), (.25, 0, .75), (1 / 3, 1 / 3, 1 / 3)])          # places on a triangle
-
-
-def gap(a, c):
-    c = c[(np.abs(c - a.mean(0)) < .25).all(1)] if len(c) > 400 else c          # far ends of long things do not matter
-    if not len(c): return 9.
-    return float(np.sqrt(((a[:, None] - c[None]) ** 2).sum(-1).min()))
+def gap(p, t):
+    """Smallest distance between points and triangles."""
+    a, u, v = t[:, 0], t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]; w = p[:, None] - a; uu, uv, vv = (u * u).sum(1), (u * v).sum(1), (v * v).sum(1); wu, wv = (w * u).sum(-1), (w * v).sum(-1); d = np.maximum(uu * vv - uv * uv, 1e-18); x, y = (vv * wu - uv * wv) / d, (uu * wv - uv * wu) / d; n = np.cross(u, v); flat = np.abs((w * n).sum(-1)) / np.maximum(np.linalg.norm(n, axis=1), 1e-12); best = np.where((x >= 0) & (y >= 0) & (x + y <= 1), flat, 9.).min()
+    for q, e in ((a, u), (a, v), (t[:, 1], t[:, 2] - t[:, 1])): f = p[:, None] - q; k = np.clip((f * e).sum(-1) / np.maximum((e * e).sum(1), 1e-12), 0, 1); best = min(best, np.linalg.norm(f - k[..., None] * e, axis=-1).min())
+    return float(best)
 
 
 def check(name, job, female):
@@ -109,7 +106,7 @@ def check(name, job, female):
         for clip, (names, R, P) in poses(f'{OUT}/an/{new}.glb').items():
             assert names == g['bones'], (name, new, 'bones differ'); n = R.shape[1]; put = lambda on, k: np.einsum('nij,nj->ni', R[joint[on], k], g['pos'][on]) + P[joint[on], k]
             feet = np.nonzero(np.isin(joint, (at['FootL'], at['FootR'])) & (g['pos'][:, 1] < -.90))[0]; hands = {s: np.nonzero(np.isin(joint, (at['Hand' + s], at[f'Hand{s}1'])))[0] for s in SIDE}; things_ = {q: g['idx'][(joint[g['idx']] == at[q]).all(1)] for q in human.ITEMS if (joint[g['idx']] == at[q]).all(1).any()}
-            faces = lambda t, k: np.einsum('ab,nbj->naj', SAMPLES, put(t.ravel(), k).reshape(-1, 3, 3)).reshape(-1, 3)
+            faces = lambda t, k: put(t.ravel(), k).reshape(-1, 3, 3)
             if clip == 'idle': start = put(feet, 0); out['feet'] = max(out['feet'], max(np.linalg.norm(put(feet, k) - start, axis=1).max() for k in range(0, n, 3)))
             if clip == 'bed': continue
             trunk = R[at['Torso']], P[at['Torso']]
@@ -117,7 +114,7 @@ def check(name, job, female):
                 for q, on in things_.items():
                     if q[-1] == 'L' and tool == 'bow': continue
                     if P[at[q], k][1] > -900 and np.linalg.norm(P[at[q], k] - P[at['Hand' + q[-1]], k] ) < 1e-3: out['hold'] = max(out['hold'], gap(put(hands[q[-1]], k), faces(on, k)))
-                if tool in things.TWO and not item and P[at['ItemAR'], k][1] > -900 and np.linalg.norm(P[at['ItemAR'], k] - P[at['HandR'], k]) < 1e-3 and (tool in things.GUNS or new.endswith('_w') and clip == 'idle') and (P[at['ItemAR'], max(0, k - 11):k + 12, 1] > -900).all() and np.linalg.norm(P[at['ItemAR'], max(0, k - 11):k + 12] - P[at['HandR'], max(0, k - 11):k + 12], axis=1).max() < 1e-3: out['second'] = max(out['second'], gap(put(hands['L'], k), faces(things_['ItemAR'], k)))
+                if tool in things.TWO and (not item or new.endswith('_w') and clip == 'idle') and P[at['ItemAR'], k][1] > -900 and np.linalg.norm(P[at['ItemAR'], k] - P[at['HandR'], k]) < 1e-3 and (tool in things.GUNS or new.endswith('_w') and clip == 'idle') and (P[at['ItemAR'], max(0, k - 11):k + 12, 1] > -900).all() and np.linalg.norm(P[at['ItemAR'], max(0, k - 11):k + 12] - P[at['HandR'], max(0, k - 11):k + 12], axis=1).max() < 1e-3: out['second'] = max(out['second'], gap(put(hands['L'], k), faces(things_['ItemAR'], k)))
                 arm = np.nonzero(np.isin(joint, [at[b + s] for s in SIDE for b in ('LowerArm', 'Twist1', 'Twist2')]))[0]; p = np.einsum('ji,nj->ni', trunk[0][k], put(arm, k) - trunk[1][k]); y = np.clip((p[:, 1] - levels[0]) / (levels[1] - levels[0]), 0, len(levels) - 1.001); i = y.astype(int); w = (np.arctan2(p[:, 2], p[:, 0] - mid[i]) % (2 * np.pi) * r.shape[1] / (2 * np.pi)).astype(int) % r.shape[1]; inside = (r[i, w] - np.hypot(p[:, 0] - mid[i], p[:, 2]))[(p[:, 1] > levels[0]) & (p[:, 1] < levels[-1])]
                 if len(inside): out['deep'] = max(out['deep'], float(inside.max()))
     return out
@@ -133,17 +130,7 @@ def report(jobs):
     print(f'{len(people)} people {a:.1f} MB, ragdolls {d:.1f} MB, {len(used)} clips {c:.1f} MB; at this rate all {len(human.JOBS)} jobs: {a * k:.0f}, {d * k:.0f} and {clips_:.0f} MB in {len(every)} clips')
 
 
-def table():
-    import things
-    colours = {v: k.lower() for k, v in vars(human).items() if k.isupper() and isinstance(v, tuple) and len(v) == 3 and all(isinstance(x, float) for x in v)}; word = lambda c: c if isinstance(c, str) else colours.get(c, 'own')
-    everybody = human.people(); lines = ['job\tappearance\tsex\toutfit\tmain colour\tsecond colour\thair style\thair colour\tface\tpieces\tthings in the hands']
-    for job, rows in human.JOBS.items():
-        for r in rows: lines.append('\t'.join((job, r['name'], r['sex'], r['kind'], word(r['main']), word(r['second']), r['style'], r['hair'], r['face'], ', '.join((p[0] if isinstance(p, tuple) else p).__name__ for p in everybody[r['name']]['wear'][:-3] if (p[0] if isinstance(p, tuple) else p) is not human.clothes_on), ', '.join(str(k) for _, tool, item, _ in things.kit(job) for k in (tool, item) if k))))
-    open(HERE + '/people.tsv', 'w', encoding='utf8', newline='\n').write('\n'.join(lines) + '\n')
-
-
 if __name__ == '__main__':
     began = time.monotonic(); only = [a for a in sys.argv[1:] if a[0] == '-']; jobs = [a for a in sys.argv[1:] if a[0] != '-'] or list(human.JOBS); assert set(jobs) <= set(human.JOBS), set(jobs) - set(human.JOBS); os.makedirs(OUT, exist_ok=True)
-    if '--table' in only: table(); sys.exit()
     if '--clips' not in only: models([r['name'] for j in jobs for r in human.JOBS[j]]); print(f'models {time.monotonic() - began:.0f} s', flush=True)
     clips(jobs); print(f'clips {time.monotonic() - began:.0f} s', flush=True); report(jobs); print(f'{time.monotonic() - began:.0f} s')

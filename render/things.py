@@ -18,7 +18,7 @@ from human import FPS, SIDE, from_to, part_turn, ramp, seat, unit
 STEEL, IRON, ASH, OAK, LEATHER, HORN = (.23, .245, .265), (.085, .082, .080), (.30, .165, .070), (.17, .080, .032), (.075, .034, .015), (.42, .33, .20)
 REST = np.array((0, -.14, .26))                                 # the wrist joint of the old bodies, right side
 # tools for two hands: how far from the right hand, towards the head of the tool, the left one takes it
-TWO = dict(pickaxe=-.21, axe=-.19, shovel=-.30, fork=-.30, hoe=-.32, musket=.26, rifle=.24, machinegun=.22, crossbow=.20, handcannon=.20)
+TWO = dict(rod=.17, pickaxe=-.21, axe=-.19, shovel=-.30, fork=-.30, hoe=-.32, musket=.26, rifle=.24, machinegun=.22, crossbow=.20, handcannon=.20)
 GROUND_REST = ('pickaxe', 'axe', 'shovel', 'fork', 'hoe')       # stand beside the worker while the hands do something else
 GUNS = ('musket', 'rifle', 'machinegun', 'crossbow', 'handcannon', 'pistol')
 SOIL = -.925
@@ -178,14 +178,16 @@ def hook(job, female, fit, work, cooldown=0.):
 
     def fix(clip, old, items):
         if clip == 'bed': return seat_
-        G, p = old['HandR']; p = p + old['Torso'][0] @ np.array((.045, 0, 0)) if tool in GUNS and not work else p.copy(); old['HandR'] = G, p; n = len(p); t = np.arange(n) / FPS; chest, cp = old['Torso']; left = cp + chest @ np.array((-.06, .10, -.42)); a = jobkit.ANGLES.get(tool, .55)          # a low elbow at the side
+        G, p = old['HandR']; p = p + old['Torso'][0] @ np.array((.045, 0, 0) if not work else (.030, 0, 0) if tool == 'handcannon' else (.02, -.09, 0)) if tool in (GUNS if not work else ('handcannon', 'fork')) else p.copy(); old['HandR'] = G, p; n = len(p); t = np.arange(n) / FPS; chest, cp = old['Torso']; left = cp + chest @ np.array((-.06, .10, -.42)); a = jobkit.ANGLES.get(tool, .55)          # a low elbow at the side
         axis, up = G @ np.array((math.cos(a), math.sin(a), 0)), G @ np.array((-math.sin(a), math.cos(a), 0)); palm = p + G @ np.array(human.PALM); shown = items['ItemAR'][1][:, 1] > -900
         if tool in GROUND_REST and not shown.all():              # the tool stands beside the worker, its head on the ground
             d = unit(np.array((-.16, -1., .10))); x = d; y = unit(np.array((1., 0, 0)) - x * x[0]); S = np.stack([x, y, np.cross(x, y)], 1); B = np.stack([(math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1.)], 1); H = S @ B.T; head = .345 if tool == 'pickaxe' else .30; spot = np.array((.16, SOIL, .50)) - x * head
             w = ramp(np.array([np.abs(np.nonzero(shown)[0] - i).min() if shown.any() else 99 for i in range(n)], float), 0, 7); W, wp = blend((G, palm), (H[None].repeat(n, 0), np.tile(spot, (n, 1))), w); OR = G.transpose(0, 2, 1) @ W; OP = np.einsum('nji,nj->ni', G, wp - p) - np.einsum('nij,j->ni', OR, np.array(human.PALM)); OR[shown], OP[shown] = np.eye(3), 0
             items['ItemAR'] = OR, OP
-        two = None
-        if tool in TWO and not item and (tool in GUNS or work and clip == 'idle'):
+        two = None; load = tool in TWO and item and work and clip == 'idle'
+        if load:                                                 # what the left hand carries waits on the ground while both hands work
+            have = items['ItemAL'][1][:, 1] > -900; GL, pl = old['HandL']; low = np.tile((.12, SOIL + workclips.depth(item) + .012, -.52), (n, 1)); OR = GL.transpose(0, 2, 1); OP = np.einsum('nji,nj->ni', GL, low - pl); OP[~have] = items['ItemAL'][1][~have]; OR[~have] = np.eye(3); OP[have & (tool == 'rod')] = 0, -5000, 0; items['ItemAL'] = OR, OP          # a fish is caught first
+        if tool in TWO and (not item or load) and (tool in GUNS or work and clip == 'idle'):
             free = old['HandL']; two = grasp(axis, left, palm + axis * TWO[tool], 'L', human.PALM); w = shown * ramp(np.array([np.abs(np.nonzero(~shown)[0] - i).min() if (~shown).any() else 99 for i in range(n)], float), 0, 9); old['HandL'] = blend(free, two, w)
         if work and clip == 'idle':
             for s in SIDE: q = old['Foot' + s][1]; old['Foot' + s] = np.eye(3)[None].repeat(n, 0), np.tile((q[0, 0], -.84, q[0, 2]), (n, 1))          # both soles stay flat on their spots

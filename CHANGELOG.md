@@ -8,6 +8,8 @@
 - **CBD oil:** a wounded colonist takes it from the stockpile and heals 40% of health.
 - **New hemp plants**, the game's own field hemp included: serrated leaves with veins, flowers with calyxes, pistils and resin, painted on a texture of their own with a normal map. New icons for hemp and hemp fibre.
 - Four researches (Hemp 1 to 4) after the game's Hemp, their own stockpile tab and one quest.
+- **Realistic people for all 76 jobs**, three appearances each: clothes, belts, jewellery and hair fit the job, the right tools are in their hands, and everyone has work animations of their own.
+- Friends on a slow line can join: the server waits up to 30 minutes for the download instead of 5.
 
 ## 1.15.0
 - **Four new professions** with their own outfits, tools and work animations: Baker, Brewer, Herbalist and Clockmaker. They come before the industrial age, in a research line called Crafts 1 to 5.

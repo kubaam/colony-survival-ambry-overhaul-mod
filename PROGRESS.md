@@ -1,6 +1,6 @@
 # Hemp 1.16.0: state and next step
 
-**All 76 jobs have realistic people since commit 8dd5403** (228 appearances, `render/crew.py`). Tested in the test copy only: Test 45, HempTest 35, HempLive 11, no crash. Not installed. Open: seven people with a forearm in the trunk, ragged clothes, pictures of every job in the game, joining over a slow connection.
+**All 76 jobs have realistic people since commit 8dd5403** (228 appearances, `render/crew.py`). Tested in the test copy only: Test 45, HempTest 35, HempLive 11, no crash. Not installed. Since then: no forearm deeper than 30 mm in any trunk, both hands on rod, fork and shovel, closed skirts, clean necklines, a plain sleeping pose, clothes of its own for every job (`render/people.tsv`), and shirts that stay under the vest when an arm goes up (`tucked` in `render/human.py`). Open: seen from behind, the upper edge of men's vests is jagged below the collar while they move. Every job is photographed at work with `test/Jobs.cs`. That build: living people 102.6 MB, clips 39.4 MB; Test 45, HempTest 35, HempLive 11, Live passed. HempLive's "hemp crafter works" can fail when the PC is busy and the server ticks slowly: the crafter needs 232 s, the test looks at 290 s; run it again.
 
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
 Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
@@ -53,7 +53,7 @@ Bushy plant with many leaves, mostly green. Long flowers along the upper third o
 - `test/photo.sh`, `test/Photo.cs`, `test/PhotoClient.cs`: pictures from a copy of the game. Only the first camera in `cams.txt` shows models. Never publish pictures of the owner's world.
 - Rebuilding the ignored `render/` folders from the installed mod: see the project memory; clips come from `render/anim.py`.
 
-## Realistic people, 2026-12-28 (not committed, installed only in the test copy)
+## Realistic people, 2026-12-28 (installed only in the test copy)
 - Done for hempfarmer, hempworker, chestmaker, coppersmith, bowguard and miner; every other job keeps its old people. One command makes the rest:
   `CS_GAME=<game> HUMAN_ASSETS=<MPFB data> python render/crew.py`, then `mod/build.py` (or `mod/make.sh`).
 - `render/human.py` builds a person, `render/things.py` holds what they carry and how real hands take it, `render/crew.py` runs production, clips and checks, `render/skeleton.json` holds the joints. Results go to `render/people/` (ignored).
@@ -62,4 +62,8 @@ Bushy plant with many leaves, mostly green. Long flowers along the upper third o
 - Names carry a sex by colonist id, so the four looks m1 m2 f1 f2 stay; where the second one of a sex is missing, ColonistVariants.cs shows the first.
 - Bodies for the ragdoll: `corpse` in human.py, 16 bones, a triangle over two bones written for both. Players keep the old model and share the clip `dead` with them.
 - `anim.planted` used to let feet sink 8 cm in deep squats, because it ignored that the knee sits in front of the leg; fixed for old and new people.
+- `test/Jobs.cs` photographs people at work, a dozen jobs per start of the game; `scene.txt` and `cams.txt` are described at its top.
+- `render/people.tsv` is the table the people are built from, one row each; edit it and run `crew.py <job>`. Columns: outfit (the cut), main, second and accent colour (names of `PAINT` in `render/outfits.py`, with pale_, deep_ or dark_ in front), material (weaves and stains), hair style, hair colour, face, belt (one of `BELTS`), extras (small personal things). Reading it checks that two jobs with the same cut never share a main colour and that no job has two women with the same hair style.
+- 64 bones are still the limit: since the clavicle got an in-between bone, the shoulder has three instead of four. Old models and new clips do not mix, so after a change in `joints` all people have to be built again.
+- Joining: a friend without the mod loads 289 MB (1.15.0: 244 MB). While they load, their game sends nothing, and the server drops everybody who is silent for `NetworkTimeoutSeconds` (30). PatientServer.cs holds that back for `Patience`. With 300 s a line of 6 Mbit/s was dropped after 330 s, with 1.15.0 too; with 1800 s it joined after 398 s. A client that closes is removed in the same second. Friends who come through the Steam relay instead of an address get at most 512 KiB/s (`NetworkSteam.SetupConfig`), about 9.5 minutes.
 - `test/Photo.cs`: `place`, `visit` (with `kill` or `shoot`) take pictures of several jobs in one run.
