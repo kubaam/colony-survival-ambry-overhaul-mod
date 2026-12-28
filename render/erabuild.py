@@ -16,6 +16,7 @@ BASE = os.environ['CS_GAME'] + '/gamedata/baseconfig/'
 STATIONS = {**STATIONS, 'hempworkshop': hempart.hempworkshop, 'growbox': hempart.growbox}
 LOOKS = {k: s[8] for k, s in STRAINS.items()}
 WILD = {'hempyoung': 1, 'hempwild': 3}                         # seedlings of every strain; the game's own field hemp in flower
+HEMPSOIL = 8                                                   # a mark of our own beside the game's 1 arable, 2 marsh, 4 heath: hemp grows in every biome, other crops keep their rules
 PAINTED = {'sideall': P + SHEET, 'customData': {'useNormalMap': True}}     # models that lie on the hemp sheet
 
 
@@ -116,15 +117,17 @@ def main():
     types[P + 'asphalt']['movementCost'] = types[P + 'cobbleroad']['movementCost'] = types[P + 'carpetred']['movementCost'] = -1
     types[P + 'ceilinglight']['customData'] = {'torches': {'merged': {'color': '#eef4ff', 'intensity': 6.0, 'range': 18, 'volume': 0.0}}}
     # Every strain is a field of its own: four stages (seedling, leafy bush, early flower, ripe) that grow by the hour, so a quick strain is ready earlier.
-    # All need plain arable ground, not a marsh. The plants come from hempreal.py; clients with the add-on swap in its detailed ones.
+    # They grow on the ground of every biome, sand and snow included. The plants come from hempreal.py; clients with the add-on swap in its detailed ones.
     field = {k: v for k, v in load('types.json')['hempstage2'].items() if k not in ('mesh', 'onRemoveType')} | {'sideall': P + 'hempreal', 'customData': {'useNormalMap': True}}; growables, areas = [], []
     for k, s in STRAINS.items():
         for n in '1234': types[P + k + n] = {**field, 'mesh': f'./meshes/{P}{k}{n}.ply', **({'onRemove': [{'type': P + k, 'amount': s[4]}, {'type': P + k, 'chance': s[5]}, {'type': 'hemp', 'chance': .5}]} if n == '4' else {'onRemoveAmount': 0})}
         if not s[5]: types[P + k + '4']['onRemove'].pop(1)
-        types[P + k + '1']['requiredFertilityBelow'] = 1; stages = [P + k + n for n in '1234']
+        types[P + k + '1']['requiredFertilityBelow'] = HEMPSOIL; stages = [P + k + n for n in '1234']
         growables.append({'identifier': P + k, 'patchType': 'simpleStages', 'growthType': 'Always', 'stages': [{'type': t, 'growthTime': s[3] / 3} for t in stages]})
-        areas.append({'identifier': f'{P}.{k}', 'npcType': 'pipliz.hempfarmer', 'patchType': 'simpleFarm', 'fertileRequirement': 1, 'shouldTurnArableIntoDirt': True, 'stages': stages})
-    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {'hempstage1': {'mesh': f'./meshes/{P}hempyoung.ply', **PAINTED}, 'hempstage2': {'mesh': f'./meshes/{P}hempwild.ply', **PAINTED}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
+        areas.append({'identifier': f'{P}.{k}', 'npcType': 'pipliz.hempfarmer', 'patchType': 'simpleFarm', 'fertileRequirement': HEMPSOIL, 'shouldTurnArableIntoDirt': True, 'stages': stages})
+    areas.append({**next(j for j in load('areajobs.json') if j['identifier'] == 'pipliz.hempfarmer'), 'fertileRequirement': HEMPSOIL})     # the game's own hemp wanted a marsh
+    soil = {k: {'blockFertility': v.get('blockFertility', 0) | HEMPSOIL} for k, v in load('types.json').items() if v.get('blockFertility') or k in ('sand', 'snow')}
+    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {**soil, 'hempstage1': {'requiredFertilityBelow': HEMPSOIL, 'mesh': f'./meshes/{P}hempyoung.ply', **PAINTED}, 'hempstage2': {'mesh': f'./meshes/{P}hempwild.ply', **PAINTED}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
     save('strains.json', [{'key': k, 'name': s[0], 'thc': s[1], 'cbd': s[2], 'hours': s[3], 'box': s[6], 'science': f'{P}.{s[7]}'} for k, s in STRAINS.items()])      # read by Hemp.cs
     blocks = []
 
@@ -198,7 +201,7 @@ def main():
         content = {f'{P}{n}': {'title': q[i], 'description': ('Průvodce průmyslovou érou, krok', 'Guide through the industrial age, step')[i] + f' {n + 1}/{len(QUESTS)}.', 'instructions': {str(j): t for j, t in enumerate(q[2 + i])}} for n, q in enumerate(QUESTS)}
         content.update({P + q[0]: {'title': q[1 + i], 'description': ('Domov a okolí: plní se nezávisle na průmyslové éře.', 'Home and surroundings: independent of the industrial age.')[i], 'instructions': {str(j): t for j, t in enumerate(q[3 + i])}} for q in HOME_QUESTS})
         save(f'words_{lang}.json', {'types': names, 'typeuses': uses, 'sentences': {'category': {TAB: ('Průmyslová éra', 'Industrial Age')[i], CRAFTTAB: ('Řemesla', 'Crafts')[i], HEMPTAB: ('Konopí', 'Hemp')[i]}, 'npcs': {'pipliz': {k: v[1 + i] for k, v in NPCS.items()}},
-             P: {k[0]: {'name': k[1 + i], 'description': k[3 + i]} for k in SCIENCE}, 'ambrystrain': {'menu': ('Odrůdy konopí', 'Hemp Strains')[i], 'menuhelp': ('Pole s vlastní odrůdou, procenty THC a dobou růstu.', 'Fields with their own strain, THC content and growing time.')[i],
+             P: {k[0]: {'name': k[1 + i], 'description': k[3 + i]} for k in SCIENCE}, 'ambrystrain': {'anyground': ('Roste v každém biomu, i na písku a sněhu', 'Grows in every biome, even on sand and snow')[i], 'menu': ('Odrůdy konopí', 'Hemp Strains')[i], 'menuhelp': ('Pole s vlastní odrůdou, procenty THC a dobou růstu.', 'Fields with their own strain, THC content and growing time.')[i],
                  **{k: f'{s[0]}\n{strength(s, i)}' for k, s in STRAINS.items()}, **{k + 'help': (f'{s[9]} THC {number(s[1], 0)} %, CBD {number(s[2], 0)} %. Zralé za {s[3]} hodin.', f'{s[10]} THC {number(s[1], 1)}%, CBD {number(s[2], 1)}%. Ripe in {s[3]} hours.')[i] for k, s in STRAINS.items()}}, 'ambryscreen': {k.replace('.', '_'): v[i] for k, v in SCREEN.items()}, 'popup': {'inventory': {'quests': {'content': content}}}}})
     print('models', sizes); print(len(types), 'types', len(blocks), 'rotatable', len(science), 'researches', sum(map(len, RECIPES.values())), 'recipes', len(sell), 'offers')
 

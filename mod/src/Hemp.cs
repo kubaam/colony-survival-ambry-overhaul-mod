@@ -29,6 +29,10 @@ namespace AmbryColonists
         private const string Farmer = "pipliz.hempfarmer";
         private const string Water = "potwater";
         private const string Coal = "coalore";
+        /// <summary>HEMPSOIL of render/erabuild.py: the mark on the ground of every biome, sand and snow included.</summary>
+        private const ItemTypes.EFertileState Soil = (ItemTypes.EFertileState)8;
+        private const string WildArea = "pipliz.hempfarmer";
+        private const string AnyGround = "ambrystrain.anyground";
         private const int WaterPerHarvest = 2;
         private const int CoalPerHarvest = 1;
         private const float Reach = 12f;
@@ -79,9 +83,11 @@ namespace AmbryColonists
             {
                 Strain s = strains[i];
                 string[] allowed = { "air", s.Item + "1", s.Item + "2", s.Item + "3", s.Item + "4" };
-                CommandToolManager.AreaDescriptions[s.Area] = AreaToolDescriptionSettings.NewStandard("ambrystrain." + s.Key, s.Area, Farmer, allowed, ItemTypes.EFertileState.Normal);
-                CommandToolManager.MenuTooltips[s.Area] = new ValueTuple<string, string>("ambrystrain." + s.Key + "help", "popup.tooljob.requiresarable");
+                CommandToolManager.AreaDescriptions[s.Area] = AreaToolDescriptionSettings.NewStandard("ambrystrain." + s.Key, s.Area, Farmer, allowed, Soil);
+                CommandToolManager.MenuTooltips[s.Area] = new ValueTuple<string, string>("ambrystrain." + s.Key + "help", AnyGround);
             }
+            CommandToolManager.AreaDescriptions[WildArea] = AreaToolDescriptionSettings.NewStandard("popup.tooljob.hempfarmer", WildArea, Farmer, new[] { "air", "hempstage1", "hempstage2" }, Soil);
+            CommandToolManager.MenuTooltips[WildArea] = new ValueTuple<string, string>("popup.tooljob.hempfarmer", AnyGround);
             CommandToolManager.MenuTooltips[MenuKey] = new ValueTuple<string, string>("ambrystrain.menuhelp", null);
         }
 
