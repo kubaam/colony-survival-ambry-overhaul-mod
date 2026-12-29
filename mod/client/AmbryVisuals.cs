@@ -39,6 +39,7 @@ namespace AmbryVisuals
         private readonly Foley foley = new Foley();
         private readonly HempLook hemp = new HempLook();
         private bool hempBroken;
+        private bool treesReported;
         private bool groundReported, standingBroken;
         private readonly SmoothPeople people = new SmoothPeople();
         private readonly Footing footing = new Footing();
@@ -123,7 +124,7 @@ namespace AmbryVisuals
                     {
                         grassReports++;
                         nextGrassReport = Time.time + 20f;
-                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", " + SmoothGround.State + ", " + footing.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", " + Trees.State + ", " + SmoothGround.State + ", " + footing.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
                     }
                 }
                 else
@@ -145,6 +146,12 @@ namespace AmbryVisuals
         /// <summary>The ground repairs itself after a failure; here it is only written down.</summary>
         private void ShowGround()
         {
+            Trees.Update();                                                                  // first: the ground is smoothed after the faces of trees are out
+            if (Trees.Broken && !treesReported)
+            {
+                treesReported = true;
+                Report("trees off: " + Trees.Error);
+            }
             SmoothGround.Update();
             if (SmoothGround.Broken && !groundReported)
             {

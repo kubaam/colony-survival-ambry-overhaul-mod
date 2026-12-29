@@ -741,6 +741,7 @@ namespace AmbryVisuals
             {
                 for (int x = 0; x < S; x++) for (int y = Math.Max(0, slice - at.y + Pad); y < S; y++) for (int z = 0; z < S; z++) kind[(x * S + y) * S + z] = Air;
             }
+            Trees.Soften(types, kind, Air, Built, Unknown, at);
         }
 
         private static void Fill(ushort[] types, byte[] kind, int cx, int cy, int cz, int from, int to, ushort type, byte value)
