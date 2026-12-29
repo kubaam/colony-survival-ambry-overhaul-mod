@@ -1,0 +1,117 @@
+[
+ {
+  "identifier": "ambrynorthernlights",
+  "patchType": "simpleStages",
+  "growthType": "Always",
+  "stages": [
+   {
+    "type": "ambrynorthernlights1",
+    "growthTime": 6.666666666666667
+   },
+   {
+    "type": "ambrynorthernlights2",
+    "growthTime": 6.666666666666667
+   },
+   {
+    "type": "ambrynorthernlights3",
+    "growthTime": 6.666666666666667
+   },
+   {
+    "type": "ambrynorthernlights4",
+    "growthTime": 6.666666666666667
+   }
+  ]
+ },
+ {
+  "identifier": "ambrywhitewidow",
+  "patchType": "simpleStages",
+  "growthType": "Always",
+  "stages": [
+   {
+    "type": "ambrywhitewidow1",
+    "growthTime": 10.0
+   },
+   {
+    "type": "ambrywhitewidow2",
+    "growthTime": 10.0
+   },
+   {
+    "type": "ambrywhitewidow3",
+    "growthTime": 10.0
+   },
+   {
+    "type": "ambrywhitewidow4",
+    "growthTime": 10.0
+   }
+  ]
+ },
+ {
+  "identifier": "ambrycharlottesweb",
+  "patchType": "simpleStages",
+  "growthType": "Always",
+  "stages": [
+   {
+    "type": "ambrycharlottesweb1",
+    "growthTime": 8.0
+   },
+   {
+    "type": "ambrycharlottesweb2",
+    "growthTime": 8.0
+   },
+   {
+    "type": "ambrycharlottesweb3",
+    "growthTime": 8.0
+   },
+   {
+    "type": "ambrycharlottesweb4",
+    "growthTime": 8.0
+   }
+  ]
+ },
+ {
+  "identifier": "ambryamnesiahaze",
+  "patchType": "simpleStages",
+  "growthType": "Always",
+  "stages": [
+   {
+    "type": "ambryamnesiahaze1",
+    "growthTime": 16.0
+   },
+   {
+    "type": "ambryamnesiahaze2",
+    "growthTime": 16.0
+   },
+   {
+    "type": "ambryamnesiahaze3",
+    "growthTime": 16.0
+   },
+   {
+    "type": "ambryamnesiahaze4",
+    "growthTime": 16.0
+   }
+  ]
+ },
+ {
+  "identifier": "ambrygorillaglue",
+  "patchType": "simpleStages",
+  "growthType": "Always",
+  "stages": [
+   {
+    "type": "ambrygorillaglue1",
+    "growthTime": 14.666666666666666
+   },
+   {
+    "type": "ambrygorillaglue2",
+    "growthTime": 14.666666666666666
+   },
+   {
+    "type": "ambrygorillaglue3",
+    "growthTime": 14.666666666666666
+   },
+   {
+    "type": "ambrygorillaglue4",
+    "growthTime": 14.666666666666666
+   }
+  ]
+ }
+]

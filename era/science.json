@@ -1,0 +1,728 @@
+[
+ {
+  "key": "ambry.steam",
+  "icon": "./icons/ambrysteamengine.png",
+  "colonyPointRequirement": 12000,
+  "itemRequirements": [
+   {
+    "type": "bookofknowledge",
+    "amount": 60
+   },
+   {
+    "type": "chestresource",
+    "amount": 30
+   },
+   {
+    "type": "steelparts",
+    "amount": 20
+   },
+   {
+    "type": "metalgear",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "pipliz.lathe"
+  ],
+  "sortWeight": 50000000,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.machinist",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.concrete",
+  "icon": "./icons/ambryconcrete.png",
+  "colonyPointRequirement": 15000,
+  "itemRequirements": [
+   {
+    "type": "bookofknowledge",
+    "amount": 80
+   },
+   {
+    "type": "chestresource",
+    "amount": 40
+   },
+   {
+    "type": "ambrysteamengine",
+    "amount": 5
+   }
+  ],
+  "dependencies": [
+   "ambry.steam"
+  ],
+  "sortWeight": 50000010,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.concreteworker",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.electricity",
+  "icon": "./icons/ambrylightbulb.png",
+  "colonyPointRequirement": 20000,
+  "itemRequirements": [
+   {
+    "type": "bookofknowledge",
+    "amount": 100
+   },
+   {
+    "type": "chestresource",
+    "amount": 50
+   },
+   {
+    "type": "ambrysteamengine",
+    "amount": 10
+   },
+   {
+    "type": "ambrycement",
+    "amount": 100
+   }
+  ],
+  "dependencies": [
+   "ambry.concrete"
+  ],
+  "sortWeight": 50000020,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.electrician",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.chemistry",
+  "icon": "./icons/ambryplastic.png",
+  "colonyPointRequirement": 25000,
+  "itemRequirements": [
+   {
+    "type": "bookofknowledge",
+    "amount": 120
+   },
+   {
+    "type": "chestresource",
+    "amount": 60
+   },
+   {
+    "type": "ambryelectricmotor",
+    "amount": 10
+   },
+   {
+    "type": "ambrylightbulb",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "ambry.electricity"
+  ],
+  "sortWeight": 50000030,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.chemist",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.modernarms",
+  "icon": "./icons/ambryrifle.png",
+  "colonyPointRequirement": 30000,
+  "itemRequirements": [
+   {
+    "type": "bookofknowledge",
+    "amount": 140
+   },
+   {
+    "type": "chestresource",
+    "amount": 70
+   },
+   {
+    "type": "ambrysteelpipe",
+    "amount": 50
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 50
+   }
+  ],
+  "dependencies": [
+   "ambry.chemistry",
+   "pipliz.musket"
+  ],
+  "sortWeight": 50000040,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.armourer",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.machineguns",
+  "icon": "./icons/ambrymachinegun.png",
+  "colonyPointRequirement": 40000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 90
+   },
+   {
+    "type": "chestluxury",
+    "amount": 20
+   },
+   {
+    "type": "ambryrifle",
+    "amount": 10
+   },
+   {
+    "type": "ambryrifleammo",
+    "amount": 500
+   }
+  ],
+  "dependencies": [
+   "ambry.modernarms"
+  ],
+  "sortWeight": 50000050
+ },
+ {
+  "key": "ambry.powertools",
+  "icon": "./icons/ambrypowertools.png",
+  "colonyPointRequirement": 45000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 100
+   },
+   {
+    "type": "chestluxury",
+    "amount": 30
+   },
+   {
+    "type": "ambryelectricmotor",
+    "amount": 50
+   },
+   {
+    "type": "ambrybattery",
+    "amount": 50
+   }
+  ],
+  "dependencies": [
+   "ambry.chemistry"
+  ],
+  "sortWeight": 50000060
+ },
+ {
+  "key": "ambry.appliances",
+  "icon": "./icons/ambryradio.png",
+  "colonyPointRequirement": 50000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 120
+   },
+   {
+    "type": "chestluxury",
+    "amount": 40
+   },
+   {
+    "type": "ambrylightbulb",
+    "amount": 100
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 200
+   }
+  ],
+  "dependencies": [
+   "ambry.powertools"
+  ],
+  "sortWeight": 50000070
+ },
+ {
+  "key": "ambry.fair1",
+  "icon": "./icons/ambrytelevision.png",
+  "colonyPointRequirement": 75000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 150
+   },
+   {
+    "type": "chestluxury",
+    "amount": 50
+   },
+   {
+    "type": "ambryradio",
+    "amount": 20
+   },
+   {
+    "type": "ambrytelevision",
+    "amount": 10
+   }
+  ],
+  "dependencies": [
+   "ambry.appliances"
+  ],
+  "sortWeight": 50000080
+ },
+ {
+  "key": "ambry.fair2",
+  "icon": "./icons/ambrytelevision.png",
+  "colonyPointRequirement": 100000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 300
+   },
+   {
+    "type": "chestluxury",
+    "amount": 100
+   },
+   {
+    "type": "ambryradio",
+    "amount": 40
+   },
+   {
+    "type": "ambrytelevision",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "ambry.fair1"
+  ],
+  "sortWeight": 50000090
+ },
+ {
+  "key": "ambry.fair3",
+  "icon": "./icons/ambrytelevision.png",
+  "colonyPointRequirement": 125000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 450
+   },
+   {
+    "type": "chestluxury",
+    "amount": 150
+   },
+   {
+    "type": "ambryradio",
+    "amount": 60
+   },
+   {
+    "type": "ambrytelevision",
+    "amount": 30
+   }
+  ],
+  "dependencies": [
+   "ambry.fair2"
+  ],
+  "sortWeight": 50000100
+ },
+ {
+  "key": "ambry.fair4",
+  "icon": "./icons/ambrytelevision.png",
+  "colonyPointRequirement": 150000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 600
+   },
+   {
+    "type": "chestluxury",
+    "amount": 200
+   },
+   {
+    "type": "ambryradio",
+    "amount": 80
+   },
+   {
+    "type": "ambrytelevision",
+    "amount": 40
+   }
+  ],
+  "dependencies": [
+   "ambry.fair3"
+  ],
+  "sortWeight": 50000110
+ },
+ {
+  "key": "ambry.fair5",
+  "icon": "./icons/ambrytelevision.png",
+  "colonyPointRequirement": 175000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 750
+   },
+   {
+    "type": "chestluxury",
+    "amount": 250
+   },
+   {
+    "type": "ambryradio",
+    "amount": 100
+   },
+   {
+    "type": "ambrytelevision",
+    "amount": 50
+   }
+  ],
+  "dependencies": [
+   "ambry.fair4"
+  ],
+  "sortWeight": 50000120
+ },
+ {
+  "key": "ambry.baking",
+  "icon": "./icons/ambryfruitcake.png",
+  "colonyPointRequirement": 500,
+  "itemRequirements": [
+   {
+    "type": "bread",
+    "amount": 15
+   },
+   {
+    "type": "barley",
+    "amount": 60
+   }
+  ],
+  "dependencies": [
+   "pipliz.bread",
+   "pipliz.chickenmeal"
+  ],
+  "sortWeight": 50000130,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.baker",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.brewing",
+  "icon": "./icons/ambrybarleybeer.png",
+  "colonyPointRequirement": 1000,
+  "itemRequirements": [
+   {
+    "type": "barley",
+    "amount": 150
+   },
+   {
+    "type": "potempty",
+    "amount": 15
+   },
+   {
+    "type": "copperingot",
+    "amount": 30
+   }
+  ],
+  "dependencies": [
+   "ambry.baking"
+  ],
+  "sortWeight": 50000140,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.brewer",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.herbalism",
+  "icon": "./icons/ambryhealingsalve.png",
+  "colonyPointRequirement": 2500,
+  "itemRequirements": [
+   {
+    "type": "alkanet",
+    "amount": 25
+   },
+   {
+    "type": "hollyhock",
+    "amount": 25
+   },
+   {
+    "type": "linen",
+    "amount": 15
+   }
+  ],
+  "dependencies": [
+   "ambry.brewing",
+   "pipliz.dyeing"
+  ],
+  "sortWeight": 50000150,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.herbalist",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.clockmaking",
+  "icon": "./icons/ambryclockwork.png",
+  "colonyPointRequirement": 5000,
+  "itemRequirements": [
+   {
+    "type": "brassparts",
+    "amount": 30
+   },
+   {
+    "type": "glasspiece",
+    "amount": 15
+   },
+   {
+    "type": "goldingot",
+    "amount": 10
+   }
+  ],
+  "dependencies": [
+   "ambry.herbalism",
+   "pipliz.brass",
+   "pipliz.glassblower",
+   "pipliz.crossbow"
+  ],
+  "sortWeight": 50000160,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.clockmaker",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.tesla",
+  "icon": "./icons/ambryteslacoil.png",
+  "colonyPointRequirement": 30000,
+  "itemRequirements": [
+   {
+    "type": "chestresource",
+    "amount": 60
+   },
+   {
+    "type": "ambrybattery",
+    "amount": 30
+   },
+   {
+    "type": "ambrycopperwire",
+    "amount": 150
+   },
+   {
+    "type": "ambryclockwork",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "ambry.clockmaking",
+   "ambry.chemistry"
+  ],
+  "sortWeight": 50000170
+ },
+ {
+  "key": "ambry.tech_drill",
+  "icon": "./icons/ambryweaponrack.png",
+  "colonyPointRequirement": 250,
+  "itemRequirements": [
+   {
+    "type": "copperarrow",
+    "amount": 200
+   },
+   {
+    "type": "bow",
+    "amount": 5
+   }
+  ],
+  "dependencies": [
+   "pipliz.archery"
+  ],
+  "sortWeight": 50000180
+ },
+ {
+  "key": "ambry.tech_thrift",
+  "icon": "./icons/ambrytoolcart.png",
+  "colonyPointRequirement": 500,
+  "itemRequirements": [
+   {
+    "type": "coppertools",
+    "amount": 5
+   },
+   {
+    "type": "planks",
+    "amount": 300
+   }
+  ],
+  "dependencies": [
+   "pipliz.anvil"
+  ],
+  "sortWeight": 50000190
+ },
+ {
+  "key": "ambry.tech_rotation",
+  "icon": "./icons/ambryscarecrow.png",
+  "colonyPointRequirement": 800,
+  "itemRequirements": [
+   {
+    "type": "wheat",
+    "amount": 300
+   },
+   {
+    "type": "barley",
+    "amount": 100
+   },
+   {
+    "type": "cabbage",
+    "amount": 100
+   }
+  ],
+  "dependencies": [
+   "ambry.baking"
+  ],
+  "sortWeight": 50000200
+ },
+ {
+  "key": "ambry.tech_medicine",
+  "icon": "./icons/ambryinfirmary.png",
+  "colonyPointRequirement": 4000,
+  "itemRequirements": [
+   {
+    "type": "ambryhealingsalve",
+    "amount": 25
+   },
+   {
+    "type": "linen",
+    "amount": 25
+   }
+  ],
+  "dependencies": [
+   "ambry.herbalism"
+  ],
+  "sortWeight": 50000210
+ },
+ {
+  "key": "ambry.tech_volley",
+  "icon": "./icons/ambryballista.png",
+  "colonyPointRequirement": 8000,
+  "itemRequirements": [
+   {
+    "type": "crossbowbolt",
+    "amount": 300
+   },
+   {
+    "type": "ambryclockwork",
+    "amount": 10
+   }
+  ],
+  "dependencies": [
+   "ambry.clockmaking",
+   "ambry.tech_drill"
+  ],
+  "sortWeight": 50000220
+ },
+ {
+  "key": "ambry.tech_guild",
+  "icon": "./icons/ambrymarketstall.png",
+  "colonyPointRequirement": 1500,
+  "itemRequirements": [
+   {
+    "type": "ambrybarleybeer",
+    "amount": 40
+   },
+   {
+    "type": "earthenware",
+    "amount": 5
+   }
+  ],
+  "dependencies": [
+   "ambry.brewing",
+   "ambry.tech_thrift"
+  ],
+  "sortWeight": 50000230
+ },
+ {
+  "key": "ambry.hempstrains",
+  "icon": "./icons/ambrywhitewidow.png",
+  "colonyPointRequirement": 100,
+  "itemRequirements": [
+   {
+    "type": "hemp",
+    "amount": 30
+   }
+  ],
+  "dependencies": [
+   "pipliz.hemp"
+  ],
+  "sortWeight": 50000240,
+  "unlocksClientHints": [
+   {
+    "data": "pipliz.hempworker",
+    "type": "NPCType"
+   }
+  ]
+ },
+ {
+  "key": "ambry.hempgrow",
+  "icon": "./icons/ambrygrowbox.png",
+  "colonyPointRequirement": 800,
+  "itemRequirements": [
+   {
+    "type": "ambrynorthernlights",
+    "amount": 40
+   },
+   {
+    "type": "copperingot",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "ambry.hempstrains"
+  ],
+  "sortWeight": 50000250
+ },
+ {
+  "key": "ambry.hemprosin",
+  "icon": "./icons/ambryrosinwhitewidow.png",
+  "colonyPointRequirement": 1500,
+  "itemRequirements": [
+   {
+    "type": "ambrywhitewidow",
+    "amount": 60
+   },
+   {
+    "type": "ambryjoint",
+    "amount": 20
+   }
+  ],
+  "dependencies": [
+   "ambry.hempstrains"
+  ],
+  "sortWeight": 50000260
+ },
+ {
+  "key": "ambry.hempbreeding",
+  "icon": "./icons/ambrygorillaglue.png",
+  "colonyPointRequirement": 3000,
+  "itemRequirements": [
+   {
+    "type": "ambrynorthernlights",
+    "amount": 80
+   },
+   {
+    "type": "ambrywhitewidow",
+    "amount": 80
+   },
+   {
+    "type": "ambryrosinwhitewidow",
+    "amount": 10
+   }
+  ],
+  "dependencies": [
+   "ambry.hempgrow",
+   "ambry.hemprosin"
+  ],
+  "sortWeight": 50000270
+ }
+]

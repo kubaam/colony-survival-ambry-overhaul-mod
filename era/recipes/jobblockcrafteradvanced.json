@@ -1,0 +1,184 @@
+[
+ {
+  "name": "ambry.jobblockcrafteradvanced.wonderclock",
+  "cooldown": 1800.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "steelingot",
+    "amount": 100
+   },
+   {
+    "type": "brassparts",
+    "amount": 40
+   },
+   {
+    "type": "goldingot",
+    "amount": 60
+   },
+   {
+    "type": "glasspiece",
+    "amount": 30
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrywonderclock",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.chestresource",
+  "sortWeight": 5000370
+ },
+ {
+  "name": "ambry.jobblockcrafteradvanced.machineshop",
+  "cooldown": 600.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "steelparts",
+    "amount": 8
+   },
+   {
+    "type": "metalgear",
+    "amount": 8
+   },
+   {
+    "type": "brassparts",
+    "amount": 6
+   },
+   {
+    "type": "planks",
+    "amount": 20
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymachineshop",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.steam",
+  "sortWeight": 5000380
+ },
+ {
+  "name": "ambry.jobblockcrafteradvanced.concretemixer",
+  "cooldown": 600.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "ambrysteamengine",
+    "amount": 1
+   },
+   {
+    "type": "steelparts",
+    "amount": 6
+   },
+   {
+    "type": "planks",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryconcretemixer",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000390
+ },
+ {
+  "name": "ambry.jobblockcrafteradvanced.electricshop",
+  "cooldown": 600.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "ambrysteamengine",
+    "amount": 2
+   },
+   {
+    "type": "brassparts",
+    "amount": 8
+   },
+   {
+    "type": "copperingot",
+    "amount": 20
+   },
+   {
+    "type": "planks",
+    "amount": 20
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryelectricshop",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.electricity",
+  "sortWeight": 5000400
+ },
+ {
+  "name": "ambry.jobblockcrafteradvanced.chemlab",
+  "cooldown": 600.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "ambrytileswhite",
+    "amount": 20
+   },
+   {
+    "type": "glasspiece",
+    "amount": 30
+   },
+   {
+    "type": "ambrysteelpipe",
+    "amount": 10
+   },
+   {
+    "type": "vialempty",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrychemlab",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.chemistry",
+  "sortWeight": 5000410
+ },
+ {
+  "name": "ambry.jobblockcrafteradvanced.armoury",
+  "cooldown": 600.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "ambrysteamengine",
+    "amount": 1
+   },
+   {
+    "type": "ambrysteelplate",
+    "amount": 10
+   },
+   {
+    "type": "ambryelectricmotor",
+    "amount": 2
+   },
+   {
+    "type": "steelparts",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryarmoury",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.modernarms",
+  "sortWeight": 5000420
+ }
+]

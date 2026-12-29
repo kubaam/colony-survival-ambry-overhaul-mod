@@ -1,0 +1,83 @@
+[
+ {
+  "name": "ambry.baker.barleybread",
+  "cooldown": 45.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "barley",
+    "amount": 4
+   },
+   {
+    "type": "potflour",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybarleybread",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "ambry.baking",
+  "sortWeight": 5000430
+ },
+ {
+  "name": "ambry.baker.sandwich",
+  "cooldown": 50.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "bread",
+    "amount": 2
+   },
+   {
+    "type": "cookedmeat",
+    "amount": 2
+   },
+   {
+    "type": "cabbage",
+    "amount": 4
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysandwich",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.baking",
+  "sortWeight": 5000440
+ },
+ {
+  "name": "ambry.baker.fruitcake",
+  "cooldown": 80.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "berry",
+    "amount": 10
+   },
+   {
+    "type": "potflour",
+    "amount": 2
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryfruitcake",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "ambry.baking",
+  "sortWeight": 5000450
+ }
+]

@@ -1,0 +1,120 @@
+[
+ {
+  "name": "ambry.woodcutter.timberframe",
+  "cooldown": 50.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 3
+   },
+   {
+    "type": "clay",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytimberframe",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000110
+ },
+ {
+  "name": "ambry.woodcutter.signpost",
+  "cooldown": 50.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 3
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysignpost",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000120
+ },
+ {
+  "name": "ambry.woodcutter.herringbone",
+  "cooldown": 50.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 4
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryherringbone",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000130
+ },
+ {
+  "name": "ambry.woodcutter.woodpile",
+  "cooldown": 40.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "firewood",
+    "amount": 6
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrywoodpile",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000140
+ },
+ {
+  "name": "ambry.woodcutter.gardenbench",
+  "cooldown": 60.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 4
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrygardenbench",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000150
+ },
+ {
+  "name": "ambry.woodcutter.barrel",
+  "cooldown": 60.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybarrel",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.furnace",
+  "sortWeight": 5000160
+ }
+]

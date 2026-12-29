@@ -1,0 +1,1734 @@
+[
+ {
+  "typeName": "ambrybakehouse",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrybakehouse.png",
+   "mesh": "./meshes/ambrybakehouse.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.baker",
+     "onCraftedAudio": "ambryrustle",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambrycrafts",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.62,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrybrewery",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrybrewery.png",
+   "mesh": "./meshes/ambrybrewery.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.brewer",
+     "onCraftedAudio": "ambrypour",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambrycrafts",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.8,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryherbalisttable",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryherbalisttable.png",
+   "mesh": "./meshes/ambryherbalisttable.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.herbalist",
+     "onCraftedAudio": "ambrypour",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambrycrafts",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.72,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryclockbench",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryclockbench.png",
+   "mesh": "./meshes/ambryclockbench.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.clockmaker",
+     "onCraftedAudio": "ambryratchet",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambrycrafts",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.74,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryhempworkshop",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryhempworkshop.png",
+   "mesh": "./meshes/ambryhempworkshop.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "ambryhempstation",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "customData": {
+    "useNormalMap": true
+   },
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.hempworker",
+     "onCraftedAudio": "ambryrustle",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryhemp",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.501,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      1.44,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrymachineshop",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrymachineshop.png",
+   "mesh": "./meshes/ambrymachineshop.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.machinist",
+     "onCraftedAudio": "ambrysteam",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      1.08,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryconcretemixer",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryconcretemixer.png",
+   "mesh": "./meshes/ambryconcretemixer.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.concreteworker",
+     "onCraftedAudio": "ambrymixer",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.75,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryelectricshop",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryelectricshop.png",
+   "mesh": "./meshes/ambryelectricshop.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.electrician",
+     "onCraftedAudio": "ambryelectric",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.82,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrychemlab",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrychemlab.png",
+   "mesh": "./meshes/ambrychemlab.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.chemist",
+     "onCraftedAudio": "ambrybubbling",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.83,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryarmoury",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryarmoury.png",
+   "mesh": "./meshes/ambryarmoury.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "craftingblock",
+     "npcType": "pipliz.armourer",
+     "onCraftedAudio": "gunsmith",
+     "timeBetweenHauls": 40
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "job"
+   ],
+   "lightingTransparency": 150,
+   "pathingImpact": "AsUntouchableSolid",
+   "colliders": [
+    {
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "max": [
+      0.5,
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "min": [
+      -0.25,
+      0.081,
+      -0.48
+     ],
+     "max": [
+      0.25,
+      0.91,
+      0.48
+     ],
+     "impactsBlockPlacement": true
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryradio",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryradio.png",
+   "mesh": "./meshes/ambryradio.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "ambryera",
+    "decorative"
+   ],
+   "lightingTransparency": 180,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.16,
+      -0.5,
+      -0.42
+     ],
+     "max": [
+      0.16,
+      -0.06,
+      0.42
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryfridge",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryfridge.png",
+   "mesh": "./meshes/ambryfridge.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "ambryera",
+    "decorative"
+   ],
+   "lightingTransparency": 180,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.38,
+      -0.5,
+      -0.42
+     ],
+     "max": [
+      0.38,
+      0.49,
+      0.42
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrytelevision",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrytelevision.png",
+   "mesh": "./meshes/ambrytelevision.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "ambryera",
+    "decorative"
+   ],
+   "lightingTransparency": 180,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.25,
+      -0.5,
+      -0.42
+     ],
+     "max": [
+      0.25,
+      0.36,
+      0.42
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrygardenbench",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrygardenbench.png",
+   "mesh": "./meshes/ambrygardenbench.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.26,
+      -0.5,
+      -0.48
+     ],
+     "max": [
+      0.26,
+      0.12,
+      0.48
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryflowerpot",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryflowerpot.png",
+   "mesh": "./meshes/ambryflowerpot.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.22,
+      -0.5,
+      -0.22
+     ],
+     "max": [
+      0.22,
+      0.2,
+      0.22
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrybarrel",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrybarrel.png",
+   "mesh": "./meshes/ambrybarrel.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.3,
+      -0.5,
+      -0.3
+     ],
+     "max": [
+      0.3,
+      0.26,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrysignpost",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrysignpost.png",
+   "mesh": "./meshes/ambrysignpost.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.1,
+      -0.5,
+      -0.1
+     ],
+     "max": [
+      0.1,
+      0.5,
+      0.1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryautocrossbow",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryautocrossbow.png",
+   "mesh": "./meshes/ambryautocrossbow.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.34,
+      -0.5,
+      -0.34
+     ],
+     "max": [
+      0.34,
+      0.3,
+      0.34
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryinfirmary",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryinfirmary.png",
+   "mesh": "./meshes/ambryinfirmary.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.32,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.32,
+      0.5,
+      0.46
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryweaponrack",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryweaponrack.png",
+   "mesh": "./meshes/ambryweaponrack.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.18,
+      -0.5,
+      -0.44
+     ],
+     "max": [
+      0.18,
+      0.5,
+      0.44
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrytoolcart",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrytoolcart.png",
+   "mesh": "./meshes/ambrytoolcart.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.28,
+      -0.5,
+      -0.44
+     ],
+     "max": [
+      0.28,
+      0.3,
+      0.44
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrytravelstone",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrytravelstone.png",
+   "mesh": "./meshes/ambrytravelstone.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.3,
+      -0.5,
+      -0.3
+     ],
+     "max": [
+      0.3,
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrywoodpile",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrywoodpile.png",
+   "mesh": "./meshes/ambrywoodpile.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.3,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.3,
+      0.2,
+      0.46
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryscarecrow",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryscarecrow.png",
+   "mesh": "./meshes/ambryscarecrow.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.14,
+      -0.5,
+      -0.3
+     ],
+     "max": [
+      0.14,
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrymarketstall",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrymarketstall.png",
+   "mesh": "./meshes/ambrymarketstall.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.4,
+      -0.5,
+      -0.48
+     ],
+     "max": [
+      0.4,
+      0.5,
+      0.48
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrytrophy",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrytrophy.png",
+   "mesh": "./meshes/ambrytrophy.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.2,
+      -0.5,
+      -0.2
+     ],
+     "max": [
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrywonderwell",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrywonderwell.png",
+   "mesh": "./meshes/ambrywonderwell.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.46,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.46,
+      0.5,
+      0.46
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrywonderfountain",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrywonderfountain.png",
+   "mesh": "./meshes/ambrywonderfountain.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.46,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.46,
+      0.5,
+      0.46
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrywonderstatue",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrywonderstatue.png",
+   "mesh": "./meshes/ambrywonderstatue.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.32,
+      -0.5,
+      -0.32
+     ],
+     "max": [
+      0.32,
+      0.5,
+      0.32
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrywonderclock",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrywonderclock.png",
+   "mesh": "./meshes/ambrywonderclock.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.3,
+      -0.5,
+      -0.3
+     ],
+     "max": [
+      0.3,
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrystreetlamp",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrystreetlamp.png",
+   "mesh": "./meshes/ambrystreetlamp.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative",
+    "light"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.16,
+      -0.5,
+      -0.16
+     ],
+     "max": [
+      0.16,
+      0.5,
+      0.16
+     ]
+    }
+   ],
+   "customData": {
+    "torches": {
+     "merged": {
+      "color": "#ffc77d",
+      "intensity": 9.0,
+      "offsety": 0.55,
+      "range": 18,
+      "volume": 0.0
+     }
+    }
+   }
+  }
+ },
+ {
+  "typeName": "ambryballista",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryballista.png",
+   "mesh": "./meshes/ambryballista.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.36,
+      -0.5,
+      -0.44
+     ],
+     "max": [
+      0.36,
+      0.4,
+      0.44
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryteslacoil",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryteslacoil.png",
+   "mesh": "./meshes/ambryteslacoil.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative",
+    "light"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.3,
+      -0.5,
+      -0.3
+     ],
+     "max": [
+      0.3,
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "customData": {
+    "torches": {
+     "merged": {
+      "color": "#8fc4ff",
+      "intensity": 5.0,
+      "offsety": 0.6,
+      "range": 10,
+      "volume": 0.0
+     }
+    }
+   }
+  }
+ },
+ {
+  "typeName": "ambrysmokebrazier",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrysmokebrazier.png",
+   "mesh": "./meshes/ambrysmokebrazier.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative",
+    "light"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.24,
+      -0.5,
+      -0.24
+     ],
+     "max": [
+      0.24,
+      0.1,
+      0.24
+     ]
+    }
+   ],
+   "customData": {
+    "torches": {
+     "merged": {
+      "color": "#ff8a3c",
+      "intensity": 5.0,
+      "offsety": 0.35,
+      "range": 10,
+      "volume": 0.0
+     }
+    }
+   }
+  }
+ },
+ {
+  "typeName": "ambrytavern",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrytavern.png",
+   "mesh": "./meshes/ambrytavern.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.4,
+      -0.5,
+      -0.48
+     ],
+     "max": [
+      0.4,
+      0.5,
+      0.48
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrynoticeboard",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrynoticeboard.png",
+   "mesh": "./meshes/ambrynoticeboard.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.1,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.1,
+      0.5,
+      0.46
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrygrandclock",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrygrandclock.png",
+   "mesh": "./meshes/ambrygrandclock.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.18,
+      -0.5,
+      -0.24
+     ],
+     "max": [
+      0.18,
+      0.5,
+      0.24
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrygrowbox",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrygrowbox.png",
+   "mesh": "./meshes/ambrygrowbox.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "ambryhempstation",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "categories": [
+    "decorative",
+    "ambryhemp",
+    "light"
+   ],
+   "lightingTransparency": 220,
+   "pathingImpact": "AsUntouchableSolid",
+   "maxStackSize": 50,
+   "colliders": [
+    {
+     "min": [
+      -0.4,
+      -0.5,
+      -0.46
+     ],
+     "max": [
+      0.4,
+      0.5,
+      0.46
+     ]
+    }
+   ],
+   "customData": {
+    "useNormalMap": true,
+    "torches": {
+     "merged": {
+      "color": "#ffd9a0",
+      "intensity": 4.0,
+      "offsety": 0.4,
+      "range": 7,
+      "volume": 0.0
+     }
+    }
+   }
+  }
+ },
+ {
+  "typeName": "ambryriflemandayjob",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryriflemandayjob.png",
+   "mesh": "./meshes/ambryrifleman.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "guard",
+     "npcType": "pipliz.riflemanday",
+     "cooldownShot": 4.0,
+     "damage": 900,
+     "hitForce": 25,
+     "range": 34,
+     "onHitAudio": "fleshHit",
+     "onShootAudio": "ambryrifle",
+     "shootRequirements": [
+      {
+       "type": "ambryrifleammo"
+      }
+     ],
+     "sleepType": "Night"
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "defense",
+    "guard"
+   ],
+   "lightingTransparency": 220,
+   "maxStackSize": 60,
+   "movementCost": 2,
+   "colliders": [
+    {
+     "min": [
+      0.22,
+      -0.5,
+      -0.36
+     ],
+     "max": [
+      0.38,
+      -0.36,
+      -0.12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambryriflemannightjob",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambryriflemannightjob.png",
+   "mesh": "./meshes/ambryrifleman.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "guard",
+     "npcType": "pipliz.riflemannight",
+     "cooldownShot": 4.0,
+     "damage": 900,
+     "hitForce": 25,
+     "range": 34,
+     "onHitAudio": "fleshHit",
+     "onShootAudio": "ambryrifle",
+     "shootRequirements": [
+      {
+       "type": "ambryrifleammo"
+      }
+     ],
+     "sleepType": "Day"
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "defense",
+    "guard"
+   ],
+   "lightingTransparency": 220,
+   "maxStackSize": 60,
+   "movementCost": 2,
+   "colliders": [
+    {
+     "min": [
+      0.22,
+      -0.5,
+      -0.36
+     ],
+     "max": [
+      0.38,
+      -0.36,
+      -0.12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrygunnerdayjob",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrygunnerdayjob.png",
+   "mesh": "./meshes/ambrygunner.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "guard",
+     "npcType": "pipliz.gunnerday",
+     "cooldownShot": 2.0,
+     "damage": 700,
+     "hitForce": 25,
+     "range": 30,
+     "onHitAudio": "fleshHit",
+     "onShootAudio": "ambrymachinegun",
+     "shootRequirements": [
+      {
+       "type": "ambryrifleammo"
+      }
+     ],
+     "sleepType": "Night"
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "defense",
+    "guard"
+   ],
+   "lightingTransparency": 220,
+   "maxStackSize": 60,
+   "movementCost": 2,
+   "colliders": [
+    {
+     "min": [
+      0.22,
+      -0.5,
+      -0.36
+     ],
+     "max": [
+      0.38,
+      -0.36,
+      -0.12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "typeName": "ambrygunnernightjob",
+  "generateType": "rotateBlock",
+  "baseType": {
+   "icon": "./icons/ambrygunnernightjob.png",
+   "mesh": "./meshes/ambrygunner.ply",
+   "isSolid": false,
+   "needsBase": true,
+   "sideall": "neutral",
+   "onPlaceAudio": "woodPlace",
+   "onRemoveAudio": "woodDeleteLight",
+   "attachBehaviour": [
+    {
+     "id": "guard",
+     "npcType": "pipliz.gunnernight",
+     "cooldownShot": 2.0,
+     "damage": 700,
+     "hitForce": 25,
+     "range": 30,
+     "onHitAudio": "fleshHit",
+     "onShootAudio": "ambrymachinegun",
+     "shootRequirements": [
+      {
+       "type": "ambryrifleammo"
+      }
+     ],
+     "sleepType": "Day"
+    }
+   ],
+   "categories": [
+    "ambryera",
+    "defense",
+    "guard"
+   ],
+   "lightingTransparency": 220,
+   "maxStackSize": 60,
+   "movementCost": 2,
+   "colliders": [
+    {
+     "min": [
+      0.22,
+      -0.5,
+      -0.36
+     ],
+     "max": [
+      0.38,
+      -0.36,
+      -0.12
+     ]
+    }
+   ]
+  }
+ }
+]

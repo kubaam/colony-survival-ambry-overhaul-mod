@@ -1,0 +1,280 @@
+[
+ {
+  "name": "ambry.electrician.copperwire",
+  "cooldown": 15.0,
+  "defaultLimit": 200,
+  "requires": [
+   {
+    "type": "copperingot",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycopperwire",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.electricity",
+  "sortWeight": 5000650
+ },
+ {
+  "name": "ambry.electrician.lightbulb",
+  "cooldown": 25.0,
+  "defaultLimit": 100,
+  "requires": [
+   {
+    "type": "glasspiece",
+    "amount": 1
+   },
+   {
+    "type": "ambrycopperwire",
+    "amount": 2
+   },
+   {
+    "type": "brassparts",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrylightbulb",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "ambry.electricity",
+  "sortWeight": 5000660
+ },
+ {
+  "name": "ambry.electrician.electricmotor",
+  "cooldown": 45.0,
+  "defaultLimit": 25,
+  "requires": [
+   {
+    "type": "ambrycopperwire",
+    "amount": 8
+   },
+   {
+    "type": "steelparts",
+    "amount": 1
+   },
+   {
+    "type": "metalgear",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryelectricmotor",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.electricity",
+  "sortWeight": 5000670
+ },
+ {
+  "name": "ambry.electrician.ceilinglight",
+  "cooldown": 30.0,
+  "defaultLimit": 20,
+  "requires": [
+   {
+    "type": "ambrylightbulb",
+    "amount": 2
+   },
+   {
+    "type": "glasspiece",
+    "amount": 2
+   },
+   {
+    "type": "steelparts",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryceilinglight",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "ambry.electricity",
+  "sortWeight": 5000680
+ },
+ {
+  "name": "ambry.electrician.battery",
+  "cooldown": 30.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "leadingot",
+    "amount": 2
+   },
+   {
+    "type": "vialsulphuricacid",
+    "amount": 1
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybattery",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "ambry.chemistry",
+  "sortWeight": 5000690
+ },
+ {
+  "name": "ambry.electrician.powertools",
+  "cooldown": 60.0,
+  "defaultLimit": 25,
+  "requires": [
+   {
+    "type": "ambryelectricmotor",
+    "amount": 1
+   },
+   {
+    "type": "ambrybattery",
+    "amount": 1
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 2
+   },
+   {
+    "type": "steelparts",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrypowertools",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.powertools",
+  "sortWeight": 5000700
+ },
+ {
+  "name": "ambry.electrician.teslacoil",
+  "cooldown": 300.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "ambrycopperwire",
+    "amount": 40
+   },
+   {
+    "type": "ambrybattery",
+    "amount": 5
+   },
+   {
+    "type": "ambrysteelplate",
+    "amount": 6
+   },
+   {
+    "type": "ambryclockwork",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryteslacoil",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.tesla",
+  "sortWeight": 5000710
+ },
+ {
+  "name": "ambry.electrician.radio",
+  "cooldown": 90.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "ambrybattery",
+    "amount": 1
+   },
+   {
+    "type": "ambrylightbulb",
+    "amount": 2
+   },
+   {
+    "type": "ambrycopperwire",
+    "amount": 10
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 4
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryradio",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000720
+ },
+ {
+  "name": "ambry.electrician.fridge",
+  "cooldown": 120.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "ambryelectricmotor",
+    "amount": 2
+   },
+   {
+    "type": "ambrysteelplate",
+    "amount": 4
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 8
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryfridge",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000730
+ },
+ {
+  "name": "ambry.electrician.television",
+  "cooldown": 180.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "glasspiece",
+    "amount": 8
+   },
+   {
+    "type": "ambrylightbulb",
+    "amount": 6
+   },
+   {
+    "type": "ambrycopperwire",
+    "amount": 20
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytelevision",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000740
+ }
+]

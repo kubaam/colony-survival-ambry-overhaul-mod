@@ -1,0 +1,117 @@
+[
+ {
+  "name": "ambry.stonemason.travelstone",
+  "cooldown": 150.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 20
+   },
+   {
+    "type": "copperingot",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytravelstone",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.stonemason",
+  "sortWeight": 5000060
+ },
+ {
+  "name": "ambry.stonemason.checkerfloor",
+  "cooldown": 60.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 4
+   },
+   {
+    "type": "clay",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycheckerfloor",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.stonemason",
+  "sortWeight": 5000070
+ },
+ {
+  "name": "ambry.stonemason.marble",
+  "cooldown": 70.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 6
+   },
+   {
+    "type": "sand",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymarble",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.stonemason",
+  "sortWeight": 5000080
+ },
+ {
+  "name": "ambry.stonemason.mosaicblue",
+  "cooldown": 70.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 3
+   },
+   {
+    "type": "clay",
+    "amount": 2
+   },
+   {
+    "type": "alkanet",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymosaicblue",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.dyeing",
+  "sortWeight": 5000090
+ },
+ {
+  "name": "ambry.stonemason.cobbleroad",
+  "cooldown": 60.0,
+  "defaultLimit": 20,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycobbleroad",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "pipliz.stonemason",
+  "sortWeight": 5000100
+ }
+]

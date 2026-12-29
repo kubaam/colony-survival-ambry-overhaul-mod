@@ -1,0 +1,59 @@
+{
+ "dirt": {
+  "blockFertility": 9
+ },
+ "dirtfen": {
+  "blockFertility": 11
+ },
+ "dirtheath": {
+  "blockFertility": 13
+ },
+ "grassdry": {
+  "blockFertility": 9
+ },
+ "grassfen": {
+  "blockFertility": 11
+ },
+ "grassheath": {
+  "blockFertility": 13
+ },
+ "grassheathpurple": {
+  "blockFertility": 13
+ },
+ "grassmax": {
+  "blockFertility": 9
+ },
+ "grassmid": {
+  "blockFertility": 9
+ },
+ "grasswet": {
+  "blockFertility": 9
+ },
+ "sand": {
+  "blockFertility": 8
+ },
+ "snow": {
+  "blockFertility": 8
+ },
+ "hempstage1": {
+  "requiredFertilityBelow": 8,
+  "mesh": "./meshes/ambrycharlottesweb1.ply",
+  "sideall": "ambryhempreal",
+  "customData": {
+   "useNormalMap": true
+  }
+ },
+ "hempstage2": {
+  "mesh": "./meshes/ambrycharlottesweb3.ply",
+  "sideall": "ambryhempreal",
+  "customData": {
+   "useNormalMap": true
+  }
+ },
+ "hemp": {
+  "icon": "./icons/ambryrawhemp.png"
+ },
+ "hempfibre": {
+  "icon": "./icons/ambryrawfibre.png"
+ }
+}

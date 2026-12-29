@@ -1,0 +1,91 @@
+[
+ {
+  "name": "ambry.cook.fishstew",
+  "cooldown": 55.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "rawfish",
+    "amount": 4
+   },
+   {
+    "type": "cabbage",
+    "amount": 4
+   },
+   {
+    "type": "potwater",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryfishstew",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "pipliz.cook",
+  "sortWeight": 5000020
+ },
+ {
+  "name": "ambry.cook.meatpie",
+  "cooldown": 70.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "rawmeat",
+    "amount": 1
+   },
+   {
+    "type": "potflour",
+    "amount": 1
+   },
+   {
+    "type": "cabbage",
+    "amount": 3
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymeatpie",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "pipliz.bread",
+  "sortWeight": 5000030
+ },
+ {
+  "name": "ambry.cook.berrypie",
+  "cooldown": 60.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "berry",
+    "amount": 8
+   },
+   {
+    "type": "potflour",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryberrypie",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "pipliz.bread",
+  "sortWeight": 5000040
+ }
+]

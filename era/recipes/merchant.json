@@ -1,0 +1,466 @@
+[
+ {
+  "name": "ambry.merchant.radio0",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 400
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000970
+ },
+ {
+  "name": "ambry.merchant.fridge0",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 900
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000980
+ },
+ {
+  "name": "ambry.merchant.television0",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1600
+   }
+  ],
+  "requiresScience": "ambry.appliances",
+  "sortWeight": 5000990
+ },
+ {
+  "name": "ambry.merchant.radio1",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 480
+   }
+  ],
+  "requiresScience": "ambry.fair1",
+  "sortWeight": 5001000
+ },
+ {
+  "name": "ambry.merchant.fridge1",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1080
+   }
+  ],
+  "requiresScience": "ambry.fair1",
+  "sortWeight": 5001010
+ },
+ {
+  "name": "ambry.merchant.television1",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1920
+   }
+  ],
+  "requiresScience": "ambry.fair1",
+  "sortWeight": 5001020
+ },
+ {
+  "name": "ambry.merchant.radio2",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 560
+   }
+  ],
+  "requiresScience": "ambry.fair2",
+  "sortWeight": 5001030
+ },
+ {
+  "name": "ambry.merchant.fridge2",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1260
+   }
+  ],
+  "requiresScience": "ambry.fair2",
+  "sortWeight": 5001040
+ },
+ {
+  "name": "ambry.merchant.television2",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 2240
+   }
+  ],
+  "requiresScience": "ambry.fair2",
+  "sortWeight": 5001050
+ },
+ {
+  "name": "ambry.merchant.radio3",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 640
+   }
+  ],
+  "requiresScience": "ambry.fair3",
+  "sortWeight": 5001060
+ },
+ {
+  "name": "ambry.merchant.fridge3",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1440
+   }
+  ],
+  "requiresScience": "ambry.fair3",
+  "sortWeight": 5001070
+ },
+ {
+  "name": "ambry.merchant.television3",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 2560
+   }
+  ],
+  "requiresScience": "ambry.fair3",
+  "sortWeight": 5001080
+ },
+ {
+  "name": "ambry.merchant.radio4",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 720
+   }
+  ],
+  "requiresScience": "ambry.fair4",
+  "sortWeight": 5001090
+ },
+ {
+  "name": "ambry.merchant.fridge4",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1620
+   }
+  ],
+  "requiresScience": "ambry.fair4",
+  "sortWeight": 5001100
+ },
+ {
+  "name": "ambry.merchant.television4",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 2880
+   }
+  ],
+  "requiresScience": "ambry.fair4",
+  "sortWeight": 5001110
+ },
+ {
+  "name": "ambry.merchant.radio5",
+  "requires": [
+   {
+    "type": "ambryradio"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 800
+   }
+  ],
+  "requiresScience": "ambry.fair5",
+  "sortWeight": 5001120
+ },
+ {
+  "name": "ambry.merchant.fridge5",
+  "requires": [
+   {
+    "type": "ambryfridge"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 1800
+   }
+  ],
+  "requiresScience": "ambry.fair5",
+  "sortWeight": 5001130
+ },
+ {
+  "name": "ambry.merchant.television5",
+  "requires": [
+   {
+    "type": "ambrytelevision"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 3200
+   }
+  ],
+  "requiresScience": "ambry.fair5",
+  "sortWeight": 5001140
+ },
+ {
+  "name": "ambry.merchant.barleybeer",
+  "requires": [
+   {
+    "type": "ambrybarleybeer"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5001150
+ },
+ {
+  "name": "ambry.merchant.berrywine",
+  "requires": [
+   {
+    "type": "ambryberrywine"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 18
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5001160
+ },
+ {
+  "name": "ambry.merchant.pocketwatch",
+  "requires": [
+   {
+    "type": "ambrypocketwatch"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 140
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5001170
+ },
+ {
+  "name": "ambry.merchant.flowerpot",
+  "requires": [
+   {
+    "type": "ambryflowerpot"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 35
+   }
+  ],
+  "requiresScience": "pipliz.pottery",
+  "sortWeight": 5001180
+ },
+ {
+  "name": "ambry.merchant.barrel",
+  "requires": [
+   {
+    "type": "ambrybarrel"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 25
+   }
+  ],
+  "requiresScience": "pipliz.trading",
+  "sortWeight": 5001190
+ },
+ {
+  "name": "ambry.merchant.joint",
+  "requires": [
+   {
+    "type": "ambryjoint"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5001200
+ },
+ {
+  "name": "ambry.merchant.rosinnorthernlights",
+  "requires": [
+   {
+    "type": "ambryrosinnorthernlights"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 30
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5001210
+ },
+ {
+  "name": "ambry.merchant.rosinwhitewidow",
+  "requires": [
+   {
+    "type": "ambryrosinwhitewidow"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 40
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5001220
+ },
+ {
+  "name": "ambry.merchant.rosincharlottesweb",
+  "requires": [
+   {
+    "type": "ambryrosincharlottesweb"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 28
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5001230
+ },
+ {
+  "name": "ambry.merchant.rosinamnesiahaze",
+  "requires": [
+   {
+    "type": "ambryrosinamnesiahaze"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 50
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5001240
+ },
+ {
+  "name": "ambry.merchant.rosingorillaglue",
+  "requires": [
+   {
+    "type": "ambryrosingorillaglue"
+   }
+  ],
+  "results": [
+   {
+    "type": "points",
+    "amount": 62
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5001250
+ }
+]

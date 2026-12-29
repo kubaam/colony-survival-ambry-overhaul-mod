@@ -1,0 +1,52 @@
+[
+ {
+  "name": "ambry.brewer.barleybeer",
+  "cooldown": 90.0,
+  "defaultLimit": 60,
+  "requires": [
+   {
+    "type": "barley",
+    "amount": 6
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybarleybeer",
+    "amount": 6
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5000460
+ },
+ {
+  "name": "ambry.brewer.berrywine",
+  "cooldown": 120.0,
+  "defaultLimit": 20,
+  "requires": [
+   {
+    "type": "berry",
+    "amount": 20
+   },
+   {
+    "type": "potempty",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryberrywine",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5000470
+ }
+]

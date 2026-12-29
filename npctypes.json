@@ -1,0 +1,5368 @@
+[
+	{
+		"keyName": "pipliz.tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_m1.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f1.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f2.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_m1.glb",
+		"animation": "./animations/r_m_tinkerer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f1.glb",
+		"animation": "./animations/r_f_tinkerer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f2.glb",
+		"animation": "./animations/r_f_tinkerer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_tinkerer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tinkerer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m1.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m2.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_f1.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m1.glb",
+		"animation": "./animations/r_m_trapfixer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m2.glb",
+		"animation": "./animations/r_m_trapfixer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_f1.glb",
+		"animation": "./animations/r_f_trapfixer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_trapfixer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trapfixer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_m1.glb",
+		"animation": "./animations/r_m_beekeeper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f1.glb",
+		"animation": "./animations/r_f_beekeeper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f2.glb",
+		"animation": "./animations/r_f_beekeeper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_beekeeper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_beekeeper_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_m1.glb",
+		"animation": "./animations/r_m_cottonengine_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f1.glb",
+		"animation": "./animations/r_f_cottonengine_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f2.glb",
+		"animation": "./animations/r_f_cottonengine_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_cottonengine",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonengine_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_m1.glb",
+		"animation": "./animations/r_m_blowpipe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f1.glb",
+		"animation": "./animations/r_f_blowpipe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f2.glb",
+		"animation": "./animations/r_f_blowpipe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_m1.glb",
+		"animation": "./animations/r_m_glassblower_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f1.glb",
+		"animation": "./animations/r_f_glassblower_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f2.glb",
+		"animation": "./animations/r_f_glassblower_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_glassblower",
+		"npcType": "worker",
+		"mesh": "./meshes/r_glassblower_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m1.glb",
+		"animation": "./animations/r_m_alkanetfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m2.glb",
+		"animation": "./animations/r_m_alkanetfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_f1.glb",
+		"animation": "./animations/r_f_alkanetfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_alkanetfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alkanetfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_m1.glb",
+		"animation": "./animations/r_m_cottonfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f1.glb",
+		"animation": "./animations/r_f_cottonfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f2.glb",
+		"animation": "./animations/r_f_cottonfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_cottonfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cottonfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardgrenadeday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1.glb",
+		"animation": "./animations/r_m_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2.glb",
+		"animation": "./animations/r_f_grenadelauncherguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardgrenadenight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grenadelauncherguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_m1.glb",
+		"animation": "./animations/r_m_wrench_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f1.glb",
+		"animation": "./animations/r_f_wrench_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f2.glb",
+		"animation": "./animations/r_f_wrench_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_m1.glb",
+		"animation": "./animations/r_m_metallathe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f1.glb",
+		"animation": "./animations/r_f_metallathe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f2.glb",
+		"animation": "./animations/r_f_metallathe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_metallathe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_metallathe_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_m1.glb",
+		"animation": "./animations/r_m_tabulator_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f1.glb",
+		"animation": "./animations/r_f_tabulator_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f2.glb",
+		"animation": "./animations/r_f_tabulator_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_tabulator",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tabulator_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_m1.glb",
+		"animation": "./animations/r_m_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f1.glb",
+		"animation": "./animations/r_f_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f2.glb",
+		"animation": "./animations/r_f_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_m1.glb",
+		"animation": "./animations/r_m_blastfurnace_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f1.glb",
+		"animation": "./animations/r_f_blastfurnace_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f2.glb",
+		"animation": "./animations/r_f_blastfurnace_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_blastfurnace",
+		"npcType": "worker",
+		"mesh": "./meshes/r_blastfurnace_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_m1.glb",
+		"animation": "./animations/r_m_printingpress_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f1.glb",
+		"animation": "./animations/r_f_printingpress_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f2.glb",
+		"animation": "./animations/r_f_printingpress_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_printingpress",
+		"npcType": "worker",
+		"mesh": "./meshes/r_printingpress_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_m1.glb",
+		"animation": "./animations/r_m_hollyhockfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f1.glb",
+		"animation": "./animations/r_f_hollyhockfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f2.glb",
+		"animation": "./animations/r_f_hollyhockfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_hollyhockfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hollyhockfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_m1.glb",
+		"animation": "./animations/r_m_wolfsbanefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f1.glb",
+		"animation": "./animations/r_f_wolfsbanefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f2.glb",
+		"animation": "./animations/r_f_wolfsbanefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_wolfsbanefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wolfsbanefarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_m1.glb",
+		"animation": "./animations/r_m_dyer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f1.glb",
+		"animation": "./animations/r_f_dyer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f2.glb",
+		"animation": "./animations/r_f_dyer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_dyer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_dyer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m1.glb",
+		"animation": "./animations/r_m_pistol_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m2.glb",
+		"animation": "./animations/r_m_pistol_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_f1.glb",
+		"animation": "./animations/r_f_pistol_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m1.glb",
+		"animation": "./animations/r_m_gunsmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m2.glb",
+		"animation": "./animations/r_m_gunsmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_f1.glb",
+		"animation": "./animations/r_f_gunsmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_gunsmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunsmith_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_m1.glb",
+		"animation": "./animations/r_m_chickenfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f1.glb",
+		"animation": "./animations/r_f_chickenfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f2.glb",
+		"animation": "./animations/r_f_chickenfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_chickenfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chickenfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_m1.glb",
+		"animation": "./animations/r_m_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f1.glb",
+		"animation": "./animations/r_f_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f2.glb",
+		"animation": "./animations/r_f_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_m1.glb",
+		"animation": "./animations/r_m_barleyfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f1.glb",
+		"animation": "./animations/r_f_barleyfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f2.glb",
+		"animation": "./animations/r_f_barleyfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_barleyfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_barleyfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_m1.glb",
+		"animation": "./animations/r_m_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f1.glb",
+		"animation": "./animations/r_f_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f2.glb",
+		"animation": "./animations/r_f_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_m1.glb",
+		"animation": "./animations/r_m_chestmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f1.glb",
+		"animation": "./animations/r_f_chestmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f2.glb",
+		"animation": "./animations/r_f_chestmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_chestmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chestmaker_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_m1.glb",
+		"animation": "./animations/r_m_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f1.glb",
+		"animation": "./animations/r_f_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f2.glb",
+		"animation": "./animations/r_f_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_m1.glb",
+		"animation": "./animations/r_m_cabbagefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f1.glb",
+		"animation": "./animations/r_f_cabbagefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f2.glb",
+		"animation": "./animations/r_f_cabbagefarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_cabbagefarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cabbagefarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_m1.glb",
+		"animation": "./animations/r_m_staff_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f1.glb",
+		"animation": "./animations/r_f_staff_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f2.glb",
+		"animation": "./animations/r_f_staff_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_m1.glb",
+		"animation": "./animations/r_m_sanctifier_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f1.glb",
+		"animation": "./animations/r_f_sanctifier_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f2.glb",
+		"animation": "./animations/r_f_sanctifier_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_sanctifier",
+		"npcType": "worker",
+		"mesh": "./meshes/r_sanctifier_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_m1.glb",
+		"animation": "./animations/r_m_papermaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f1.glb",
+		"animation": "./animations/r_f_papermaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f2.glb",
+		"animation": "./animations/r_f_papermaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_papermaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_papermaker_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_m1.glb",
+		"animation": "./animations/r_m_alchemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f1.glb",
+		"animation": "./animations/r_f_alchemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f2.glb",
+		"animation": "./animations/r_f_alchemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_alchemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_alchemist_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_m1.glb",
+		"animation": "./animations/r_m_potter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f1.glb",
+		"animation": "./animations/r_f_potter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f2.glb",
+		"animation": "./animations/r_f_potter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_potter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_potter_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_m1.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f1.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f2.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_m1.glb",
+		"animation": "./animations/r_m_waterpump_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f1.glb",
+		"animation": "./animations/r_f_waterpump_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f2.glb",
+		"animation": "./animations/r_f_waterpump_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_waterpump",
+		"npcType": "worker",
+		"mesh": "./meshes/r_waterpump_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m1.glb",
+		"animation": "./animations/r_m_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m2.glb",
+		"animation": "./animations/r_m_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_f1.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m1.glb",
+		"animation": "./animations/r_m_scribe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m2.glb",
+		"animation": "./animations/r_m_scribe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_f1.glb",
+		"animation": "./animations/r_f_scribe_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_scribe",
+		"npcType": "worker",
+		"mesh": "./meshes/r_scribe_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_m1.glb",
+		"animation": "./animations/r_m_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f1.glb",
+		"animation": "./animations/r_f_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f2.glb",
+		"animation": "./animations/r_f_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_m1.glb",
+		"animation": "./animations/r_m_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f1.glb",
+		"animation": "./animations/r_f_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f2.glb",
+		"animation": "./animations/r_f_poisonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardpoison",
+		"npcType": "worker",
+		"mesh": "./meshes/r_poisonguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m1.glb",
+		"animation": "./animations/r_m_wisteriafarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m2.glb",
+		"animation": "./animations/r_m_wisteriafarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_f1.glb",
+		"animation": "./animations/r_f_wisteriafarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_wisteriafarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wisteriafarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m1.glb",
+		"animation": "./animations/r_m_researcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m2.glb",
+		"animation": "./animations/r_m_researcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_f1.glb",
+		"animation": "./animations/r_f_researcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_researcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_researcher_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_m1.glb",
+		"animation": "./animations/r_m_hempsickle_item_hempfarmer.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f1.glb",
+		"animation": "./animations/r_f_hempsickle_item_hempfarmer.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f2.glb",
+		"animation": "./animations/r_f_hempsickle_item_hempfarmer.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_m1.glb",
+		"animation": "./animations/r_m_hempfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f1.glb",
+		"animation": "./animations/r_f_hempfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f2.glb",
+		"animation": "./animations/r_f_hempfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_hempfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_m1.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f1.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f2.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_m1.glb",
+		"animation": "./animations/r_m_stonemason_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f1.glb",
+		"animation": "./animations/r_f_stonemason_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f2.glb",
+		"animation": "./animations/r_f_stonemason_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_stonemason",
+		"npcType": "worker",
+		"mesh": "./meshes/r_stonemason_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_m1.glb",
+		"animation": "./animations/r_m_fletcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f1.glb",
+		"animation": "./animations/r_f_fletcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f2.glb",
+		"animation": "./animations/r_f_fletcher_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_fletcher",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fletcher_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m1.glb",
+		"animation": "./animations/r_m_torch_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m2.glb",
+		"animation": "./animations/r_m_torch_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_f1.glb",
+		"animation": "./animations/r_f_torch_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m1.glb",
+		"animation": "./animations/r_m_firepit_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m2.glb",
+		"animation": "./animations/r_m_firepit_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_f1.glb",
+		"animation": "./animations/r_f_firepit_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_firepit",
+		"npcType": "worker",
+		"mesh": "./meshes/r_firepit_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m1.glb",
+		"animation": "./animations/r_m_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m2.glb",
+		"animation": "./animations/r_m_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_f1.glb",
+		"animation": "./animations/r_f_knife_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m1.glb",
+		"animation": "./animations/r_m_tanner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m2.glb",
+		"animation": "./animations/r_m_tanner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_f1.glb",
+		"animation": "./animations/r_f_tanner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_tanner",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tanner_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m1.glb",
+		"animation": "./animations/r_m_roper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m2.glb",
+		"animation": "./animations/r_m_roper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_f1.glb",
+		"animation": "./animations/r_f_roper_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_roper",
+		"npcType": "worker",
+		"mesh": "./meshes/r_roper_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m1.glb",
+		"animation": "./animations/r_m_fork_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m2.glb",
+		"animation": "./animations/r_m_fork_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_f1.glb",
+		"animation": "./animations/r_f_fork_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m1.glb",
+		"animation": "./animations/r_m_composter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m2.glb",
+		"animation": "./animations/r_m_composter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_f1.glb",
+		"animation": "./animations/r_f_composter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_composter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_composter_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_m1.glb",
+		"animation": "./animations/r_m_saw_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f1.glb",
+		"animation": "./animations/r_f_saw_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f2.glb",
+		"animation": "./animations/r_f_saw_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_m1.glb",
+		"animation": "./animations/r_m_jobblockcrafter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f1.glb",
+		"animation": "./animations/r_f_jobblockcrafter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f2.glb",
+		"animation": "./animations/r_f_jobblockcrafter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_jobblockcrafter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafter_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m1.glb",
+		"animation": "./animations/r_m_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m2.glb",
+		"animation": "./animations/r_m_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_f1.glb",
+		"animation": "./animations/r_f_saw_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m1.glb",
+		"animation": "./animations/r_m_jobblockcrafteradvanced_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m2.glb",
+		"animation": "./animations/r_m_jobblockcrafteradvanced_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_f1.glb",
+		"animation": "./animations/r_f_jobblockcrafteradvanced_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_jobblockcrafteradvanced",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jobblockcrafteradvanced_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_m1.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f1.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f2.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_m1.glb",
+		"animation": "./animations/r_m_engineer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f1.glb",
+		"animation": "./animations/r_f_engineer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f2.glb",
+		"animation": "./animations/r_f_engineer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_engineer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_engineer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m1.glb",
+		"animation": "./animations/r_m_jeweller_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m2.glb",
+		"animation": "./animations/r_m_jeweller_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_f1.glb",
+		"animation": "./animations/r_f_jeweller_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_jeweller",
+		"npcType": "worker",
+		"mesh": "./meshes/r_jeweller_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_m1.glb",
+		"animation": "./animations/r_m_shovel_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f1.glb",
+		"animation": "./animations/r_f_shovel_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f2.glb",
+		"animation": "./animations/r_f_shovel_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_m1.glb",
+		"animation": "./animations/r_m_kiln_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f1.glb",
+		"animation": "./animations/r_f_kiln_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f2.glb",
+		"animation": "./animations/r_f_kiln_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_kilnjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_kiln_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m1.glb",
+		"animation": "./animations/r_m_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m2.glb",
+		"animation": "./animations/r_m_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_f1.glb",
+		"animation": "./animations/r_f_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m1.glb",
+		"animation": "./animations/r_m_bloomery_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m2.glb",
+		"animation": "./animations/r_m_bloomery_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_f1.glb",
+		"animation": "./animations/r_f_bloomery_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_bloomeryjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bloomery_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_m1.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f1.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f2.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_m1.glb",
+		"animation": "./animations/r_m_coppersmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f1.glb",
+		"animation": "./animations/r_f_coppersmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f2.glb",
+		"animation": "./animations/r_f_coppersmith_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_coppersmith",
+		"npcType": "worker",
+		"mesh": "./meshes/r_coppersmith_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m1.glb",
+		"animation": "./animations/r_m_trader_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m2.glb",
+		"animation": "./animations/r_m_trader_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_f1.glb",
+		"animation": "./animations/r_f_trader_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_trader",
+		"npcType": "worker",
+		"mesh": "./meshes/r_trader_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_m1.glb",
+		"animation": "./animations/r_m_berryfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f1.glb",
+		"animation": "./animations/r_f_berryfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f2.glb",
+		"animation": "./animations/r_f_berryfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_berryfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_berryfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m1.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m2.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_f1.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m1.glb",
+		"animation": "./animations/r_m_constructor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m2.glb",
+		"animation": "./animations/r_m_constructor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_f1.glb",
+		"animation": "./animations/r_f_constructor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_constructor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_constructor_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_m1.glb",
+		"animation": "./animations/r_m_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f1.glb",
+		"animation": "./animations/r_f_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f2.glb",
+		"animation": "./animations/r_f_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_m1.glb",
+		"animation": "./animations/r_m_flaxfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f1.glb",
+		"animation": "./animations/r_f_flaxfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f2.glb",
+		"animation": "./animations/r_f_flaxfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_flaxfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_flaxfarmer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_m1.glb",
+		"animation": "./animations/r_m_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f1.glb",
+		"animation": "./animations/r_f_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f2.glb",
+		"animation": "./animations/r_f_tongs_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_m1.glb",
+		"animation": "./animations/r_m_smelter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f1.glb",
+		"animation": "./animations/r_f_smelter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f2.glb",
+		"animation": "./animations/r_f_smelter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_smelter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_smelter_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m1.glb",
+		"animation": "./animations/r_m_grinder_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m2.glb",
+		"animation": "./animations/r_m_grinder_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_f1.glb",
+		"animation": "./animations/r_f_grinder_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_grinder",
+		"npcType": "worker",
+		"mesh": "./meshes/r_grinder_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1.glb",
+		"animation": "./animations/r_m_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2.glb",
+		"animation": "./animations/r_f_bowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_bowguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardcrossbowday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbow_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2.glb",
+		"animation": "./animations/r_m_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1.glb",
+		"animation": "./animations/r_f_crossbowguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardcrossbownight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_crossbowguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardhandcannonday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannon_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2.glb",
+		"animation": "./animations/r_m_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1.glb",
+		"animation": "./animations/r_f_handcannonguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardhandcannonnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_handcannonguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_m1.glb",
+		"animation": "./animations/r_m_brush_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f1.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f2.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_m1.glb",
+		"animation": "./animations/r_m_artist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f1.glb",
+		"animation": "./animations/r_f_artist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f2.glb",
+		"animation": "./animations/r_f_artist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_artist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_artist_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardmusketday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musket_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2x_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2.glb",
+		"animation": "./animations/r_m_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1.glb",
+		"animation": "./animations/r_f_musketguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardmusketnight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_musketguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardslingerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_sling_free_r.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1.glb",
+		"animation": "./animations/r_m_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2.glb",
+		"animation": "./animations/r_f_slingguard_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_guardslingernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_slingguard_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_m1.glb",
+		"animation": "./animations/r_m_pickaxe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f1.glb",
+		"animation": "./animations/r_f_pickaxe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f2.glb",
+		"animation": "./animations/r_f_pickaxe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_m1.glb",
+		"animation": "./animations/r_m_miner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f1.glb",
+		"animation": "./animations/r_f_miner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f2.glb",
+		"animation": "./animations/r_f_miner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_minerjob",
+		"npcType": "worker",
+		"mesh": "./meshes/r_miner_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_m1.glb",
+		"animation": "./animations/r_m_scissors_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f1.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f2.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_m1.glb",
+		"animation": "./animations/r_m_tailor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f1.glb",
+		"animation": "./animations/r_f_tailor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f2.glb",
+		"animation": "./animations/r_f_tailor_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_tailor",
+		"npcType": "worker",
+		"mesh": "./meshes/r_tailor_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_m1.glb",
+		"animation": "./animations/r_m_axe_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f1.glb",
+		"animation": "./animations/r_f_axe_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f2.glb",
+		"animation": "./animations/r_f_axe_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_m1.glb",
+		"animation": "./animations/r_m_woodcutter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f1.glb",
+		"animation": "./animations/r_f_woodcutter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f2.glb",
+		"animation": "./animations/r_f_woodcutter_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_woodcutter",
+		"npcType": "worker",
+		"mesh": "./meshes/r_woodcutter_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m1.glb",
+		"animation": "./animations/r_m_axe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m2.glb",
+		"animation": "./animations/r_m_axe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_f1.glb",
+		"animation": "./animations/r_f_axe_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m1.glb",
+		"animation": "./animations/r_m_forester_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m2.glb",
+		"animation": "./animations/r_m_forester_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_f1.glb",
+		"animation": "./animations/r_f_forester_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1q_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m1.glb",
+		"animation": "./animations/r_m_forester_q.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2q_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m2.glb",
+		"animation": "./animations/r_m_forester_q.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1q_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_f1.glb",
+		"animation": "./animations/r_f_forester_q.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_forester",
+		"npcType": "worker",
+		"mesh": "./meshes/r_forester_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_m1.glb",
+		"animation": "./animations/m_none_free.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_m2.glb",
+		"animation": "./animations/m_none_free.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_f1.glb",
+		"animation": "./animations/f_none_free.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_f2.glb",
+		"animation": "./animations/f_none_free.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_laborer",
+		"npcType": "worker",
+		"rootOffsetY": 0.42,
+		"mesh": "./meshes/harry_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.networkplayer",
+		"npcType": "worker",
+		"mesh": "./meshes/networkplayer_m1.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m1.glb",
+		"animation": "./animations/r_m_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m2.glb",
+		"animation": "./animations/r_m_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_f1.glb",
+		"animation": "./animations/r_f_sickle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m1.glb",
+		"animation": "./animations/r_m_wheatfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m2.glb",
+		"animation": "./animations/r_m_wheatfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_f1.glb",
+		"animation": "./animations/r_f_wheatfarmer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_wheatfarmer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_wheatfarmer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"animation": "./animations/z_reach.glb",
+		"initialHealth": 25,
+		"keyName": "pipliz.monster25",
+		"mesh": "./meshes/monster25_a.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"animation": "./animations/zh_reach.glb",
+		"initialHealth": 25,
+		"keyName": "ambrycolonists.ha_monster25",
+		"mesh": "./meshes/monster25_a.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"animation": "./animations/dead.glb",
+		"initialHealth": 25,
+		"keyName": "ambrycolonists.da_monster25",
+		"mesh": "./meshes/monster25_a.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"animation": "./animations/z_limp.glb",
+		"initialHealth": 25,
+		"keyName": "ambrycolonists.b_monster25",
+		"mesh": "./meshes/monster25_b.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"animation": "./animations/zh_limp.glb",
+		"initialHealth": 25,
+		"keyName": "ambrycolonists.hb_monster25",
+		"mesh": "./meshes/monster25_b.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"animation": "./animations/dead.glb",
+		"initialHealth": 25,
+		"keyName": "ambrycolonists.db_monster25",
+		"mesh": "./meshes/monster25_b.glb",
+		"movementSpeed": 2.0,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 30,
+		"doorHitCooldown": 2.2,
+		"doorHitDamage": 30
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "pipliz.monster100",
+		"mesh": "./meshes/monster100_a.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/z_limp.glb"
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "ambrycolonists.ha_monster100",
+		"mesh": "./meshes/monster100_a.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/zh_limp.glb"
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "ambrycolonists.da_monster100",
+		"mesh": "./meshes/monster100_a.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "ambrycolonists.b_monster100",
+		"mesh": "./meshes/monster100_b.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/z_reach.glb"
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "ambrycolonists.hb_monster100",
+		"mesh": "./meshes/monster100_b.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/zh_reach.glb"
+	},
+	{
+		"initialHealth": 100,
+		"keyName": "ambrycolonists.db_monster100",
+		"mesh": "./meshes/monster100_b.glb",
+		"movementSpeed": 1.95,
+		"npcType": "monster",
+		"punchCooldownMS": 2000,
+		"punchDamage": 40,
+		"doorHitCooldown": 2.1,
+		"doorHitDamage": 35,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "pipliz.monster250",
+		"mesh": "./meshes/monster250_a.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/z_hunch.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "ambrycolonists.ha_monster250",
+		"mesh": "./meshes/monster250_a.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/zh_hunch.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "ambrycolonists.da_monster250",
+		"mesh": "./meshes/monster250_a.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "ambrycolonists.b_monster250",
+		"mesh": "./meshes/monster250_b.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/z_reach.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "ambrycolonists.hb_monster250",
+		"mesh": "./meshes/monster250_b.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/zh_reach.glb"
+	},
+	{
+		"initialHealth": 250,
+		"keyName": "ambrycolonists.db_monster250",
+		"mesh": "./meshes/monster250_b.glb",
+		"movementSpeed": 1.9,
+		"npcType": "monster",
+		"punchCooldownMS": 3000,
+		"punchDamage": 60,
+		"doorHitCooldown": 2.0,
+		"doorHitDamage": 40,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "pipliz.monster1500",
+		"mesh": "./meshes/monster1500_a.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/z_limp.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "ambrycolonists.ha_monster1500",
+		"mesh": "./meshes/monster1500_a.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/zh_limp.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "ambrycolonists.da_monster1500",
+		"mesh": "./meshes/monster1500_a.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "ambrycolonists.b_monster1500",
+		"mesh": "./meshes/monster1500_b.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/z_stomp.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "ambrycolonists.hb_monster1500",
+		"mesh": "./meshes/monster1500_b.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/zh_stomp.glb"
+	},
+	{
+		"initialHealth": 1500,
+		"keyName": "ambrycolonists.db_monster1500",
+		"mesh": "./meshes/monster1500_b.glb",
+		"movementSpeed": 1.85,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"doorHitCooldown": 1.9,
+		"doorHitDamage": 45,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "pipliz.monster5000",
+		"mesh": "./meshes/monster5000_a.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/z_stomp.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "ambrycolonists.ha_monster5000",
+		"mesh": "./meshes/monster5000_a.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/zh_stomp.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "ambrycolonists.da_monster5000",
+		"mesh": "./meshes/monster5000_a.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "ambrycolonists.b_monster5000",
+		"mesh": "./meshes/monster5000_b.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/z_stomp.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "ambrycolonists.hb_monster5000",
+		"mesh": "./meshes/monster5000_b.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/zh_stomp.glb"
+	},
+	{
+		"initialHealth": 5000,
+		"keyName": "ambrycolonists.db_monster5000",
+		"mesh": "./meshes/monster5000_b.glb",
+		"movementSpeed": 1.8,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.8,
+		"doorHitDamage": 60,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "pipliz.monster25000",
+		"mesh": "./meshes/monster25000_a.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/z_glide.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "ambrycolonists.ha_monster25000",
+		"mesh": "./meshes/monster25000_a.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/zh_glide.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "ambrycolonists.da_monster25000",
+		"mesh": "./meshes/monster25000_a.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "ambrycolonists.b_monster25000",
+		"mesh": "./meshes/monster25000_b.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/z_glide.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "ambrycolonists.hb_monster25000",
+		"mesh": "./meshes/monster25000_b.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/zh_glide.glb"
+	},
+	{
+		"initialHealth": 25000,
+		"keyName": "ambrycolonists.db_monster25000",
+		"mesh": "./meshes/monster25000_b.glb",
+		"movementSpeed": 1.7,
+		"npcType": "monster",
+		"punchCooldownMS": 4000,
+		"punchDamage": 75,
+		"rootOffsetY": 0.52,
+		"doorHitCooldown": 1.7,
+		"doorHitDamage": 75,
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_m1.glb",
+		"animation": "./animations/r_m_pail_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f1.glb",
+		"animation": "./animations/r_f_pail_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f2.glb",
+		"animation": "./animations/r_f_pail_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_m1.glb",
+		"animation": "./animations/r_m_watergatherer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f1.glb",
+		"animation": "./animations/r_f_watergatherer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f2.glb",
+		"animation": "./animations/r_f_watergatherer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_watergatherer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_watergatherer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_m1.glb",
+		"animation": "./animations/r_m_rod_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f1.glb",
+		"animation": "./animations/r_f_rod_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f2.glb",
+		"animation": "./animations/r_f_rod_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_m1.glb",
+		"animation": "./animations/r_m_fisherman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f1.glb",
+		"animation": "./animations/r_f_fisherman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f2.glb",
+		"animation": "./animations/r_f_fisherman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_fisherman",
+		"npcType": "worker",
+		"mesh": "./meshes/r_fisherman_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_m1.glb",
+		"animation": "./animations/r_m_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f1.glb",
+		"animation": "./animations/r_f_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f2.glb",
+		"animation": "./animations/r_f_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_m1.glb",
+		"animation": "./animations/r_m_cook_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f1.glb",
+		"animation": "./animations/r_f_cook_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f2.glb",
+		"animation": "./animations/r_f_cook_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_cook",
+		"npcType": "worker",
+		"mesh": "./meshes/r_cook_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_m1.glb",
+		"animation": "./animations/r_m_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f1.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f2.glb",
+		"animation": "./animations/r_f_quill_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_m1.glb",
+		"animation": "./animations/r_m_writer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f1.glb",
+		"animation": "./animations/r_f_writer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f2.glb",
+		"animation": "./animations/r_f_writer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_writer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_writer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m1.glb",
+		"animation": "./animations/r_m_pin_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m2.glb",
+		"animation": "./animations/r_m_pin_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_f1.glb",
+		"animation": "./animations/r_f_pin_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m1.glb",
+		"animation": "./animations/r_m_baker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m2.glb",
+		"animation": "./animations/r_m_baker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_f1.glb",
+		"animation": "./animations/r_f_baker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_baker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_baker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_m1.glb",
+		"animation": "./animations/r_m_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f1.glb",
+		"animation": "./animations/r_f_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f2.glb",
+		"animation": "./animations/r_f_ladle_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_m1.glb",
+		"animation": "./animations/r_m_brewer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f1.glb",
+		"animation": "./animations/r_f_brewer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f2.glb",
+		"animation": "./animations/r_f_brewer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_brewer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_brewer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m2.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m1.glb",
+		"animation": "./animations/r_m_herbalist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m2.glb",
+		"animation": "./animations/r_m_herbalist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_f1.glb",
+		"animation": "./animations/r_f_herbalist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_herbalist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_herbalist_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_m1.glb",
+		"animation": "./animations/r_m_tweezers_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f1.glb",
+		"animation": "./animations/r_f_tweezers_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f2.glb",
+		"animation": "./animations/r_f_tweezers_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_m1.glb",
+		"animation": "./animations/r_m_clockmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f1.glb",
+		"animation": "./animations/r_f_clockmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f2.glb",
+		"animation": "./animations/r_f_clockmaker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_clockmaker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_clockmaker_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m1.glb",
+		"animation": "./animations/r_m_snips_item_hempworker.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m2.glb",
+		"animation": "./animations/r_m_snips_item_hempworker.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_f1.glb",
+		"animation": "./animations/r_f_snips_item_hempworker.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m1.glb",
+		"animation": "./animations/r_m_hempworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m2.glb",
+		"animation": "./animations/r_m_hempworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_f1.glb",
+		"animation": "./animations/r_f_hempworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_hempworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_hempworker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_m1.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f1.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f2.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_m1.glb",
+		"animation": "./animations/r_m_machinist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f1.glb",
+		"animation": "./animations/r_f_machinist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f2.glb",
+		"animation": "./animations/r_f_machinist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_machinist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_machinist_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_m1.glb",
+		"animation": "./animations/r_m_shovel_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f1.glb",
+		"animation": "./animations/r_f_shovel_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f2.glb",
+		"animation": "./animations/r_f_shovel_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_m1.glb",
+		"animation": "./animations/r_m_concreteworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f1.glb",
+		"animation": "./animations/r_f_concreteworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f2.glb",
+		"animation": "./animations/r_f_concreteworker_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_concreteworker",
+		"npcType": "worker",
+		"mesh": "./meshes/r_concreteworker_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m1.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m2.glb",
+		"animation": "./animations/r_m_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_f1.glb",
+		"animation": "./animations/r_f_wrench_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m1.glb",
+		"animation": "./animations/r_m_electrician_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2w_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m2.glb",
+		"animation": "./animations/r_m_electrician_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_f1.glb",
+		"animation": "./animations/r_f_electrician_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m2c_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_m2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_electrician",
+		"npcType": "worker",
+		"mesh": "./meshes/r_electrician_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_m1.glb",
+		"animation": "./animations/r_m_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f1.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f2.glb",
+		"animation": "./animations/r_f_none_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_m1.glb",
+		"animation": "./animations/r_m_chemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f1.glb",
+		"animation": "./animations/r_f_chemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f2.glb",
+		"animation": "./animations/r_f_chemist_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_chemist",
+		"npcType": "worker",
+		"mesh": "./meshes/r_chemist_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_m1.glb",
+		"animation": "./animations/r_m_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f1.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f2.glb",
+		"animation": "./animations/r_f_hammer_item_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_m1.glb",
+		"animation": "./animations/r_m_armourer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f1.glb",
+		"animation": "./animations/r_f_armourer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f2.glb",
+		"animation": "./animations/r_f_armourer_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_armourer",
+		"npcType": "worker",
+		"mesh": "./meshes/r_armourer_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_riflemanday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifle_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1.glb",
+		"animation": "./animations/r_m_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2.glb",
+		"animation": "./animations/r_f_rifleman_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_riflemannight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_rifleman_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_gunnerday",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "pipliz.gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_machinegun_free_rl.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1w_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1w_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2w_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1x_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1.glb",
+		"animation": "./animations/r_m_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1x_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2x_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2.glb",
+		"animation": "./animations/r_f_gunner_w.glb"
+	},
+	{
+		"keyName": "ambrycolonists.m1c_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_m1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f1c_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f1_dead.glb",
+		"animation": "./animations/dead.glb"
+	},
+	{
+		"keyName": "ambrycolonists.f2c_gunnernight",
+		"npcType": "worker",
+		"mesh": "./meshes/r_gunner_f2_dead.glb",
+		"animation": "./animations/dead.glb"
+	}
+]

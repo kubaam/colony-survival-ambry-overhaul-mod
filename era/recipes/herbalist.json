@@ -1,0 +1,114 @@
+[
+ {
+  "name": "ambry.herbalist.healingsalve",
+  "cooldown": 60.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "alkanet",
+    "amount": 2
+   },
+   {
+    "type": "hollyhock",
+    "amount": 2
+   },
+   {
+    "type": "potempty",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryhealingsalve",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "ambry.herbalism",
+  "sortWeight": 5000480
+ },
+ {
+  "name": "ambry.herbalist.smokeherbs",
+  "cooldown": 60.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "wolfsbane",
+    "amount": 3
+   },
+   {
+    "type": "straw",
+    "amount": 2
+   },
+   {
+    "type": "charcoal",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysmokeherbs",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.herbalism",
+  "sortWeight": 5000490
+ },
+ {
+  "name": "ambry.herbalist.herbaltea",
+  "cooldown": 45.0,
+  "defaultLimit": 30,
+  "requires": [
+   {
+    "type": "hollyhock",
+    "amount": 1
+   },
+   {
+    "type": "potflour",
+    "amount": 1
+   },
+   {
+    "type": "potwater",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryherbaltea",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.herbalism",
+  "sortWeight": 5000500
+ },
+ {
+  "name": "ambry.herbalist.smokebrazier",
+  "cooldown": 120.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "ambrysmokeherbs",
+    "amount": 5
+   },
+   {
+    "type": "copperingot",
+    "amount": 8
+   },
+   {
+    "type": "stonerubble",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysmokebrazier",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.herbalism",
+  "sortWeight": 5000510
+ }
+]

@@ -1,0 +1,268 @@
+[
+ {
+  "name": "ambry.jobblockcrafter.hempworkshop",
+  "cooldown": 180.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 15
+   },
+   {
+    "type": "copperingot",
+    "amount": 5
+   },
+   {
+    "type": "hemp",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryhempworkshop",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000210
+ },
+ {
+  "name": "ambry.jobblockcrafter.noticeboard",
+  "cooldown": 120.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 6
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrynoticeboard",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.tailoring",
+  "sortWeight": 5000220
+ },
+ {
+  "name": "ambry.jobblockcrafter.bakehouse",
+  "cooldown": 240.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "stonebricks",
+    "amount": 10
+   },
+   {
+    "type": "planks",
+    "amount": 10
+   },
+   {
+    "type": "copperingot",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybakehouse",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.baking",
+  "sortWeight": 5000230
+ },
+ {
+  "name": "ambry.jobblockcrafter.brewery",
+  "cooldown": 240.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 20
+   },
+   {
+    "type": "copperingot",
+    "amount": 15
+   },
+   {
+    "type": "potempty",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrybrewery",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5000240
+ },
+ {
+  "name": "ambry.jobblockcrafter.tavern",
+  "cooldown": 300.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 30
+   },
+   {
+    "type": "copperingot",
+    "amount": 10
+   },
+   {
+    "type": "ambrybarleybeer",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytavern",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.brewing",
+  "sortWeight": 5000250
+ },
+ {
+  "name": "ambry.jobblockcrafter.herbalisttable",
+  "cooldown": 240.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 15
+   },
+   {
+    "type": "linen",
+    "amount": 3
+   },
+   {
+    "type": "potempty",
+    "amount": 5
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryherbalisttable",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.herbalism",
+  "sortWeight": 5000260
+ },
+ {
+  "name": "ambry.jobblockcrafter.clockbench",
+  "cooldown": 300.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 15
+   },
+   {
+    "type": "brassparts",
+    "amount": 8
+   },
+   {
+    "type": "glasspiece",
+    "amount": 3
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryclockbench",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5000270
+ },
+ {
+  "name": "ambry.jobblockcrafter.wonderwell",
+  "cooldown": 900.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "stonebricks",
+    "amount": 40
+   },
+   {
+    "type": "planks",
+    "amount": 200
+   },
+   {
+    "type": "potwater",
+    "amount": 20
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrywonderwell",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.trading",
+  "sortWeight": 5000280
+ },
+ {
+  "name": "ambry.jobblockcrafter.wonderfountain",
+  "cooldown": 1200.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "stonebricks",
+    "amount": 80
+   },
+   {
+    "type": "copperingot",
+    "amount": 250
+   },
+   {
+    "type": "candle",
+    "amount": 100
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrywonderfountain",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.trading",
+  "sortWeight": 5000290
+ },
+ {
+  "name": "ambry.jobblockcrafter.wonderstatue",
+  "cooldown": 1500.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "goldingot",
+    "amount": 150
+   },
+   {
+    "type": "stonebricks",
+    "amount": 60
+   },
+   {
+    "type": "copperingot",
+    "amount": 100
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrywonderstatue",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.trading",
+  "sortWeight": 5000300
+ }
+]

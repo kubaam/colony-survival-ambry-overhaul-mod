@@ -1,0 +1,47 @@
+[
+ {
+  "key": "northernlights",
+  "name": "Northern Lights",
+  "thc": 18,
+  "cbd": 0.5,
+  "hours": 20,
+  "box": 6,
+  "science": "ambry.hempstrains"
+ },
+ {
+  "key": "whitewidow",
+  "name": "White Widow",
+  "thc": 21,
+  "cbd": 0.5,
+  "hours": 30,
+  "box": 8,
+  "science": "ambry.hempstrains"
+ },
+ {
+  "key": "charlottesweb",
+  "name": "Charlotte's Web",
+  "thc": 0.3,
+  "cbd": 17,
+  "hours": 24,
+  "box": 7,
+  "science": "ambry.hempstrains"
+ },
+ {
+  "key": "amnesiahaze",
+  "name": "Amnesia Haze",
+  "thc": 24,
+  "cbd": 0.3,
+  "hours": 48,
+  "box": 12,
+  "science": "ambry.hempbreeding"
+ },
+ {
+  "key": "gorillaglue",
+  "name": "Gorilla Glue",
+  "thc": 28,
+  "cbd": 0.1,
+  "hours": 44,
+  "box": 9,
+  "science": "ambry.hempbreeding"
+ }
+]

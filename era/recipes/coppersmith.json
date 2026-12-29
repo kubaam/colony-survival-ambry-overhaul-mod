@@ -1,0 +1,79 @@
+[
+ {
+  "name": "ambry.coppersmith.weaponrack",
+  "cooldown": 120.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 6
+   },
+   {
+    "type": "copperingot",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryweaponrack",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.anvil",
+  "sortWeight": 5000340
+ },
+ {
+  "name": "ambry.coppersmith.toolcart",
+  "cooldown": 120.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 8
+   },
+   {
+    "type": "copperingot",
+    "amount": 8
+   },
+   {
+    "type": "coppertools",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytoolcart",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.anvil",
+  "sortWeight": 5000350
+ },
+ {
+  "name": "ambry.coppersmith.streetlamp",
+  "cooldown": 90.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "copperingot",
+    "amount": 2
+   },
+   {
+    "type": "torch",
+    "amount": 2
+   },
+   {
+    "type": "planks",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrystreetlamp",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.anvil",
+  "sortWeight": 5000360
+ }
+]

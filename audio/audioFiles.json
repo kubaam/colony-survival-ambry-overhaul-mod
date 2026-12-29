@@ -1,0 +1,658 @@
+[
+ {
+  "clipCollectionName": "ambrymetal",
+  "range": 18,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetal0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetal1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetal2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetal3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrymetalsmall",
+  "range": 12,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetalsmall0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetalsmall1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymetalsmall2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrywood",
+  "range": 16,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrywood0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrywood1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrywood2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrywood3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrystone",
+  "range": 16,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrystone0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrystone1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrystone2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrystone3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrysaw",
+  "range": 14,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysaw0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysaw1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysaw2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysaw3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryscratch",
+  "range": 8,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryscratch0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryscratch1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryscratch2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryscratch3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.3
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryratchet",
+  "range": 11,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryratchet0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryratchet1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryratchet2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrysnip",
+  "range": 9,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysnip0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysnip1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysnip2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrypour",
+  "range": 10,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrypour0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.4
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrypour1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.4
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrypour2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.4
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrydig",
+  "range": 14,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrydig0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrydig1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrydig2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrydig3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryswish",
+  "range": 12,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryswish0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryswish1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryswish2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryswish3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryrustle",
+  "range": 9,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrustle0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrustle1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrustle2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrustle3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.35
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryrifle",
+  "range": 48,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrifle0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.63
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrifle1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.63
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryrifle2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.63
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrymachinegun",
+  "range": 48,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymachinegun0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymachinegun1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.55
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrygrowl",
+  "range": 26,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl4.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygrowl5.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrygroan",
+  "range": 30,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygroan0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.7
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygroan1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.7
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygroan2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.7
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrygroan3.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.7
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryclaw",
+  "range": 22,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryclaw0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryclaw1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryclaw2.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.6
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrysteam",
+  "range": 18,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysteam0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrysteam1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.5
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrymixer",
+  "range": 18,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymixer0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrymixer1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambryelectric",
+  "range": 14,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryelectric0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.4
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambryelectric1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.4
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrybubbling",
+  "range": 12,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrybubbling0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrybubbling1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.45
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrycreak",
+  "range": 36,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrycreak0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.8
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrycreak1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.8
+   }
+  ]
+ },
+ {
+  "clipCollectionName": "ambrycrash",
+  "range": 44,
+  "fileList": [
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrycrash0.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.95
+   },
+   {
+    "audioGroup": "Effects",
+    "path": "./ambrycrash1.ogg",
+    "pitchMinimum": 0.94,
+    "pitchMaximum": 1.06,
+    "volume": 0.95
+   }
+  ]
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "name": "ambry.tailorshop.carpetred",
+  "cooldown": 60.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "linen",
+    "amount": 1
+   },
+   {
+    "type": "planks",
+    "amount": 1
+   },
+   {
+    "type": "alkanet",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycarpetred",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "pipliz.tailoring",
+  "sortWeight": 5000170
+ },
+ {
+  "name": "ambry.tailorshop.infirmary",
+  "cooldown": 120.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "linen",
+    "amount": 5
+   },
+   {
+    "type": "planks",
+    "amount": 8
+   },
+   {
+    "type": "berry",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryinfirmary",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.tailoring",
+  "sortWeight": 5000180
+ },
+ {
+  "name": "ambry.tailorshop.scarecrow",
+  "cooldown": 90.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "straw",
+    "amount": 6
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   },
+   {
+    "type": "planks",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryscarecrow",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.tailoring",
+  "sortWeight": 5000190
+ },
+ {
+  "name": "ambry.tailorshop.marketstall",
+  "cooldown": 150.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 8
+   },
+   {
+    "type": "linen",
+    "amount": 3
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymarketstall",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.tailoring",
+  "sortWeight": 5000200
+ }
+]

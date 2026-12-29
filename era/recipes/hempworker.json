@@ -1,0 +1,364 @@
+[
+ {
+  "name": "ambry.hempworker.hemptea",
+  "cooldown": 40.0,
+  "defaultLimit": 20,
+  "requires": [
+   {
+    "type": "hemp",
+    "amount": 1
+   },
+   {
+    "type": "potwater",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryhemptea",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000830
+ },
+ {
+  "name": "ambry.hempworker.spacecake",
+  "cooldown": 60.0,
+  "defaultLimit": 30,
+  "requires": [
+   {
+    "type": "ambrywhitewidow",
+    "amount": 2
+   },
+   {
+    "type": "potflour",
+    "amount": 1
+   },
+   {
+    "type": "firewood",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryspacecake",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000840
+ },
+ {
+  "name": "ambry.hempworker.cbdoil",
+  "cooldown": 60.0,
+  "defaultLimit": 40,
+  "requires": [
+   {
+    "type": "ambrycharlottesweb",
+    "amount": 5
+   },
+   {
+    "type": "potempty",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycbdoil",
+    "amount": 3
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000850
+ },
+ {
+  "name": "ambry.hempworker.hempcrete",
+  "cooldown": 45.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "hemp",
+    "amount": 3
+   },
+   {
+    "type": "clay",
+    "amount": 2
+   },
+   {
+    "type": "stonerubble",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryhempcrete",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000860
+ },
+ {
+  "name": "ambry.hempworker.growbox",
+  "cooldown": 180.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 8
+   },
+   {
+    "type": "copperingot",
+    "amount": 10
+   },
+   {
+    "type": "glasspiece",
+    "amount": 4
+   },
+   {
+    "type": "linen",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrygrowbox",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hempgrow",
+  "sortWeight": 5000870
+ },
+ {
+  "name": "ambry.hempworker.jointnorthernlights",
+  "cooldown": 45.0,
+  "defaultLimit": 40,
+  "requires": [
+   {
+    "type": "ambrynorthernlights",
+    "amount": 3
+   },
+   {
+    "type": "hemp",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryjoint",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000880
+ },
+ {
+  "name": "ambry.hempworker.jointwhitewidow",
+  "cooldown": 45.0,
+  "defaultLimit": 40,
+  "requires": [
+   {
+    "type": "ambrywhitewidow",
+    "amount": 3
+   },
+   {
+    "type": "hemp",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryjoint",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "ambry.hempstrains",
+  "sortWeight": 5000890
+ },
+ {
+  "name": "ambry.hempworker.jointamnesiahaze",
+  "cooldown": 45.0,
+  "defaultLimit": 40,
+  "requires": [
+   {
+    "type": "ambryamnesiahaze",
+    "amount": 3
+   },
+   {
+    "type": "hemp",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryjoint",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5000900
+ },
+ {
+  "name": "ambry.hempworker.jointgorillaglue",
+  "cooldown": 45.0,
+  "defaultLimit": 40,
+  "requires": [
+   {
+    "type": "ambrygorillaglue",
+    "amount": 3
+   },
+   {
+    "type": "hemp",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryjoint",
+    "amount": 6
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5000910
+ },
+ {
+  "name": "ambry.hempworker.rosinnorthernlights",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambrynorthernlights",
+    "amount": 10
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrosinnorthernlights",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5000920
+ },
+ {
+  "name": "ambry.hempworker.rosinwhitewidow",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambrywhitewidow",
+    "amount": 10
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrosinwhitewidow",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5000930
+ },
+ {
+  "name": "ambry.hempworker.rosincharlottesweb",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambrycharlottesweb",
+    "amount": 10
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrosincharlottesweb",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hemprosin",
+  "sortWeight": 5000940
+ },
+ {
+  "name": "ambry.hempworker.rosinamnesiahaze",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambryamnesiahaze",
+    "amount": 10
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrosinamnesiahaze",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5000950
+ },
+ {
+  "name": "ambry.hempworker.rosingorillaglue",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambrygorillaglue",
+    "amount": 10
+   },
+   {
+    "type": "potwater",
+    "amount": 2
+   },
+   {
+    "type": "linen",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrosingorillaglue",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.hempbreeding",
+  "sortWeight": 5000960
+ }
+]

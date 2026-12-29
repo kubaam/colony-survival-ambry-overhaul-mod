@@ -1,0 +1,78 @@
+[
+ {
+  "identifier": "ambry.northernlights",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "fertileRequirement": 8,
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "ambrynorthernlights1",
+   "ambrynorthernlights2",
+   "ambrynorthernlights3",
+   "ambrynorthernlights4"
+  ]
+ },
+ {
+  "identifier": "ambry.whitewidow",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "fertileRequirement": 8,
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "ambrywhitewidow1",
+   "ambrywhitewidow2",
+   "ambrywhitewidow3",
+   "ambrywhitewidow4"
+  ]
+ },
+ {
+  "identifier": "ambry.charlottesweb",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "fertileRequirement": 8,
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "ambrycharlottesweb1",
+   "ambrycharlottesweb2",
+   "ambrycharlottesweb3",
+   "ambrycharlottesweb4"
+  ]
+ },
+ {
+  "identifier": "ambry.amnesiahaze",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "fertileRequirement": 8,
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "ambryamnesiahaze1",
+   "ambryamnesiahaze2",
+   "ambryamnesiahaze3",
+   "ambryamnesiahaze4"
+  ]
+ },
+ {
+  "identifier": "ambry.gorillaglue",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "fertileRequirement": 8,
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "ambrygorillaglue1",
+   "ambrygorillaglue2",
+   "ambrygorillaglue3",
+   "ambrygorillaglue4"
+  ]
+ },
+ {
+  "fertileRequirement": 8,
+  "identifier": "pipliz.hempfarmer",
+  "npcType": "pipliz.hempfarmer",
+  "patchType": "simpleFarm",
+  "shouldTurnArableIntoDirt": true,
+  "stages": [
+   "hempstage1",
+   "hempstage2"
+  ]
+ }
+]

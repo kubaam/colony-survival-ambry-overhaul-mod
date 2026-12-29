@@ -1,0 +1,78 @@
+[
+ {
+  "key": "default",
+  "shown": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools",
+   "stonetools",
+   "notools"
+  ],
+  "usable": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools",
+   "stonetools",
+   "notools"
+  ],
+  "useMultiplier": 1.0
+ },
+ {
+  "key": "stonemin",
+  "shown": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools",
+   "stonetools"
+  ],
+  "usable": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools",
+   "stonetools"
+  ],
+  "useMultiplier": 1.0
+ },
+ {
+  "key": "coppermin",
+  "shown": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools"
+  ],
+  "usable": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools",
+   "coppertools"
+  ],
+  "useMultiplier": 1.0
+ },
+ {
+  "key": "bronzemin",
+  "shown": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools"
+  ],
+  "usable": [
+   "ambrypowertools",
+   "steeltools",
+   "bronzetools",
+   "irontools"
+  ],
+  "useMultiplier": 1.0
+ }
+]
