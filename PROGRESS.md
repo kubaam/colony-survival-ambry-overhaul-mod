@@ -12,6 +12,8 @@
 
 **Real water (`mod/client/RealWater.cs`, `mod/client/shader/water.py`):** reflections, clear shallows, waves, wet shore and foam, own look under water; `ambrywaves.png` comes from `shader/waves.py`. Shown in a test copy with ground, trees and surfaces at seven times of day; +1.33 ms at the lake, +0.62 ms at the shore. After an error the water of the game comes back. **Open:** leaving and rejoining a world, real walking into the water, fog, caves, waterfalls, shores without sand; reflections can end in straight edges when looking down.
 
+**New town models (`render/town.sh`, `render/town.py`, `HempLook.cs`):** bed, crate, all red roof pieces, guard's post, furnace, crossbow, torches, anvil, strongbox, tool cart and scroll shelves are detailed models on one sheet; `render/town` is not in the repository. The crate is a mesh of the server too (75 KB), so it needs `render/town/crate.ply`. No measurable rise of frame time in three town views. **Open:** blue, straw and plank roofs and steel and copper strongboxes keep the old look. `erabuild.py` needs scipy, which the installed Python 3.13 no longer has: the crate entry was added to `render/era/overrides.json` by hand, exactly as the script writes it.
+
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
 Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
 

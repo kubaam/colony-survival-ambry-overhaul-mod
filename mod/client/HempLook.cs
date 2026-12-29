@@ -12,14 +12,14 @@ using UnityEngine.Rendering;
 namespace AmbryVisuals
 {
     /// <summary>
-    /// Detailed hemp. The game's importer gives every face its own normal, stops at 65,000 corners and shrinks textures to 256 px,
-    /// so the server sends plain plants. Here their renderers get a smooth mesh and a material with its own 2K sheet instead.
-    /// Files come from render/hempreal.py and render/hempstation.py: one gzipped "type name".level.mesh for each plant, station and level of detail
-    /// and the sheets of plants (sheet_*.png) and stations (station_*.png) in the folder below.
+    /// Detailed hemp and town. The game's importer gives every face its own normal, stops at 65,000 corners and shrinks textures to 256 px,
+    /// so the server sends plain models. Here their renderers get a smooth mesh and a material with its own 2K sheet instead.
+    /// Files come from render/hempreal.py, render/hempstation.py and render/town.py: one gzipped "type name".level.mesh for each model and level of detail
+    /// and the sheets of plants (sheet_*.png), stations (station_*.png) and the town (town_*.png) in the folders below.
     /// </summary>
     public sealed class HempLook
     {
-        private const string Folder = "gamedata/mods/AmbryColonists/client/hemp";
+        private const string Folder = "gamedata/mods/AmbryColonists/client/hemp", TownFolder = "gamedata/mods/AmbryColonists/client/town";
         private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
         private static readonly Type Renderer = typeof(WorldRenderer.MeshedBlockListRenderer);
@@ -28,6 +28,18 @@ namespace AmbryVisuals
         private static readonly string[] Stations = { "ambryhempworkshop", "ambrygrowbox" };
         /// <summary>A placed station has the type of its rotation. The game turns every block by a matrix of its own, so all four use one mesh.</summary>
         private static readonly string[] Rotations = { "", "x+", "x-", "z+", "z-" };
+        /// <summary>Types of the town that wear the model of another one.</summary>
+        private static readonly Dictionary<string, string[]> Alike = new Dictionary<string, string[]>
+        {
+            { "guardbownightjob", new[] { "guardbownightjob", "guardbowdayjob" } },
+            { "rooftiledinsidecorner", new[] { "rooftiledinsidecornera", "rooftiledinsidecornerb" } },
+            { "rooftiledoutsidecorner", new[] { "rooftiledoutsidecornera", "rooftiledoutsidecornerb" } },
+            { "rooftiledv90", new[] { "rooftiledv90a", "rooftiledv90b" } },
+            { "rooftiledv", new[] { "rooftiledvfront", "rooftiledvback" } },
+            { "torchx+", new[] { "torchx+", "torchx-", "torchz+", "torchz-" } }
+        };
+        /// <summary>The town shows a full model only while one of its kind stands this near, in metres; beds are many and mostly behind walls.</summary>
+        private const float Near = 12f, NearBed = 3f, NearRoof = 10f, Leave = 2f;
         /// <summary>Corners of hemp triangles in the loaded world: past this many the picture stutters, whatever the game allows.</summary>
         private const long MostIndices = 24000000;
 
@@ -38,20 +50,32 @@ namespace AmbryVisuals
             public Material Material;
         }
 
+        /// <summary>What a renderer of the town showed before, for the way back.</summary>
+        private sealed class Before
+        {
+            public Mesh Mesh;
+            public Vector2 Layer;
+            public Pipliz.Vector3Int? Below;
+        }
+
         /// <summary>For every plant and station its meshes from the plainest to the finest; missing ones are null.</summary>
         private readonly Dictionary<string, Mesh[]> meshes = new Dictionary<string, Mesh[]>();
+        private readonly Dictionary<string, Mesh[]> townMeshes = new Dictionary<string, Mesh[]>();
         private readonly Queue<string> unread = new Queue<string>();
-        private readonly Look plants = new Look(), stations = new Look();
-        private Material basis;
+        private readonly Look plants = new Look(), stations = new Look(), town = new Look();
+        private readonly Dictionary<WorldRenderer.MeshedBlockListRenderer, Before> before = new Dictionary<WorldRenderer.MeshedBlockListRenderer, Before>();
+        private readonly HashSet<string> close = new HashSet<string>();
+        private Material basis, townBasis;
+        private string townState = "town not loaded", townError;
         private float nextLook;
         private bool loaded;
 
-        public string State { get; private set; }
+        private string hempState = "hemp not loaded";
 
-        public HempLook()
-        {
-            State = "hemp not loaded";
-        }
+        /// <summary>Why the town went back to its old models, or null.</summary>
+        public string TownError { get { return townError; } }
+
+        public string State { get { return hempState + ", " + (townError == null ? townState : "town off: " + townError); } }
 
         /// <summary>Call every frame outside a world: reads one file a turn, so the first world already shows the detailed models.</summary>
         public void Preload()
@@ -64,14 +88,31 @@ namespace AmbryVisuals
             else if (unread.Count > 0)                                                       // all at once would freeze the game for seconds
             {
                 string path = unread.Dequeue();
-                string[] parts = Path.GetFileNameWithoutExtension(path).Split('.');
-                Mesh[] levels;
-                if (!meshes.TryGetValue(parts[0], out levels))
+                if (Path.GetFileName(Path.GetDirectoryName(path)) != Path.GetFileName(TownFolder))
                 {
-                    meshes[parts[0]] = levels = new Mesh[Levels.Length];
+                    Add(meshes, path);
+                    return;
                 }
-                levels[Array.IndexOf(Levels, parts[1])] = Read(path);
+                try
+                {
+                    Add(townMeshes, path);
+                }
+                catch (Exception exception)                                                  // the town must not take the hemp with it
+                {
+                    EndTown(exception);
+                }
             }
+        }
+
+        private static void Add(Dictionary<string, Mesh[]> models, string path)
+        {
+            string[] parts = Path.GetFileNameWithoutExtension(path).Split('.');
+            Mesh[] levels;
+            if (!models.TryGetValue(parts[0], out levels))
+            {
+                models[parts[0]] = levels = new Mesh[Levels.Length];
+            }
+            levels[Array.IndexOf(Levels, parts[1])] = Read(path);
         }
 
         /// <summary>Call every frame while the player is in a world; it looks once a second.</summary>
@@ -83,6 +124,17 @@ namespace AmbryVisuals
                 return;
             }
             nextLook = Time.unscaledTime + (unread.Count > 0 ? .1f : 1f);
+            if (townError == null && townMeshes.Count > 0)
+            {
+                try
+                {
+                    ShowTown();
+                }
+                catch (Exception exception)
+                {
+                    EndTown(exception);
+                }
+            }
             if (meshes.Count == 0)
             {
                 return;
@@ -102,24 +154,145 @@ namespace AmbryVisuals
                 Mesh mesh = Pick(model.Value, look == plants ? level : stationLevel);
                 Material material = look.Material;
                 bool found = false;
-                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key))
+                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key, RotationsOf(model.Key)))
                 {
                     found = true;
                     if (renderer.Mesh == mesh && renderer.Material == material)
                     {
                         continue;
                     }
-                    Renderer.GetProperty("Mesh", Hidden).SetValue(renderer, mesh, null);
-                    Renderer.GetProperty("Material", Hidden).SetValue(renderer, material, null);
-                    Renderer.GetProperty("MeshUV2", Hidden).SetValue(renderer, Rendering.CompressUV(new int4(0, 0, 0, 0)), null);   // the only layer of the sheets
-                    ((System.Collections.IDictionary)Renderer.GetField("visibilityDataByMatrix", Hidden).GetValue(renderer)).Clear();   // bounds of the old mesh
+                    Dress(renderer, mesh, material, Rendering.CompressUV(new int4(0, 0, 0, 0)));  // the only layer of the sheets
                 }
                 if (found)
                 {
                     swapped++;
                 }
             }
-            State = "hemp " + swapped + " of " + meshes.Count + " models detailed, plants " + Levels[level] + ", stations " + Levels[stationLevel] + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+            hempState = "hemp " + swapped + " of " + meshes.Count + " models detailed, plants " + Levels[level] + ", stations " + Levels[stationLevel] + (unread.Count > 0 ? ", " + unread.Count + " to read" : "");
+        }
+
+        private static void Dress(WorldRenderer.MeshedBlockListRenderer renderer, Mesh mesh, Material material, Vector2 layer)
+        {
+            Renderer.GetProperty("Mesh", Hidden).SetValue(renderer, mesh, null);
+            Renderer.GetProperty("Material", Hidden).SetValue(renderer, material, null);
+            Renderer.GetProperty("MeshUV2", Hidden).SetValue(renderer, layer, null);
+            ((System.Collections.IDictionary)Renderer.GetField("visibilityDataByMatrix", Hidden).GetValue(renderer)).Clear();   // bounds of the old mesh
+        }
+
+        /// <summary>Buildings, beds, lights and stations: the plain model everywhere, the full one for the kinds that stand near the player.</summary>
+        private void ShowTown()
+        {
+            Material current = WorldRenderer.GetMeshMaterial(true, false, false);
+            if (town.Material == null || townBasis != current)
+            {
+                townBasis = current;
+                Dress(town, current);
+            }
+            Vector3 eye = FloatingOrigin.FakeToReal(PlayerCamera.GetCamera(SeatIndex.Primary).transform.position);
+            bool rich = (SettingsVideo.EDetailCount)SavedVariables.Get.DetailRenderIndex == SettingsVideo.EDetailCount.Maximum;   // with fewer corners allowed the game would hide far chunks instead
+            Dictionary<string, HashSet<WorldRenderer.MeshedBlockListRenderer>> shown = new Dictionary<string, HashSet<WorldRenderer.MeshedBlockListRenderer>>();
+            foreach (KeyValuePair<string, Mesh[]> model in townMeshes)
+            {
+                HashSet<WorldRenderer.MeshedBlockListRenderer> found = new HashSet<WorldRenderer.MeshedBlockListRenderer>();
+                string[] types;
+                foreach (string type in Alike.TryGetValue(model.Key, out types) ? types : new[] { model.Key })
+                {
+                    found.UnionWith(RenderersOf(type, Rotations.Length));
+                }
+                if (found.Count == 0)
+                {
+                    continue;
+                }
+                shown[model.Key] = found;
+                float reach = model.Key == "bed" ? NearBed : model.Key.StartsWith("roof", StringComparison.Ordinal) ? NearRoof : Near;
+                if (rich && IsNear(found, eye, close.Contains(model.Key) ? reach + Leave : reach))
+                {
+                    close.Add(model.Key);
+                }
+                else
+                {
+                    close.Remove(model.Key);
+                }
+            }
+            foreach (WorldRenderer.MeshedBlockListRenderer old in new List<WorldRenderer.MeshedBlockListRenderer>(before.Keys))
+            {
+                bool alive = false;
+                foreach (HashSet<WorldRenderer.MeshedBlockListRenderer> found in shown.Values)
+                {
+                    alive |= found.Contains(old);
+                }
+                if (!alive)
+                {
+                    before.Remove(old);                                                      // from a world that was left
+                }
+            }
+            foreach (KeyValuePair<string, HashSet<WorldRenderer.MeshedBlockListRenderer>> model in shown)
+            {
+                Mesh mesh = Pick(townMeshes[model.Key], close.Contains(model.Key) ? Levels.Length - 1 : 0);
+                foreach (WorldRenderer.MeshedBlockListRenderer renderer in model.Value)
+                {
+                    if (mesh == null || renderer.Mesh == mesh && renderer.Material == town.Material)
+                    {
+                        continue;
+                    }
+                    if (!before.ContainsKey(renderer))
+                    {
+                        before[renderer] = new Before { Mesh = renderer.Mesh, Layer = renderer.MeshUV2, Below = renderer.MeshUV2Offset };
+                    }
+                    Dress(renderer, mesh, town.Material, Rendering.CompressUV(new int4(0, 0, 0, 0)));
+                    Renderer.GetProperty("MeshUV2Offset", Hidden).SetValue(renderer, null, null);   // gables no longer borrow the block below
+                }
+            }
+            townState = "town " + shown.Count + " of " + townMeshes.Count + " models, full: " + string.Join(" ", close);
+        }
+
+        private static bool IsNear(HashSet<WorldRenderer.MeshedBlockListRenderer> renderers, Vector3 eye, float reach)
+        {
+            foreach (WorldRenderer.MeshedBlockListRenderer renderer in renderers)
+            {
+                var each = renderer.GetChunks().GetEnumerator();
+                while (each.MoveNext())
+                {
+                    Vector3 corner = each.Current.key.Vector;
+                    if (new Bounds(corner + Vector3.one * 8f, Vector3.one * 16f).SqrDistance(eye) > reach * reach)
+                    {
+                        continue;
+                    }
+                    var data = each.Current.value.Data;
+                    for (int i = 0; i < data.Count; i++)
+                    {
+                        var instances = data[i].Instances;
+                        for (int k = 0; k < instances.Count; k++)
+                        {
+                            var at = instances[k].Position;
+                            if ((corner + new Vector3(at.x, at.y, at.z) - eye).sqrMagnitude < reach * reach)
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Gives the town its old models back for the rest of the session.</summary>
+        private void EndTown(Exception exception)
+        {
+            townError = exception.ToString();
+            townMeshes.Clear();
+            GiveBack();
+        }
+
+        private void GiveBack()
+        {
+            foreach (KeyValuePair<WorldRenderer.MeshedBlockListRenderer, Before> old in before)
+            {
+                Dress(old.Key, old.Value.Mesh, old.Key.Material, old.Value.Layer);
+                Renderer.GetProperty("MeshUV2Offset", Hidden).SetValue(old.Key, old.Value.Below, null);
+                old.Key.RefreshTerrainMaterial();
+            }
+            before.Clear();
         }
 
         private static void Dress(Look look, Material basis)
@@ -136,11 +309,16 @@ namespace AmbryVisuals
             return Array.IndexOf(Stations, name) < 0 ? plants : stations;
         }
 
+        private static int RotationsOf(string name)
+        {
+            return Array.IndexOf(Stations, name) < 0 ? 1 : Rotations.Length;
+        }
+
         /// <summary>The game's renderers of a model, each once: the rotations of a station usually share one.</summary>
-        private static HashSet<WorldRenderer.MeshedBlockListRenderer> RenderersOf(string name)
+        private static HashSet<WorldRenderer.MeshedBlockListRenderer> RenderersOf(string name, int rotations)
         {
             HashSet<WorldRenderer.MeshedBlockListRenderer> found = new HashSet<WorldRenderer.MeshedBlockListRenderer>();
-            for (int i = 0; i < (Array.IndexOf(Stations, name) < 0 ? 1 : Rotations.Length); i++)
+            for (int i = 0; i < rotations; i++)
             {
                 ItemTypes.ItemType type;
                 WorldRenderer.MeshedBlockListRenderer renderer;
@@ -192,7 +370,7 @@ namespace AmbryVisuals
                 {
                     continue;
                 }
-                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key))
+                foreach (WorldRenderer.MeshedBlockListRenderer renderer in RenderersOf(model.Key, RotationsOf(model.Key)))
                 {
                     long count = Count(renderer);
                     for (int i = 0; i < total.Length; i++)
@@ -228,12 +406,14 @@ namespace AmbryVisuals
 
         private void Load()
         {
+            LoadTown();
             if (!Directory.Exists(Folder))
             {
-                State = "hemp: no folder " + Folder;
+                hempState = "hemp: no folder " + Folder;
                 return;
             }
-            bool plantsDyed = Dye(plants, "sheet_"), stationsDyed = Dye(stations, "station_");
+            string missing = Dye(plants, Folder, "sheet_"), missingStations = Dye(stations, Folder, "station_");
+            bool plantsDyed = missing == null, stationsDyed = missingStations == null;
             foreach (string level in Levels)
             {
                 foreach (string path in Directory.GetFiles(Folder, "*." + level + ".mesh"))
@@ -244,16 +424,38 @@ namespace AmbryVisuals
                     }
                 }
             }
-            State = (plantsDyed && stationsDyed ? "hemp: " : State + ", ") + unread.Count + " meshes found";
+            hempState = "hemp: " + missing + missingStations + unread.Count + " meshes found";
         }
 
-        /// <summary>Reads the sheets of one kind; the last one, light in red, is optional.</summary>
-        private bool Dye(Look look, string prefix)
+        private void LoadTown()
+        {
+            if (!Directory.Exists(TownFolder))
+            {
+                townState = "town: no folder " + TownFolder;
+                return;
+            }
+            string missing = Dye(town, TownFolder, "town_");
+            if (missing != null)
+            {
+                townState = "town: " + missing;
+                return;
+            }
+            foreach (string level in Levels)
+            {
+                foreach (string path in Directory.GetFiles(TownFolder, "*." + level + ".mesh"))
+                {
+                    unread.Enqueue(path);
+                }
+            }
+        }
+
+        /// <summary>Reads the sheets of one kind; the last one, light in red, is optional. Gives back what is wrong, or null.</summary>
+        private static string Dye(Look look, string folder, string prefix)
         {
             string[] names = { "albedo", "normal", "hss", "glow" };
             for (int i = 0; i < names.Length; i++)
             {
-                string path = Path.Combine(Folder, prefix + names[i] + ".png");
+                string path = Path.Combine(folder, prefix + names[i] + ".png");
                 if (i == 3 && !File.Exists(path))
                 {
                     look.Sheets[i] = Layer(1, 1, new[] { new Color32(0, 255, 255, 255) }, true);         // as the game's neutral.png: no light, vertex colours count
@@ -262,13 +464,12 @@ namespace AmbryVisuals
                 Texture2D picture = new Texture2D(2, 2, TextureFormat.RGBA32, false, i > 0);
                 if (!File.Exists(path) || !picture.LoadImage(File.ReadAllBytes(path)))
                 {
-                    State = "hemp: cannot read " + path;
-                    return false;
+                    return "cannot read " + path + ", ";
                 }
                 look.Sheets[i] = Layer(picture.width, picture.height, picture.GetPixels32(), i > 0);
                 UnityEngine.Object.Destroy(picture);
             }
-            return true;
+            return null;
         }
 
         private static Texture2DArray Layer(int width, int height, Color32[] pixels, bool linear)
@@ -290,7 +491,7 @@ namespace AmbryVisuals
             {
                 if (new string(reader.ReadChars(4)) != "AMSH")
                 {
-                    throw new InvalidDataException(path + " is not a hemp mesh");
+                    throw new InvalidDataException(path + " is not a mesh of this mod");
                 }
                 int corners = reader.ReadInt32(), triangles = reader.ReadInt32();
                 if (corners < 3 || corners > 2000000 || triangles < 1 || triangles > 4000000)

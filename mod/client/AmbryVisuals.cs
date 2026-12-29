@@ -39,6 +39,7 @@ namespace AmbryVisuals
         private readonly Foley foley = new Foley();
         private readonly HempLook hemp = new HempLook();
         private bool hempBroken;
+        private bool townReported;
         private bool treesReported;
         private bool groundReported, standingBroken;
         private string waterReported;
@@ -199,6 +200,11 @@ namespace AmbryVisuals
                 else
                 {
                     hemp.Preload();
+                }
+                if (hemp.TownError != null && !townReported)
+                {
+                    townReported = true;
+                    Report("town off: " + hemp.TownError);
                 }
             }
             catch (Exception exception)

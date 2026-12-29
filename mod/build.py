@@ -85,7 +85,7 @@ table = {}
 for q in sorted((here / 'render/mesh').glob('table*.json')): table.update(load(q))
 shutil.copytree(here / 'render/mesh', out / 'meshes/blocks', ignore=shutil.ignore_patterns('table*.json')); save(out / 'blockmodels.json', table)
 assert all((out / 'meshes/blocks' / v).exists() for v in table.values()); print(len(table), 'block models')
-shutil.copytree(era_, out / 'era', ignore=shutil.ignore_patterns('words_*', 'files.json', 'textures*')); era_files = load(era_ / 'files.json')
+shutil.copytree(era_, out / 'era', ignore=shutil.ignore_patterns('words_*', 'files.json', 'textures*')); era_files = load(era_ / 'files.json'); shutil.copy(here / 'render/town/crate.ply', out / 'era/meshes')      # the server's crate; overrides.json points at it
 shutil.copytree(here / 'render/trees', out / 'meshes/trees'); shutil.copy(here / 'mod/names.json', out)
 save(out / 'stances.json', {j: anim.stance(m) for j, m in sorted(meshes_.items()) if anim.stance(m)})
 (out / 'client').mkdir()
@@ -93,6 +93,7 @@ for q in ('AmbryVisuals.dll', 'AmbryLook.dll', 'install.ps1', 'Loader.cs', 'Ambr
 for q in ('mod/client/shader/ambryground.bundle', 'mod/client/shader/ambrytrees.bundle', 'mod/client/shader/ambrychips.bundle', 'mod/client/shader/ambrywater.bundle', 'mod/client/shader/ambrywaves.png', 'render/leaves/trees.gz', 'render/surfaces/surfaces.bin', 'render/surfaces_credits.md'): shutil.copy(here / q, out / 'client')   # trees.gz comes from render/leaves.py, surfaces.bin from render/surfaces.py
 (out / 'client/hemp').mkdir(); import subprocess
 for q in ('hempreal', 'hempstation'): subprocess.run([sys.executable, str(here / f'render/{q}.py'), str(out / 'client/hemp')], check=True)   # detailed hemp: the server never sends these files
+shutil.copytree(here / 'render/town', out / 'client/town', ignore=shutil.ignore_patterns('*.ply', '*.log'))      # detailed town from render/town.sh, not sent either
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
 save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.16.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,

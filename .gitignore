@@ -21,4 +21,5 @@ render/human_assets/
 mod/client/shader/*.bundle
 mod/client/shader/*.dxbc
 render/leaves/
+render/town/
 render/surfaces/

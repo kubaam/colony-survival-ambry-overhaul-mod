@@ -124,7 +124,8 @@ def main():
     areas.append({**next(j for j in load('areajobs.json') if j['identifier'] == 'pipliz.hempfarmer'), 'fertileRequirement': HEMPSOIL})     # the game's own hemp wanted a marsh
     soil = {k: {'blockFertility': v.get('blockFertility', 0) | HEMPSOIL} for k, v in load('types.json').items() if v.get('blockFertility') or k in ('sand', 'snow')}
     # the game's own field hemp looks like Charlotte's Web, the strain grown for fibre and oil
-    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {**soil, 'hempstage1': {'requiredFertilityBelow': HEMPSOIL, 'mesh': f'./meshes/{P}charlottesweb1.ply', **PLANTSKIN}, 'hempstage2': {'mesh': f'./meshes/{P}charlottesweb3.ply', **PLANTSKIN}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
+    save('growables.json', growables); save('areajobs.json', areas); save('overrides.json', {**soil, 'crate': {'mesh': './meshes/crate.ply', 'lightingTransparency': 30, 'customData': {'useNormalMap': True}},      # light as in the game's strongbox, the other full block with a mesh; the mesh comes from town.py
+        'hempstage1': {'requiredFertilityBelow': HEMPSOIL, 'mesh': f'./meshes/{P}charlottesweb1.ply', **PLANTSKIN}, 'hempstage2': {'mesh': f'./meshes/{P}charlottesweb3.ply', **PLANTSKIN}, 'hemp': {'icon': pic('rawhemp')}, 'hempfibre': {'icon': pic('rawfibre')}})
     save('strains.json', [{'key': k, 'name': s[0], 'thc': s[1], 'cbd': s[2], 'hours': s[3], 'box': s[6], 'science': f'{P}.{s[7]}'} for k, s in STRAINS.items()])      # read by Hemp.cs
     blocks = []
 
