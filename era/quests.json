@@ -1,0 +1,831 @@
+[
+ {
+  "key": "ambry.quest.0",
+  "title": "popup.inventory.quests.content.ambry0.title",
+  "description": "popup.inventory.quests.content.ambry0.description",
+  "icon": "./icons/ambrysteamengine.png",
+  "sortOrder": 1000,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.intomodernity"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.steam"
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.machinist",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrysteamengine",
+    "amount": 5
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "steelparts",
+     "amount": 20
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry0.instructions.0",
+   "popup.inventory.quests.content.ambry0.instructions.1",
+   "popup.inventory.quests.content.ambry0.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.1",
+  "title": "popup.inventory.quests.content.ambry1.title",
+  "description": "popup.inventory.quests.content.ambry1.description",
+  "icon": "./icons/ambryconcrete.png",
+  "sortOrder": 1010,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.0"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.concrete"
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.concreteworker",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryconcrete",
+    "amount": 200
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryasphalt",
+     "amount": 100
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry1.instructions.0",
+   "popup.inventory.quests.content.ambry1.instructions.1",
+   "popup.inventory.quests.content.ambry1.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.2",
+  "title": "popup.inventory.quests.content.ambry2.title",
+  "description": "popup.inventory.quests.content.ambry2.description",
+  "icon": "./icons/ambrylightbulb.png",
+  "sortOrder": 1020,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.1"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.electricity"
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.electrician",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryceilinglight",
+    "amount": 10
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryceilinglight",
+     "amount": 20
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry2.instructions.0",
+   "popup.inventory.quests.content.ambry2.instructions.1",
+   "popup.inventory.quests.content.ambry2.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.3",
+  "title": "popup.inventory.quests.content.ambry3.title",
+  "description": "popup.inventory.quests.content.ambry3.description",
+  "icon": "./icons/ambryplastic.png",
+  "sortOrder": 1030,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.2"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.chemistry"
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.chemist",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryplastic",
+    "amount": 100
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrybattery",
+     "amount": 20
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry3.instructions.0",
+   "popup.inventory.quests.content.ambry3.instructions.1",
+   "popup.inventory.quests.content.ambry3.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.4",
+  "title": "popup.inventory.quests.content.ambry4.title",
+  "description": "popup.inventory.quests.content.ambry4.description",
+  "icon": "./icons/ambryrifle.png",
+  "sortOrder": 1040,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.3"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.modernarms"
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.armourer",
+    "amount": 1
+   },
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.riflemannight",
+    "amount": 1
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryrifleammo",
+     "amount": 200
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry4.instructions.0",
+   "popup.inventory.quests.content.ambry4.instructions.1",
+   "popup.inventory.quests.content.ambry4.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.5",
+  "title": "popup.inventory.quests.content.ambry5.title",
+  "description": "popup.inventory.quests.content.ambry5.description",
+  "icon": "./icons/ambrypowertools.png",
+  "sortOrder": 1050,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.4"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.powertools"
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrypowertools",
+    "amount": 25
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrypowertools",
+     "amount": 10
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry5.instructions.0",
+   "popup.inventory.quests.content.ambry5.instructions.1"
+  ]
+ },
+ {
+  "key": "ambry.quest.6",
+  "title": "popup.inventory.quests.content.ambry6.title",
+  "description": "popup.inventory.quests.content.ambry6.description",
+  "icon": "./icons/ambrytelevision.png",
+  "sortOrder": 1060,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "ambry.quest.5"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.appliances"
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrytelevision",
+    "amount": 10
+   },
+   {
+    "type": "scienceCompleted",
+    "science": "ambry.fair1"
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "chestluxury",
+     "amount": 25
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambry6.instructions.0",
+   "popup.inventory.quests.content.ambry6.instructions.1",
+   "popup.inventory.quests.content.ambry6.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.table",
+  "title": "popup.inventory.quests.content.ambrytable.title",
+  "description": "popup.inventory.quests.content.ambrytable.description",
+  "icon": "./icons/ambryberrypie.png",
+  "sortOrder": 900,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrycabbagesoup",
+    "amount": 20
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryfishstew",
+    "amount": 30
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryberrypie",
+    "amount": 15
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryberrypie",
+     "amount": 50
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambrytable.instructions.0",
+   "popup.inventory.quests.content.ambrytable.instructions.1",
+   "popup.inventory.quests.content.ambrytable.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.roads",
+  "title": "popup.inventory.quests.content.ambryroads.title",
+  "description": "popup.inventory.quests.content.ambryroads.description",
+  "icon": "./icons/ambrystreetlamp.png",
+  "sortOrder": 910,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrycobbleroad",
+    "amount": 100
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrystreetlamp",
+    "amount": 5
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrystreetlamp",
+     "amount": 10
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryroads.instructions.0",
+   "popup.inventory.quests.content.ambryroads.instructions.1"
+  ]
+ },
+ {
+  "key": "ambry.quest.village",
+  "title": "popup.inventory.quests.content.ambryvillage.title",
+  "description": "popup.inventory.quests.content.ambryvillage.description",
+  "icon": "./icons/ambrygardenbench.png",
+  "sortOrder": 920,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrygardenbench",
+    "amount": 5
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryflowerpot",
+    "amount": 5
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrybarrel",
+    "amount": 5
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryhedge",
+    "amount": 20
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryflowerpot",
+     "amount": 10
+    },
+    {
+     "type": "ambrytimberframe",
+     "amount": 50
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryvillage.instructions.0",
+   "popup.inventory.quests.content.ambryvillage.instructions.1"
+  ]
+ },
+ {
+  "key": "ambry.quest.defence",
+  "title": "popup.inventory.quests.content.ambrydefence.title",
+  "description": "popup.inventory.quests.content.ambrydefence.description",
+  "icon": "./icons/ambryautocrossbow.png",
+  "sortOrder": 930,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambryautocrossbow",
+    "amount": 4
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryweaponrack",
+    "amount": 2
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryinfirmary",
+    "amount": 1
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "copperarrow",
+     "amount": 300
+    },
+    {
+     "type": "ambryautocrossbow",
+     "amount": 2
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambrydefence.instructions.0",
+   "popup.inventory.quests.content.ambrydefence.instructions.1",
+   "popup.inventory.quests.content.ambrydefence.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.helpers",
+  "title": "popup.inventory.quests.content.ambryhelpers.title",
+  "description": "popup.inventory.quests.content.ambryhelpers.description",
+  "icon": "./icons/ambrytoolcart.png",
+  "sortOrder": 940,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrytoolcart",
+    "amount": 2
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryscarecrow",
+    "amount": 2
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrytravelstone",
+    "amount": 2
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrytravelstone",
+     "amount": 1
+    },
+    {
+     "type": "ambrytoolcart",
+     "amount": 1
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryhelpers.instructions.0",
+   "popup.inventory.quests.content.ambryhelpers.instructions.1",
+   "popup.inventory.quests.content.ambryhelpers.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.market",
+  "title": "popup.inventory.quests.content.ambrymarket.title",
+  "description": "popup.inventory.quests.content.ambrymarket.description",
+  "icon": "./icons/ambrymarketstall.png",
+  "sortOrder": 950,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrymarketstall",
+    "amount": 3
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrysignpost",
+    "amount": 2
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrycheckerfloor",
+    "amount": 20
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrymarketstall",
+     "amount": 2
+    },
+    {
+     "type": "ambrycarpetred",
+     "amount": 40
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambrymarket.instructions.0",
+   "popup.inventory.quests.content.ambrymarket.instructions.1"
+  ]
+ },
+ {
+  "key": "ambry.quest.masters",
+  "title": "popup.inventory.quests.content.ambrymasters.title",
+  "description": "popup.inventory.quests.content.ambrymasters.description",
+  "icon": "./icons/ambryfruitcake.png",
+  "sortOrder": 960,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.baker",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryfruitcake",
+    "amount": 30
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrybarleybeer",
+    "amount": 60
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrytavern",
+    "amount": 1
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrybarleybeer",
+     "amount": 40
+    },
+    {
+     "type": "ambryfruitcake",
+     "amount": 40
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambrymasters.instructions.0",
+   "popup.inventory.quests.content.ambrymasters.instructions.1",
+   "popup.inventory.quests.content.ambrymasters.instructions.2",
+   "popup.inventory.quests.content.ambrymasters.instructions.3"
+  ]
+ },
+ {
+  "key": "ambry.quest.healers",
+  "title": "popup.inventory.quests.content.ambryhealers.title",
+  "description": "popup.inventory.quests.content.ambryhealers.description",
+  "icon": "./icons/ambryhealingsalve.png",
+  "sortOrder": 970,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.herbalist",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryhealingsalve",
+    "amount": 30
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrysmokebrazier",
+    "amount": 2
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambryhealingsalve",
+     "amount": 30
+    },
+    {
+     "type": "ambrysmokeherbs",
+     "amount": 50
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryhealers.instructions.0",
+   "popup.inventory.quests.content.ambryhealers.instructions.1",
+   "popup.inventory.quests.content.ambryhealers.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.clocks",
+  "title": "popup.inventory.quests.content.ambryclocks.title",
+  "description": "popup.inventory.quests.content.ambryclocks.description",
+  "icon": "./icons/ambrypocketwatch.png",
+  "sortOrder": 980,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.clockmaker",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrypocketwatch",
+    "amount": 10
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryballista",
+    "amount": 2
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "crossbowbolt",
+     "amount": 300
+    },
+    {
+     "type": "ambrygrandclock",
+     "amount": 2
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryclocks.instructions.0",
+   "popup.inventory.quests.content.ambryclocks.instructions.1",
+   "popup.inventory.quests.content.ambryclocks.instructions.2"
+  ]
+ },
+ {
+  "key": "ambry.quest.hemp",
+  "title": "popup.inventory.quests.content.ambryhemp.title",
+  "description": "popup.inventory.quests.content.ambryhemp.description",
+  "icon": "./icons/ambrywhitewidow.png",
+  "sortOrder": 990,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "npcTypeCount",
+    "npcType": "pipliz.hempworker",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryjoint",
+    "amount": 30
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrygrowbox",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambryrosinwhitewidow",
+    "amount": 5
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrygrowbox",
+     "amount": 1
+    },
+    {
+     "type": "ambrycbdoil",
+     "amount": 30
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambryhemp.instructions.0",
+   "popup.inventory.quests.content.ambryhemp.instructions.1",
+   "popup.inventory.quests.content.ambryhemp.instructions.2",
+   "popup.inventory.quests.content.ambryhemp.instructions.3"
+  ]
+ },
+ {
+  "key": "ambry.quest.wonders",
+  "title": "popup.inventory.quests.content.ambrywonders.title",
+  "description": "popup.inventory.quests.content.ambrywonders.description",
+  "icon": "./icons/ambrywonderstatue.png",
+  "sortOrder": 1000,
+  "preconditions": [
+   {
+    "type": "completedQuest",
+    "quest": "pipliz.quest.foodsource"
+   }
+  ],
+  "conditions": [
+   {
+    "type": "craftedItemCount",
+    "item": "ambrywonderwell",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrywonderfountain",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrywonderstatue",
+    "amount": 1
+   },
+   {
+    "type": "craftedItemCount",
+    "item": "ambrywonderclock",
+    "amount": 1
+   }
+  ],
+  "reward": {
+   "type": "stockpileItems",
+   "items": [
+    {
+     "type": "ambrystreetlamp",
+     "amount": 50
+    },
+    {
+     "type": "ambrytrophy",
+     "amount": 1
+    }
+   ]
+  },
+  "instructions": [
+   "popup.inventory.quests.content.ambrywonders.instructions.0",
+   "popup.inventory.quests.content.ambrywonders.instructions.1",
+   "popup.inventory.quests.content.ambrywonders.instructions.2",
+   "popup.inventory.quests.content.ambrywonders.instructions.3"
+  ]
+ }
+]

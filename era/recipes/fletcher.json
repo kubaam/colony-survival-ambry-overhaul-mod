@@ -1,0 +1,29 @@
+[
+ {
+  "name": "ambry.fletcher.autocrossbow",
+  "cooldown": 120.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "planks",
+    "amount": 10
+   },
+   {
+    "type": "copperingot",
+    "amount": 8
+   },
+   {
+    "type": "bow",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryautocrossbow",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.archery",
+  "sortWeight": 5000050
+ }
+]

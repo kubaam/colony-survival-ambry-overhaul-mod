@@ -1,0 +1,160 @@
+[
+ {
+  "name": "ambry.concreteworker.cement",
+  "cooldown": 15.0,
+  "defaultLimit": 200,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 3
+   },
+   {
+    "type": "clay",
+    "amount": 1
+   },
+   {
+    "type": "coalore",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycement",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000590
+ },
+ {
+  "name": "ambry.concreteworker.concrete",
+  "cooldown": 20.0,
+  "defaultLimit": 200,
+  "requires": [
+   {
+    "type": "ambrycement",
+    "amount": 2
+   },
+   {
+    "type": "sand",
+    "amount": 3
+   },
+   {
+    "type": "stonerubble",
+    "amount": 3
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryconcrete",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000600
+ },
+ {
+  "name": "ambry.concreteworker.concretedark",
+  "cooldown": 20.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "ambrycement",
+    "amount": 2
+   },
+   {
+    "type": "coalore",
+    "amount": 1
+   },
+   {
+    "type": "sand",
+    "amount": 3
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryconcretedark",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000610
+ },
+ {
+  "name": "ambry.concreteworker.concretepanel",
+  "cooldown": 25.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "ambrycement",
+    "amount": 2
+   },
+   {
+    "type": "sand",
+    "amount": 3
+   },
+   {
+    "type": "ironwrought",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryconcretepanel",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000620
+ },
+ {
+  "name": "ambry.concreteworker.asphalt",
+  "cooldown": 20.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "stonerubble",
+    "amount": 4
+   },
+   {
+    "type": "vialmineraloil",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryasphalt",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000630
+ },
+ {
+  "name": "ambry.concreteworker.tileswhite",
+  "cooldown": 25.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "ambrycement",
+    "amount": 1
+   },
+   {
+    "type": "clay",
+    "amount": 3
+   },
+   {
+    "type": "silicasand",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrytileswhite",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.concrete",
+  "sortWeight": 5000640
+ }
+]

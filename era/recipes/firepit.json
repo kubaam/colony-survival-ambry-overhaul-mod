@@ -1,0 +1,29 @@
+[
+ {
+  "name": "ambry.firepit.cabbagesoup",
+  "cooldown": 40.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "cabbage",
+    "amount": 8
+   },
+   {
+    "type": "potwater",
+    "amount": 1
+   },
+   {
+    "type": "planks",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrycabbagesoup",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "pipliz.porridge",
+  "sortWeight": 5000010
+ }
+]

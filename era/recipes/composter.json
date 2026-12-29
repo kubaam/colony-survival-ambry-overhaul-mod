@@ -1,0 +1,21 @@
+[
+ {
+  "name": "ambry.composter.hedge",
+  "cooldown": 30.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "leavestemperate",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryhedge",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.glassblower",
+  "sortWeight": 5000310
+ }
+]

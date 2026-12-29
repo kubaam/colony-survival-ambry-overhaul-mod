@@ -1,0 +1,110 @@
+[
+ {
+  "name": "ambry.clockmaker.clockwork",
+  "cooldown": 60.0,
+  "defaultLimit": 20,
+  "requires": [
+   {
+    "type": "brassparts",
+    "amount": 2
+   },
+   {
+    "type": "copperingot",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryclockwork",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5000520
+ },
+ {
+  "name": "ambry.clockmaker.pocketwatch",
+  "cooldown": 150.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambryclockwork",
+    "amount": 1
+   },
+   {
+    "type": "glasspiece",
+    "amount": 1
+   },
+   {
+    "type": "goldingot",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrypocketwatch",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5000530
+ },
+ {
+  "name": "ambry.clockmaker.ballista",
+  "cooldown": 240.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "ambryclockwork",
+    "amount": 4
+   },
+   {
+    "type": "planks",
+    "amount": 20
+   },
+   {
+    "type": "crossbow",
+    "amount": 2
+   },
+   {
+    "type": "ironwrought",
+    "amount": 6
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryballista",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5000540
+ },
+ {
+  "name": "ambry.clockmaker.grandclock",
+  "cooldown": 180.0,
+  "defaultLimit": 1,
+  "requires": [
+   {
+    "type": "ambryclockwork",
+    "amount": 2
+   },
+   {
+    "type": "planks",
+    "amount": 10
+   },
+   {
+    "type": "glasspiece",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrygrandclock",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.clockmaking",
+  "sortWeight": 5000550
+ }
+]

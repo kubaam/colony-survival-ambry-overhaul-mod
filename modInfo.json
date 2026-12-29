@@ -1,0 +1,256 @@
+[
+	{
+		"name": "Ambry Colonists",
+		"description": "Detailed colonists with job animations, creepy zombies and realistic block textures and models",
+		"version": "1.16.0",
+		"compatibleversions": [
+			"0.18.0"
+		],
+		"isoptional": false,
+		"marksgamemodded": true,
+		"dllpath": "AmbryColonists.dll",
+		"jsonFiles": [
+			{
+				"fileType": "addOrReplaceNPCTypes",
+				"relativePath": "npctypes.json"
+			},
+			{
+				"fileType": "addOrOverrideTextureMappingEntries",
+				"relativePath": "texturemapping.json"
+			},
+			{
+				"fileType": "addOrReplaceAudio",
+				"relativePath": "audio/audioFiles.json"
+			},
+			{
+				"fileType": "addNewTypes",
+				"relativePath": "era/types.json"
+			},
+			{
+				"fileType": "overrideTypeProperties",
+				"relativePath": "era/overrides.json"
+			},
+			{
+				"fileType": "addOrOverrideGrowableTypes",
+				"relativePath": "era/growables.json"
+			},
+			{
+				"fileType": "addOrOverrideAreaJobs",
+				"relativePath": "era/areajobs.json"
+			},
+			{
+				"fileType": "generateBlocks",
+				"relativePath": "era/blocks.json"
+			},
+			{
+				"fileType": "setToolsets",
+				"relativePath": "era/toolsets.json"
+			},
+			{
+				"fileType": "addScience",
+				"relativePath": "era/science.json"
+			},
+			{
+				"fileType": "addOrReplaceQuests",
+				"relativePath": "era/quests.json"
+			},
+			{
+				"fileType": "addOrReplacePointRecipes",
+				"relativePath": "era/recipes/merchant.json"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/firepit.json",
+				"npcType": "pipliz.firepit"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/cook.json",
+				"npcType": "pipliz.cook"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/fletcher.json",
+				"npcType": "pipliz.fletcher"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/stonemason.json",
+				"npcType": "pipliz.stonemason"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/woodcutter.json",
+				"npcType": "pipliz.woodcutter"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/tailorshop.json",
+				"npcType": "pipliz.tailorshop"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/jobblockcrafter.json",
+				"npcType": "pipliz.jobblockcrafter"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/composter.json",
+				"npcType": "pipliz.composter"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/potter.json",
+				"npcType": "pipliz.potter"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/coppersmith.json",
+				"npcType": "pipliz.coppersmith"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/jobblockcrafteradvanced.json",
+				"npcType": "pipliz.jobblockcrafteradvanced"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/baker.json",
+				"npcType": "pipliz.baker"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/brewer.json",
+				"npcType": "pipliz.brewer"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/herbalist.json",
+				"npcType": "pipliz.herbalist"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/clockmaker.json",
+				"npcType": "pipliz.clockmaker"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/machinist.json",
+				"npcType": "pipliz.machinist"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/concreteworker.json",
+				"npcType": "pipliz.concreteworker"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/electrician.json",
+				"npcType": "pipliz.electrician"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/chemist.json",
+				"npcType": "pipliz.chemist"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/armourer.json",
+				"npcType": "pipliz.armourer"
+			},
+			{
+				"fileType": "addOrReplaceNPCRecipes",
+				"relativePath": "era/recipes/hempworker.json",
+				"npcType": "pipliz.hempworker"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/en-US.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/ua-UA.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/cs-CZ.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/da-DK.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/de-DE.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/el-GR.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/es-ES.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/fi-FI.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/fr-FR.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/it-IT.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/ja-JP.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/ko-KR.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/lt-LT.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/nl-NL.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/no-NO.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/th-TH.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/pl-PL.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/pt-BR.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/ru-RU.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/vi-VN.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/zh-CN.json"
+			},
+			{
+				"fileType": "addOrOverrideLocalization",
+				"relativePath": "localization/zh-TW.json"
+			}
+		]
+	}
+]

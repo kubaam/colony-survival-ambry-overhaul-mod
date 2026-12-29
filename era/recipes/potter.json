@@ -1,0 +1,52 @@
+[
+ {
+  "name": "ambry.potter.terracotta",
+  "cooldown": 60.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "clay",
+    "amount": 4
+   },
+   {
+    "type": "planks",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryterracotta",
+    "amount": 4
+   }
+  ],
+  "requiresScience": "pipliz.pottery",
+  "sortWeight": 5000320
+ },
+ {
+  "name": "ambry.potter.flowerpot",
+  "cooldown": 90.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "clay",
+    "amount": 4
+   },
+   {
+    "type": "planks",
+    "amount": 1
+   },
+   {
+    "type": "berry",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryflowerpot",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "pipliz.pottery",
+  "sortWeight": 5000330
+ }
+]

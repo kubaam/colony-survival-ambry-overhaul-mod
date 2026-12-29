@@ -1,0 +1,179 @@
+[
+ {
+  "name": "ambry.armourer.rifleammo",
+  "cooldown": 30.0,
+  "defaultLimit": 500,
+  "requires": [
+   {
+    "type": "brassingot",
+    "amount": 1
+   },
+   {
+    "type": "leadingot",
+    "amount": 1
+   },
+   {
+    "type": "gunpowder",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrifleammo",
+    "amount": 10
+   }
+  ],
+  "requiresScience": "ambry.modernarms",
+  "sortWeight": 5000760
+ },
+ {
+  "name": "ambry.armourer.rifle",
+  "cooldown": 120.0,
+  "defaultLimit": 5,
+  "requires": [
+   {
+    "type": "ambrysteelpipe",
+    "amount": 2
+   },
+   {
+    "type": "steelparts",
+    "amount": 3
+   },
+   {
+    "type": "planks",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryrifle",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.modernarms",
+  "sortWeight": 5000770
+ },
+ {
+  "name": "ambry.armourer.riflemannightjob",
+  "cooldown": 120.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "ambryrifle",
+    "amount": 1
+   },
+   {
+    "type": "steelparts",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryriflemannightjob",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.modernarms",
+  "sortWeight": 5000780
+ },
+ {
+  "name": "ambry.armourer.riflemandayjob",
+  "cooldown": 120.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "ambryrifle",
+    "amount": 1
+   },
+   {
+    "type": "steelparts",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambryriflemandayjob",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.modernarms",
+  "sortWeight": 5000790
+ },
+ {
+  "name": "ambry.armourer.machinegun",
+  "cooldown": 240.0,
+  "defaultLimit": 3,
+  "requires": [
+   {
+    "type": "ambrysteelpipe",
+    "amount": 6
+   },
+   {
+    "type": "steelparts",
+    "amount": 8
+   },
+   {
+    "type": "metalgear",
+    "amount": 4
+   },
+   {
+    "type": "ambryplastic",
+    "amount": 4
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrymachinegun",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.machineguns",
+  "sortWeight": 5000800
+ },
+ {
+  "name": "ambry.armourer.gunnernightjob",
+  "cooldown": 180.0,
+  "defaultLimit": 2,
+  "requires": [
+   {
+    "type": "ambrymachinegun",
+    "amount": 1
+   },
+   {
+    "type": "ambryconcrete",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrygunnernightjob",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.machineguns",
+  "sortWeight": 5000810
+ },
+ {
+  "name": "ambry.armourer.gunnerdayjob",
+  "cooldown": 180.0,
+  "defaultLimit": 0,
+  "requires": [
+   {
+    "type": "ambrymachinegun",
+    "amount": 1
+   },
+   {
+    "type": "ambryconcrete",
+    "amount": 10
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrygunnerdayjob",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.machineguns",
+  "sortWeight": 5000820
+ }
+]

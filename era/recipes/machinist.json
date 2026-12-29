@@ -1,0 +1,71 @@
+[
+ {
+  "name": "ambry.machinist.steelpipe",
+  "cooldown": 20.0,
+  "defaultLimit": 100,
+  "requires": [
+   {
+    "type": "steelingot",
+    "amount": 1
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysteelpipe",
+    "amount": 2
+   }
+  ],
+  "requiresScience": "ambry.steam",
+  "sortWeight": 5000560
+ },
+ {
+  "name": "ambry.machinist.steamengine",
+  "cooldown": 90.0,
+  "defaultLimit": 10,
+  "requires": [
+   {
+    "type": "ambrysteelpipe",
+    "amount": 4
+   },
+   {
+    "type": "steelparts",
+    "amount": 3
+   },
+   {
+    "type": "metalgear",
+    "amount": 3
+   },
+   {
+    "type": "brassparts",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysteamengine",
+    "amount": 1
+   }
+  ],
+  "requiresScience": "ambry.steam",
+  "sortWeight": 5000570
+ },
+ {
+  "name": "ambry.machinist.steelplate",
+  "cooldown": 30.0,
+  "defaultLimit": 50,
+  "requires": [
+   {
+    "type": "steelingot",
+    "amount": 2
+   }
+  ],
+  "results": [
+   {
+    "type": "ambrysteelplate",
+    "amount": 5
+   }
+  ],
+  "requiresScience": "ambry.steam",
+  "sortWeight": 5000580
+ }
+]
