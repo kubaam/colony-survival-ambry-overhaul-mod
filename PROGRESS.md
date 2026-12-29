@@ -10,6 +10,8 @@
 
 **Photo-scanned surfaces (`mod/client/PhotoSurfaces.cs`, `render/surfaces.py`):** 24 surfaces from 22 CC0 scans of Poly Haven (`render/surfaces_credits.md`) on 42 blocks, drawn by the add-on only: the server does not send them, players without the mod folder keep the old textures. `render/surfaces/surfaces.bin` (59 MB) and the downloaded scans in `render/surfaces/src` are not in the repository; rebuild with `python render/surfaces.py render/surfaces/src mod/AmbryColonists/textures/albedo render/surfaces/surfaces.bin`. Ground, trees and surfaces ran together in the test copy on 2026-12-29: eight views fine, no error. **Open:** frame time of the three together on an idle PC; dark rock patches on green hills; coal hard to see in shade.
 
+**Real water (`mod/client/RealWater.cs`, `mod/client/shader/water.py`):** reflections, clear shallows, waves, wet shore and foam, own look under water; `ambrywaves.png` comes from `shader/waves.py`. Shown in a test copy with ground, trees and surfaces at seven times of day; +1.33 ms at the lake, +0.62 ms at the shore. After an error the water of the game comes back. **Open:** leaving and rejoining a world, real walking into the water, fog, caves, waterfalls, shores without sand; reflections can end in straight edges when looking down.
+
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
 Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
 

@@ -41,6 +41,7 @@ namespace AmbryVisuals
         private bool hempBroken;
         private bool treesReported;
         private bool groundReported, standingBroken;
+        private string waterReported;
         private readonly SmoothPeople people = new SmoothPeople();
         private readonly Footing footing = new Footing();
         private readonly Marker marker = new Marker();
@@ -152,6 +153,12 @@ namespace AmbryVisuals
             {
                 treesReported = true;
                 Report("trees off: " + Trees.Error);
+            }
+            RealWater.Update();
+            if (RealWater.State != waterReported)
+            {
+                waterReported = RealWater.State;
+                Report("water: " + waterReported);
             }
             SmoothGround.Update();
             if (SmoothGround.Broken && !groundReported)
