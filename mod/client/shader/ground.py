@@ -14,16 +14,23 @@ def lit(b):
     if L>=15:q=L-15;h+=b'\xff'*(q//255)+bytes([q%255])
     return h+b
 def fxc(stage,*defs):
-    out=H+'/_%s.dxbc'%stage;subprocess.run([FXC,'/nologo','/T',stage+'_4_0','/E','main','/O3','/Qstrip_reflect','/Qstrip_debug','/Fo',out,*sum((['/D',x] for x in defs),[]),H+'/terrain.hlsl'],check=True,timeout=120,stdout=subprocess.DEVNULL);return open(out,'rb').read()
+    out=H+'/_%s.dxbc'%stage;subprocess.run([FXC,'/nologo','/T',stage+'_4_0','/E','main','/O3','/Qstrip_reflect','/Qstrip_debug','/Fo',out,*sum((['/D',x] for x in defs),[]),H+'/terrain.hlsl'],check=True,timeout=800,stdout=subprocess.DEVNULL);return open(out,'rb').read()
+want=lambda t:'PIP_HEIGHTMAP' in t and 'PIP_NORMALMAP' in t and not any('WHITE' in x or 'DEBUG' in x for x in t)
+V={x[0] for x in ps0[0]['sub'][3] if x[3]==15 and want([kw[i] for i in x[1]])};P={x[0] for x in ps0[1]['sub'][3] if x[3]==17 and want([kw[i] for i in x[1]])}
+PB={pr for x,pr in zip(ps0[1]['sub'][3],ps0[1]['pbi'][3]) if x[0] in P}
+def more(p):                                                                      # names the three textures of the photo surfaces for the pixel shader
+    k=p.index(u(6)+st('_MainTex'));e=p.index(st('PipPerFrame'),k)
+    return p[:k]+u(9)+p[k+4:e]+b''.join(st(n)+u(0,t,t,d) for n,t,d in(('_AmbryScanColor',4,10),('_AmbryScanNormal',5,10),('_AmbryScanMap',6,4)))+p[e:]
 def build(name,file,change,mode=''):
     ch=chunks(r,0);es=entries(ch);body=b'';tab=[];base=4+12*len(es)
     for i,(a,l,c) in enumerate(es):
         p=ch[c][a:a+l];x=p.find(b'DXBC')
+        if i in PB:assert x<0;p=more(p)
         if x>0:
             L=struct.unpack_from('<I',p,x+24)[0];new=change(i,p[x:x+L])
             if new is not None:
                 assert struct.unpack_from('<I',p,x-42)[0]==38+L,(i,L)
-                rest=p[x+L+(-(x+L)%4):];p=p[:x-42]+u(38+len(new))+p[x-38:x]+new
+                rest=p[x+L+(-(x+L)%4):];p=p[:x-42]+u(38+len(new))+p[x-38:x]+new;p=p[:x-37]+bytes([7,3,7])+p[x-34:] if i in P and p[x-37:x-34]==bytes([4,3,4]) else p
                 p+=b'\0'*(-len(p)%4)+rest
         tab.append((base+len(body),len(p),0));body+=p
     raw=u(len(es))+b''.join(u(*t) for t in tab)+body;comp=lit(raw)
@@ -49,8 +56,6 @@ old,new=struct.pack('<f',.9)*3,struct.pack('<f',.7072)*3;hits=[]
 def const(i,b):
     if old not in b:return None
     assert b.count(old)==1;hits.append(i);return seal(b.replace(old,new))
-want=lambda t:'PIP_HEIGHTMAP' in t and 'PIP_NORMALMAP' in t and not any('WHITE' in x or 'DEBUG' in x for x in t)
-V={x[0] for x in ps0[0]['sub'][3] if x[3]==15 and want([kw[i] for i in x[1]])};P={x[0] for x in ps0[1]['sub'][3] if x[3]==17 and want([kw[i] for i in x[1]])}
 def own(limit,*more):
     v=fxc('vs','VS');p=fxc('ps','LIMIT='+limit,'TX=-1','TY=1',*more)
     return lambda i,b:v if i in V else p if i in P else const(i,b) if limit!='.9' else None

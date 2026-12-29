@@ -64,13 +64,19 @@ namespace AmbryVisuals
         private static readonly FieldInfo Native = typeof(ChunkMesherLightmapJob).GetField("nativeData", Hidden);
         private static readonly float[] Weight = new float[2 * Reach], Wide = new float[2 * Reach];
         private static byte[] kinds;
-        private static bool[] grass, dirt, torch;
-        private static int stone, snow;
+        private static bool[] ore, grass, dirt, torch;
+        private static int stone, snow, sand;
         /// <summary>Side of the block a hung torch is fixed to.</summary>
         private static int2[] wall;
         private static object readHook, blockHook;
         private static int doneFrame = -1;
         private static bool rebuild;
+        private static int sandFace = -1;
+
+        /// <summary>Natural ground that can be the third kind in a cell: its number (from 1) by face, and the faces in that order for the table of the shader.</summary>
+        private static byte[] third = new byte[0];
+        public static int[] ThirdFaces = new int[0];
+        private static readonly bool[] lawn = new bool[16];
 
         private struct Job
         {
@@ -216,7 +222,7 @@ namespace AmbryVisuals
         {
             int count = ItemTypesClient.NativeSolidMeshingMaskByType.Length;
             byte[] k = new byte[count];
-            bool[] g = new bool[count], d = new bool[count], t = new bool[count];
+            bool[] g = new bool[count], o = new bool[count], d = new bool[count], t = new bool[count];
             int2[] h = new int2[count];
             for (int i = 1; i < count; i++)
             {
@@ -227,6 +233,8 @@ namespace AmbryVisuals
                 t[i] = n.StartsWith("torch", StringComparison.Ordinal);
                 if (n == "darkstone") stone = i;
                 if (n == "snow") snow = i;
+                if (n == "sand") sand = i;
+                o[i] = n == "darkstone" || n.StartsWith("infinite", StringComparison.Ordinal);
                 bool ground = g[i] || d[i] || n == "sand" || n == "silicasand" || n == "snow" || n == "clay" || n == "stoneblock" || n == "darkstone"
                     || n.StartsWith("infinite", StringComparison.Ordinal);
                 bool side = n.EndsWith("x+", StringComparison.Ordinal) || n.EndsWith("x-", StringComparison.Ordinal) || n.EndsWith("z+", StringComparison.Ordinal) || n.EndsWith("z-", StringComparison.Ordinal);
@@ -239,8 +247,24 @@ namespace AmbryVisuals
             }
             grass = g;
             dirt = d;
+            ore = o;
             torch = t;
             wall = h;
+            byte[] order = new byte[2048];
+            List<int> faces = new List<int>();
+            for (int turn = 0; turn < 2 * count && Rendering.TotalLUTIndices <= order.Length; turn++)      // the grasses last: there is room for 15
+            {
+                int i = turn % count;
+                if (g[i] != turn >= count) continue;
+                int face = Rendering.GetMaterialIndex((ushort)i, 2);
+                if (k[i] != Natural || o[i] && i != stone || order[face] != 0 || faces.Count == 15) continue;
+                faces.Add(face);
+                order[face] = (byte)faces.Count;
+                lawn[faces.Count] = g[i];
+            }
+            sandFace = sand > 0 ? Rendering.GetMaterialIndex((ushort)sand, 2) : -1;
+            third = order;
+            ThirdFaces = faces.ToArray();
             kinds = k;
         }
 
@@ -408,7 +432,8 @@ namespace AmbryVisuals
                         bounds.Encapsulate(a[i].Position);
                     }
                     if (side == 2) Remember(s, cell);
-                    if (exact > 2 || side != 2 && rims > 0 && rims + exact == 4)
+                    bool sharp = exact > 2 || side != 2 && rims > 0 && rims + exact == 4;
+                    if (sharp && !(PhotoSurfaces.Works && packed && side == 2 && Open(s, cell)))
                     {
                         continue;                                                            // a dug hole or a wall: sharp, as the game draws it
                     }
@@ -420,7 +445,7 @@ namespace AmbryVisuals
                         uint top = job.Faces[cover].Data[2];
                         for (int i = 0; i < 4; i++) a[i].Misc = top << 16 | a[i].Misc & 0xffff;
                     }
-                    int own = (int)(a[0].Misc >> 16), other = own;
+                    int own = (int)(a[0].Misc >> 16), other = own, group = Rock(cover >= 0 ? cover : s.Type[cell], job) ? (int)job.Faces[stone].Data[2] : own;
                     float* rock = stackalloc float[4];
                     float rocky = 0;
                     for (int i = 0; i < 4 && cover >= 0 | side == 2 && grass[cover >= 0 ? cover : s.Type[cell]]; i++)
@@ -431,14 +456,25 @@ namespace AmbryVisuals
                     float most = 0, seen = 0;
                     for (int i = 0; i < 4; i++)
                     {
-                        seen += Share(s, slots[i], own);
+                        seen += Share(s, slots[i], group);
                         for (int k = 0; k < 4 && Pure(s, slots[i]) < .93f; k++)
                         {
                             int m = s.Surface[slots[i] * 4 + k];
                             float all = 0;
-                            for (int j = 0; j < 4 && m >= 0 && m != own; j++) all += Share(s, slots[j], m);
+                            for (int j = 0; j < 4 && m >= 0 && m != group; j++) all += Share(s, slots[j], m);
                             if (all > most || all == most && all > 0 && m < other) { most = all; other = m; }
                         }
+                    }
+                    int last = own;                                                          // three kinds meet here: the second and the third go to the shader, or their border would be cut straight along the cells
+                    float more = 0;
+                    for (int i = 0; i < 16 && other != own && PhotoSurfaces.Works; i++)
+                    {
+                        int m = s.Surface[slots[i >> 2] * 4 + (i & 3)];
+                        if (m < 0 || m >= third.Length || third[m] == 0 || m == group || m == other) continue;
+                        float all = 0;
+                        for (int j = 0; j < 4; j++) all += Share(s, slots[j], m);
+                        if (lawn[third[m]] && (lawn[third[own]] || lawn[third[other]])) all *= .2f;      // a fourth kind: another green is missed least
+                        if (all > more || all == more && all > 0 && m < last) { more = all; last = m; }
                     }
                     bool bare = rocky > 0 && stone < job.FaceCount && job.Faces[stone].Data[2] < RockMark && other == own;                  // only three surfaces would hold rock, grass and snow
                     if (bare) other = job.Faces[stone].Data[2] | RockMark;
@@ -446,13 +482,16 @@ namespace AmbryVisuals
                     for (int i = 0; i < 4; i++)
                     {
                         int c = slots[i], sun = (int)(a[i].Misc >> 8 & 255), room = (int)(a[i].Misc & 255);
-                        if (s.Light[c] != 0) { sun = s.Light[c] >> 8; room = s.Light[c] & 255; }
+                        if (sharp) { }                                                       // keeps the light of the game, only its border is blended
+                        else if (s.Light[c] != 0) { sun = s.Light[c] >> 8; room = s.Light[c] & 255; }
                         else if (!s.Exact[c]) room = (int)math.lerp(room, 255, Outdoors(sun));    // no top of this piece meets here: a cliff, or the seam to the next piece
-                        a[i].Misc = a[i].Misc & 0xffff0000 | (uint)Open(sun, sun) << 8 | Open(room, sun);
+                        a[i].Misc = a[i].Misc & 0xffff0000 | (sharp ? (uint)(sun << 8 | room) : (uint)Open(sun, sun) << 8 | Open(room, sun));
                         if (packed)
                         {
-                            float mine = Share(s, c, own), theirs = Share(s, c, other);
-                            a[i].Position = Pack(a[i].Position, other, bare ? rock[i] : other == own || seen == 0 || theirs == 0 ? 0 : theirs / (mine + theirs), s.Exact[c] ? n : s.Normal[c], s.Spot[c]);
+                            float mine = Share(s, c, group), theirs = Share(s, c, other), extra = last == own ? 0 : Share(s, c, last), sum = mine + theirs + extra;
+                            int part = sum > 0 ? (int)math.round(extra / sum * 7) : 0, bits = part == 0 && last == own ? 0 : third[last] | part << 4;
+                            a[i].Misc = a[i].Misc & 0x07fffefe | (uint)(bits & 31) << 27 | (uint)(bits >> 5 & 1) << 8 | (uint)(bits >> 6);
+                            a[i].Position = Pack(a[i].Position, other, bare ? rock[i] : other == own || seen == 0 || theirs == 0 ? 0 : theirs / sum, s.Exact[c] ? n : s.Normal[c], s.Spot[c]);
                         }
                     }
                     if (math.lengthsq(a[0].Position - a[2].Position) > math.lengthsq(a[1].Position - a[3].Position) + .01f)
@@ -546,7 +585,7 @@ namespace AmbryVisuals
                     {
                         int cell = Lies(s, x, y, z, i, j);
                         if (cell < 0 || s.Type[cell] >= job.FaceCount) continue;
-                        int material = job.Faces[s.Type[cell]].Data[2];
+                        int material = (int)job.Faces[Rock(s.Type[cell], job) ? stone : s.Type[cell]].Data[2];
                         for (int k = 0; k < 4; k++)
                         {
                             if (s.Surface[c * 4 + k] < 0) s.Surface[c * 4 + k] = material;
@@ -582,9 +621,27 @@ namespace AmbryVisuals
             return all > 0 ? most / all : 1;
         }
 
+        /// <summary>No wall within two blocks: bare flat ground, not the floor of a small hole.</summary>
+        private static bool Open(Scratch s, int cell)
+        {
+            for (int i = -2; i <= 2; i++)
+            {
+                for (int j = -2; j <= 2; j++)
+                {
+                    if (s.Kind[cell + i * S * S + S + j] >= Natural) return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool Rock(int type, Job job)
+        {
+            return PhotoSurfaces.Works && ore[type] && stone < job.FaceCount;
+        }
+
         private static float Share(Scratch s, int c, int material)
         {
-            for (int k = c * 4; k < c * 4 + 4; k++) if (s.Surface[k] == material) return s.Share[k];
+            for (int k = c * 4; k < c * 4 + 4; k++) if (s.Surface[k] == material) return s.Share[k] * (PhotoSurfaces.Works && material == sandFace ? math.lerp(2, 1, math.smoothstep(.75f, .95f, math.abs(s.Normal[c].y))) : 1);   // loose sand covers a steep face; shaded earth in it looked like soot
             return 0;
         }
 

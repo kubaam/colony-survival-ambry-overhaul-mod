@@ -124,7 +124,7 @@ namespace AmbryVisuals
                     {
                         grassReports++;
                         nextGrassReport = Time.time + 20f;
-                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", " + Trees.State + ", " + SmoothGround.State + ", " + footing.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                        Report(PhotoSurfaces.State + ", " + foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", " + Trees.State + ", " + SmoothGround.State + ", " + footing.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
                     }
                 }
                 else
@@ -146,6 +146,7 @@ namespace AmbryVisuals
         /// <summary>The ground repairs itself after a failure; here it is only written down.</summary>
         private void ShowGround()
         {
+            PhotoSurfaces.Update();                                                         // before the ground: its table must be in place when the ground gets our shader
             Trees.Update();                                                                  // first: the ground is smoothed after the faces of trees are out
             if (Trees.Broken && !treesReported)
             {

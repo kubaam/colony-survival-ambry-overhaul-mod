@@ -13,7 +13,7 @@ def lit(b):
     if L>=15:q=L-15;h+=b'\xff'*(q//255)+bytes([q%255])
     return h+b
 def fxc(stage,*defs):
-    out=H+'/_t%s%s.dxbc'%(stage,len(defs));subprocess.run([FXC,'/nologo','/T',stage+'_4_0','/E','main','/O3','/Qstrip_reflect','/Qstrip_debug','/Fo',out,*sum((['/D',x] for x in defs),[]),H+'/tree.hlsl'],check=True,timeout=120,stdout=subprocess.DEVNULL);return open(out,'rb').read()
+    out=H+'/_t%s%s.dxbc'%(stage,len(defs));subprocess.run([FXC,'/nologo','/T',stage+'_4_0','/E','main','/O3','/Qstrip_reflect','/Qstrip_debug','/Fo',out,*sum((['/D',x] for x in defs),[]),H+'/tree.hlsl'],check=True,timeout=800,stdout=subprocess.DEVNULL);return open(out,'rb').read()
 # names the engine fills in: (name, rows, columns, matrix, offset)
 MINE=[('_AmbrySunDir',1,4,0,0),('_AmbrySunCol',1,4,0,16),('_AmbryWind',1,4,0,32),('_AmbryEye',1,4,0,48)]
 def params(size,own,draw,frame,tex,block=0):                                      # block: the pass declares UnityPerMaterial for its vertex program, without it the engine drops the pass
