@@ -718,17 +718,6 @@ def straw_hat(b):
 def hairy(v, k, colour, grey=1.):
     return mix(np.multiply(colour, (1 + .35 * noise(v, .008, k) + .30 * speckle(v, k))[:, None]), (.25, .22, .19), .55 * grey * ramp(noise(v, .006, k + 1), .25, .8))
 
-def short_hair(b):
-    solid, at, out = b.solid, b.at, b.out; own = b.who['hair'], b.who['grey']
-    n = 40; a = (np.arange(n) + .5) * 2 * math.pi / n; d = np.abs((a + math.pi) % (2 * math.pi) - math.pi)
-    low = np.interp(d, (0, .85, 1.0, 1.15, 1.25, 1.42, 1.5, 1.9, 2.05, 2.4, 3.2), (.865, .862, .835, .81, .765, .762, .797, .795, .745, .712, .700)) + .003 * np.random.default_rng(5).uniform(-1, 1, n); shell = []
-    for k, lift in enumerate((-.002, .0045, .0065, .0075, .0075, .006)):
-        y = low + (.866 - low) * (k / 5) + .0; q = []
-        for x, h, w_ in zip(a, y, d):
-            o = np.array((.038 if h > .74 else .030, h, 0)); u = np.array((math.cos(x), 0, math.sin(x))); hit_ = solid.ray_cast(Vector(o), Vector(u), .13)[3] or .1; q.append(o + u * (min(hit_, .1085 * .0775 / math.hypot(.0775 * u[0], .1085 * u[2]) + .002) + lift + (.0032 * math.sin(x * 23 + 2.5 * math.sin(h * 90)) if k else 0)))
-        shell.append(q)
-    v, t = grid(shell); v, t = outward(v, t, v * (0, 1, 0) + (.035, 0, 0), True); out.add('hair', v, t, hairy(v, 40, *own), at['Head']); q = np.concatenate([shell[1], shell[1], shell[2]]); q = q[np.r_[d, d, d] > 1.05]; q[:, 1] += np.random.default_rng(41).uniform(-.004, .004, len(q)); u = unit((q - (.035, 0, 0)) * (1, 0, 1)); v, t = tufts(q, u, np.array((-.25, -1, 0)) + .02 * u, .015, .0030, 41); out.add('hair', v, t, hairy(v, 42, *own), at['Head'])
-
 def brows(b):
     solid, at, out = b.solid, b.at, b.out; own = b.who['hair'], b.who['grey']
     for sg in SIDE.values():
@@ -770,15 +759,23 @@ def shaven(b):
     return .12 * cheeks(b)
 
 
-def head(b):
-    """Face, neck and forearms: the skin that no garment hides, with its colours."""
-    mh, rest, bt, faces, uv, uvs, ids, G, near, bones, fit, at, eye, out, who = b.mh, b.rest, b.bt, b.faces, b.uv, b.uvs, b.ids, b.G, b.near, b.bones, b.fit, b.at, b.eye, b.out, b.who
-    beard = who['beard'](b) if 'beard' in who else np.zeros(len(rest)); up = who.get('raise', 0.); x, y, z = (rest - (0, up, 0)).T; z = np.abs(z)
-    grown = rest + normals(rest, bt) * (beard * (.0050 + .0034 * noise(rest * (1, .3, 1), .0055, 47)))[:, None]
-    sex = who['sex']; tex = [picture(f'{b.assets}/skins/{n}') for n in who['skin']]; uvat = np.zeros((len(mh), 2))
+def bare(b):
+    """Colours of the skin before beard, brows and paint."""
+    mh, rest, faces, uv, uvs, who = b.mh, b.rest, b.faces, b.uv, b.uvs, b.who; y = rest[:, 1] - who.get('raise', 0.); tex = [picture(f'{b.assets}/skins/{n}') for n in who['skin']]; uvat = np.zeros((len(mh), 2))
     for i in b.body: uvat[faces[i]] = uv[uvs[i]]
     tone = sum(k * sample(q, uvat) for k, q in zip(who['skin'].values(), tex))
-    tone = mix(tone, np.multiply(tone, (1.10, .72, .62)), who.get('ruddy', 1) * .55 * np.exp(-((rest - (.155, .728, 0)) ** 2).sum(1) / .022 ** 2) + who.get('ruddy', 1) * .35 * np.exp(-((np.abs(rest) - (.125, .735, .040)) ** 2).sum(1) / .020 ** 2) + who.get('ruddy', 1) * .4 * (np.abs(rest[:, 2]) > .079) * (y > .7)); tone = tone * who.get('tan', (.88, .76, .67)); tone = mix(tone, hairy(rest, 48, who['hair'], who.get('grey', 0)), ramp(beard + .25 * noise(rest, .004, 51) * (beard > 0), 0, .6)); tone = mix(tone, np.multiply(who['hair'], 1.4), (.7 if sex == 'male' else 0) * np.exp(-((y - .7835) / .0045) ** 2) * ramp(z, .008, .014) * ramp(z, .060, .050) * (x > .08)); tone = tone * (1 + .05 * noise(rest, .006, 52) + .05 * noise(rest, .03, 53))[:, None]
+    tone = mix(tone, np.multiply(tone, (1.10, .72, .62)), who.get('ruddy', 1) * .55 * np.exp(-((rest - (.155, .728, 0)) ** 2).sum(1) / .022 ** 2) + who.get('ruddy', 1) * .35 * np.exp(-((np.abs(rest) - (.125, .735, .040)) ** 2).sum(1) / .020 ** 2) + who.get('ruddy', 1) * .4 * (np.abs(rest[:, 2]) > .079) * (y > .7)); tone = tone * who.get('tan', (.88, .76, .67))
+    if who['sex'] == 'male': d = np.abs(np.arctan2(rest[:, 2], rest[:, 0] - .030)); on = ramp(d, .8, 1.0) * ramp(y - np.interp(d, *MEN_HAIRLINE), -.050, -.020) * (np.abs(rest[:, 2]) < .087); tone = mix(tone, np.maximum(tone, np.multiply(who['forehead'], who['tan'])), on)          # the pictures have clipped hair painted on the scalp
+    return tone
+
+
+def head(b):
+    """Face, neck and forearms: the skin that no garment hides, with its colours."""
+    mh, rest, bt, ids, G, near, bones, fit, at, eye, out, who = b.mh, b.rest, b.bt, b.ids, b.G, b.near, b.bones, b.fit, b.at, b.eye, b.out, b.who
+    beard = who['beard'](b) if 'beard' in who else np.zeros(len(rest)); up = who.get('raise', 0.); x, y, z = (rest - (0, up, 0)).T; z = np.abs(z)
+    grown = rest + normals(rest, bt) * (beard * (.0050 + .0034 * noise(rest * (1, .3, 1), .0055, 47)))[:, None]
+    sex = who['sex']
+    tone = bare(b); tone = mix(tone, hairy(rest, 48, who['hair'], who.get('grey', 0)), ramp(beard + .25 * noise(rest, .004, 51) * (beard > 0), 0, .6)); tone = mix(tone, np.multiply(who['hair'], 1.4), (.7 if sex == 'male' else 0) * np.exp(-((y - .7835) / .0045) ** 2) * ramp(z, .008, .014) * ramp(z, .060, .050) * (x > .08)); tone = tone * (1 + .05 * noise(rest, .006, 52) + .05 * noise(rest, .03, 53))[:, None]
     if sex == 'female': tone = make_up(b, tone); grown = grown - normals(grown, bt) * np.where(b.sunk, .012, .004 * b.scalped)[:, None]
     if 'tattoo' in who['extras']: import outfits; tone = outfits.tattoo(b, tone)
     v, t, use = pick(grown, bt); everything = tree(np.concatenate([*out.v, v]), np.concatenate([*out.t, t + out.n]))
@@ -1347,8 +1344,13 @@ HAIR_COLOURS = dict(farmer=HAIR, black=(.020, .016, .015), dark_brown=(.034, .01
 HAIRLINE = ((0, .10, .5, .8, 1.0, 1.2, 1.35, 1.6, 1.9, 2.4, math.pi), (.838, .837, .829, .812, .795, .768, .752, .752, .735, .708, .700))
 
 
+MEN_HAIRLINE = ((0, .10, .5, .78, .88, .98, 1.10, 1.17, 1.24, 1.35, 1.6, 1.9, 2.4, math.pi), (.838, .837, .833, .828, .800, .791, .786, .770, .755, .750, .752, .735, .708, .700))          # square temples and sideburns
+
+
 class Scalp:
     """Places on the head by direction (0 front, + right side) and the bones that carry long hair."""
+    edge = HAIRLINE
+
     def __init__(s, b, seed):
         s.b, s.up, s.o, s.rnd, s.colour = b, b.who['raise'], np.array((.030, .795 + b.who['raise'], 0)), np.random.default_rng(seed), np.array(b.who['hair']); s.under = covered(b); s.free = [[], [], [], []]; s.n = 0; s.skin = np.multiply(b.who.get('forehead', (.50, .27, .17)), b.who['tan'])
 
@@ -1358,7 +1360,7 @@ class Scalp:
 
     def line(s, a, back=0.):
         """Direction of the hairline at the angle a; back 0..1 moves it towards the crown."""
-        d = abs((a + math.pi) % (2 * math.pi) - math.pi); h = np.interp(d, *HAIRLINE) + s.up - s.o[1]; e = math.asin(np.clip(h / .110, -1, 1)); e += (math.pi / 2 - e) * back; return np.array((math.cos(e) * math.cos(a), math.sin(e), math.cos(e) * math.sin(a)))
+        d = abs((a + math.pi) % (2 * math.pi) - math.pi); h = np.interp(d, *s.edge) + s.up - s.o[1]; e = math.asin(np.clip(h / .110, -1, 1)); e += (math.pi / 2 - e) * back; return np.array((math.cos(e) * math.cos(a), math.sin(e), math.cos(e) * math.sin(a)))
 
     def bones(s, v):
         """Hair on the head follows the head; lower down the neck takes over, and what rests on shoulders and bust stays there."""
@@ -1374,14 +1376,14 @@ class Scalp:
     def cap(s, lift=.0045):
         """Hair coloured skin of the head, so no gap between strands shows the scalp; the real scalp is left out."""
         v = s.b.rest; a = np.arctan2(v[:, 2], v[:, 0] - s.o[0]); s.b.scalped |= (v[:, 1] > np.interp(np.abs(a), *HAIRLINE) + s.up + .016) & (np.abs(v[:, 2]) < .087)
-        a = np.arange(32) * 2 * math.pi / 32; edge = s.rnd.uniform(-.030, .035, 32) + (.055 * np.exp(-((np.abs((a + math.pi) % (2 * math.pi) - math.pi) - .62) / .22) ** 2) if s.b.who['sex'] == 'male' else 0); v, t = grid([[s.out(s.line(x, k + e * (k < .09)), -.0004 if k == 0 else .0012 if k < .09 else lift + h) for x, e in zip(a, edge)] for k, h in ((0, 0), (.055, 0), (.14, .0), (.28, .002), (.5, .0035), (.75, .0035), (.92, .003))], cap=(False, True)); v, t = outward(v, t, s.o); c = s.colour * (.60 + .08 * speckle(v, 1))[:, None]; soft_ = (.92, .50, .16) if s.b.who['sex'] == 'male' else (.55, .15, 0)
-        for i, k in enumerate(soft_): c[32 * i:32 * i + 32] = mix(c[32 * i:32 * i + 32], s.skin, np.clip(k + (.14 * s.rnd.uniform(-1, 1, 32) if s.b.who['sex'] == 'male' and i else 0), 0, 1) * np.ones(32))
+        a = np.arange(32) * 2 * math.pi / 32; edge = s.rnd.uniform(-.030, .035, 32); v, t = grid([[s.out(s.line(x, k + e * (k < .09)), -.0004 if k == 0 else .0012 if k < .09 else lift + h) for x, e in zip(a, edge)] for k, h in ((0, 0), (.055, 0), (.14, .0), (.28, .002), (.5, .0035), (.75, .0035), (.92, .003))], cap=(False, True)); v, t = outward(v, t, s.o); c = s.colour * (.60 + .08 * speckle(v, 1))[:, None]
+        for i, k in enumerate((.55, .15, 0)): c[32 * i:32 * i + 32] = mix(c[32 * i:32 * i + 32], s.skin, k * np.ones(32))
         s.add(v, t, c, s.b.at['Head'])
 
-    def strand(s, pts, w, h=.004, m=8, gap=.004, wave=0., closed=False, root=.75, tip=.02, head=False, tone=1., fade=0.):
+    def strand(s, pts, w, h=.004, m=8, gap=.004, wave=0., closed=False, root=.75, tip=.02, head=False, tone=1., fade=0., depth=1., turns=3):
         """One lock: a ridge with a left and right slope along the points, kept above whatever lies under it."""
         p = np.asarray(pts, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; k = np.linspace(0, 1, m); p = np.stack([np.interp(k * d[-1], d, c) for c in p.T], 1); n = np.zeros_like(p)
-        for turn_ in range(3):
+        for turn_ in range(turns):
             if turn_: p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4
             for i, q in enumerate(p):
                 at, o, _, r = s.under.find_nearest(q.tolist()); o = np.array(o); at = np.array(at); n[i] = o if (q - at) @ o < gap or r < .02 else unit(q - at)
@@ -1390,7 +1392,7 @@ class Scalp:
         for _ in range(2): n[1:-1] = unit(n[:-2] + 2 * n[1:-1] + n[2:])
         f = unit(np.gradient(p, axis=0)); side = unit(np.cross(n, f)); n = np.cross(f, side); phase = s.rnd.uniform(0, 6.3); p = p + (side * (wave * np.sin(k * d[-1] / .105 * 2 * math.pi + phase))[:, None] + n * (wave * .5 * (1 + np.cos(k * d[-1] / .105 * 2 * math.pi + phase)))[:, None]) * ramp(k, .10, .45)[:, None]; size = (np.interp(k, (0, .15, .55, .85, 1), (root, 1, .90, .45, tip)) * w)[:, None]; thick = h * np.interp(k, (0, .2, .8, 1), (.7 if not head or closed else .05, 1, .8, .2))[:, None]
         rings = [p - side * size - n * thick * .3, p - side * size * .25 + n * thick, p + side * size - n * thick * .3]; rings += [p - n * thick * .9] if closed else []; v, t = grid(np.stack(rings, 1), closed=closed); inside = np.repeat(p - n * (0 if closed else .02), len(rings), 0); v, t = outward(v, t, inside)
-        shade = tone * s.rnd.uniform(.66, 1.30) * np.repeat(.82 + .36 * k, len(rings)) * np.tile((.66, 1.22, .84, .60)[:len(rings)], m) * (1 + .10 * s.rnd.uniform(-1, 1, len(v))); c = s.colour * shade[:, None] + (.014 * np.tile((0, 1, .25, 0)[:len(rings)], m) * max(0, 1 - s.colour.max() / .06))[:, None]; c[:len(rings)] = mix(c[:len(rings)], s.skin, np.full(len(rings), fade)); s.add(v, t, c, s.b.at['Head'] if head else None)
+        shade = tone * s.rnd.uniform(.66, 1.30) * np.repeat(.82 + .36 * k, len(rings)) * np.tile(np.array((.66, 1.22, .84, .60)[:len(rings)]) ** depth, m) * (1 + .10 * s.rnd.uniform(-1, 1, len(v))); c = s.colour * shade[:, None] + (.014 * np.tile((0, 1, .25, 0)[:len(rings)], m) * max(0, 1 - s.colour.max() / .06))[:, None]; c[:len(rings)] = mix(c[:len(rings)], s.skin, np.full(len(rings), fade)); s.add(v, t, c, s.b.at['Head'] if head else None)
 
     def sweep(s, a, goal, start=0., n=6, lift=0.):
         """Points along the head from the hairline at angle a to the direction goal."""
@@ -1399,10 +1401,6 @@ class Scalp:
     def swept(s, goal, among=(-math.pi, math.pi), count=28, second=14, lift=0.):
         """All hair between two directions combed to one place, in two layers."""
         wide = (among[1] - among[0]) / count
-        if s.b.who['sex'] == 'male':                             # uneven locks that grow out of the skin; an even hem looks like a knitted cap
-            for i in range(int(count * 1.25)): a = among[0] + (among[1] - among[0]) * (i + s.rnd.uniform(.1, .9)) / (count * 1.25); s.strand(s.sweep(a, unit(np.array(goal) + s.rnd.uniform(-.13, .13, 3)), s.rnd.uniform(-.02, .20), 5, lift=lift + s.rnd.uniform(0, .004)), s.rnd.uniform(.0085, .0150), .0050, 6, .0072, root=.10, tip=.15, head=True, tone=s.rnd.uniform(.72, 1.38), fade=.45)
-            for i in range(second): s.strand(s.sweep(s.rnd.uniform(*among), unit(np.array(goal) + s.rnd.uniform(-.2, .2, 3)), s.rnd.uniform(.25, .55), 5, lift=lift + .004), .0090, .0055, 5, .0100, root=.08, tip=.12, head=True, tone=s.rnd.uniform(.8, 1.45))
-            return
         for i in range(count): s.strand(s.sweep(among[0] + wide * (i + .5), goal, s.rnd.uniform(.05, .13), lift=lift), .0140, .0048, 8, .0045, root=.45, tip=.5, head=True)
         for i in range(second): s.strand(s.sweep(among[0] + (among[1] - among[0]) * (i + s.rnd.uniform(.3, .7)) / second, goal, .28, lift=lift + .003), .0120, .0055, 7, .0085, root=.12, tip=.5, head=True)
 
@@ -1580,34 +1578,113 @@ def face_detail(b, q):
     eyes = np.maximum(*(np.exp(-((q - b.eye[s]) ** 2).sum(1) / .024 ** 2) for s in SIDE)); mouth = np.exp(-(((q - b.mouth) / (.03, .017, .030)) ** 2).sum(1)); face = ramp(q[:, 0], .02, .07) * ramp(q[:, 1] - b.who['raise'], .645, .69); brow = np.exp(-((q[:, 1] - b.who['raise'] - .832) / .014) ** 2) * (q[:, 0] > .06); return np.clip(.13 + .36 * face + .25 * brow + .8 * np.maximum(eyes, mouth), 0, 1)
 
 
-def nape(s, z, long, w=.012):
-    """Short ends of combed hair that lie on the neck."""
-    for i, c in enumerate(z):
-        k = s.out(s.line(math.pi + c * 9), .004); s.strand([k + (.012, .030, 0), k, k + (-.004, -.022, 0), k + (-.002, -long * s.rnd.uniform(.8, 1.1), 0)], w, .0050, 6, .0035, .0015, True, root=.6)
+# ---------------------------------------------------------------- men's hair: a clipped coat that fades into the skin at the sides and the nape, and one shaped top for every cut
+class Clipped(Scalp):
+    """Sides and nape cut with clippers. `top` is how far the hair stands off the head in a direction, `fade` where it turns to skin: two elevations at the sides, two at the nape, and the least share of hair below. `most` is the share at the top of the sides, `high` moves the hairline of the forehead up."""
+    edge = MEN_HAIRLINE
+
+    def __init__(s, b, seed, fade, least=0., most=1., high=0.):
+        super().__init__(b, seed); s.hat = straw_hat in b.who['wear']; s.fade, s.least = (tuple(max(q - .35, low) for q, low in zip(fade, (-.45, -.30, -.80, -.45))), .05) if s.hat else (fade, least); s.most = most; s.edge = (s.edge[0], tuple(y + high * float(ramp(d, .95, .55)) for d, y in zip(*s.edge)))          # a high fade under a hat looks bald
+        a = np.arctan2(b.rest[:, 2], b.rest[:, 0] - s.o[0]); b.scalped |= (b.rest[:, 1] > np.interp(np.abs(a), *s.edge) + s.up + np.interp(np.abs(a), (.95, 1.1), (.009, .016))) & (np.abs(b.rest[:, 2]) < .087); s.laid, s.bare = [], bare(b)
+
+    def top(s, u): return np.zeros(3)
+
+    def share(s, u, soft=0.):
+        """0 skin .. 1 full hair in the direction u."""
+        e, d = math.asin(np.clip(u[1], -1, 1)), abs(math.atan2(u[2], u[0])); a, b, c, f = s.fade; return float(ramp(e, np.interp(d, (.88, 1.20, 2.0, 3.0), (a, a, a, c)), np.interp(d, (.88, 1.20, 2.0, 3.0), (.30, b, b, f)) + soft))
+
+    def at(s, u, lift=0.):
+        """The point on the coat, or lift above it; at the forehead the hair needs a little way to rise."""
+        u = unit(np.asarray(u, float)); e, d = math.asin(np.clip(u[1], -1, 1)), abs(math.atan2(u[2], u[0])); low = np.interp(d, (.75, 1.1), (.43, -2)); rise = s.top(u) * ramp(e, low, low + .17); return s.out(u, .0008 + lift + .0016 * s.share(u)) + (np.minimum(rise, .004) if s.hat else rise)
+
+    def over_skin(s, u, colour, q):
+        """Hair colour with the skin of the head showing through where the share q is low."""
+        i, w = s.b.near(np.array([s.out(x) for x in u])); return mix(np.sqrt((s.bare[i] * w[..., None]).sum(1)), np.sqrt(colour), np.asarray(q)) ** 2          # even steps to the eye, or dark hair would jump to skin
+
+    def coat(s, n=40, rows=(0, .05, .12, .20, .29, .38, .47, .58, .73, .92), tone=.80, grain=.10, front=(.10, .72, 1)):
+        """The clipped hair. Where lay() has put a top, the coat dives under it, so nothing can show between them."""
+        if s.hat: n, rows = 28, (0, .06, .14, .23, .33, .44, .60)          # the hat hides the rest
+        a = np.arange(n) * 2 * math.pi / n; corner = np.array((.78, .88, .98, 1.10, 1.24)); a[[np.abs(a - k).argmin() for k in (*corner, *(2 * math.pi - corner))]] = (*corner, *(2 * math.pi - corner)); u = np.array([[s.line(x, k + (.012 * s.rnd.uniform(-1, 1) if 0 < k < .5 else 0)) for x in a] for k in rows]); v, t = grid([[s.out(q, -.0006) if i == 0 else s.at(q) for q in r] for i, r in enumerate(u)], cap=(False, True)); v, t = outward(v, t, s.o)
+        u = np.r_[u.reshape(-1, 3), unit(v[-1] - s.o)[None]]; q = s.least + (s.most - s.least) * np.array([s.share(x) for x in u]); q *= np.r_[np.repeat(np.interp(rows, (0, .05, .12), front), n), 1]; q = q + grain * s.rnd.uniform(-1, 1, len(q)) * 4 * q * (1 - q)
+        c = s.over_skin(u, s.colour * (tone * (1 + max(.06, grain) * s.rnd.uniform(-1, 1, len(v))))[:, None], q); under = np.zeros(len(v), bool)
+        for top in s.laid:
+            for i, x in enumerate(unit(v - s.o)):
+                far = top.ray_cast(Vector(s.o), Vector(x), .3)[3]
+                r = np.linalg.norm(v[i] - s.o)
+                if far and far > r + .0005: v[i] = s.o + x * max(far - .004, min(r, np.linalg.norm(s.out(x, .0015) - s.o))); under[i] = True          # never below the skin
+        v, t, use = pick(v, t[~under[t].all(1)]); s.skin_deep = tree(v, t); s.add(v, t, c[use], s.b.at['Head'])
+
+    def lay(s, path, locks=13, m=11, h=.0030, lift=.0030, drift=.10, blunt=False, tone=.92, rim=.22, tip=1., start=.10, dark=.68, solid=False):
+        """The long hair on top as one closed surface with grooves between locks of uneven width. path(c, k) is a direction: c -1..1 across, k 0..1 from root to tip; rim is the width of the slope at c = -1, tip the share of hair at the tips. Edges end inside the coat; blunt tips end in a cut edge; solid hair keeps its full colour to every edge."""
+        if s.hat: return
+        w = s.rnd.uniform(.35, 1.7, locks); e = -1 + 2 * np.r_[0, np.cumsum(w)] / w.sum(); c = np.empty(2 * locks + 1); c[::2] = e; c[1::2] = e[:-1] + np.diff(e) * s.rnd.uniform(.3, .7, locks); ridge = np.arange(len(c)) % 2 == 1
+        deep = s.rnd.uniform(.25, 1.3, len(c)); own = np.repeat(s.rnd.uniform(.84, 1.16, locks + 1), 2)[:len(c)]; own[::2] = .95; cut = s.rnd.uniform(-.045, .035, len(c)) if blunt else s.rnd.uniform(-.07, 0, len(c)); rows, tones, us, full = [], [], [], []
+        for k in np.r_[0, .025, .08, np.linspace(.17, 1, m - 3)]:
+            x = c + drift * noise(np.stack([c * 1.7, np.full(len(c), k * 2.2), 0 * c], 1), 1., 3) * (1 - c * c) * ramp(k, 0, .4); u = np.array([path(a, k * (1 + b)) for a, b in zip(x, cut)]); inside = ramp(1 - c, 0, .22) * ramp(1 + c, 0, rim) * np.interp(k, (0, start / 4, start), (.35, .75, 1)) * (1 if blunt else ramp(1 - k, 0, .17))
+            g = noise(np.stack([np.arange(len(c)) * .9, np.full(len(c), k * m / 1.5), 0 * c], 1), 1., 5) if blunt else np.where(ridge, deep, -.8 * deep)          # cropped hair lies in short tufts, long hair in locks
+            rows.append([s.out(q, -.0006) if k == 0 or a == -1 and rim < .1 else s.at(q, -.006 + i * (.006 + lift + h * d)) for a, q, i, d in zip(c, u, inside, g)]); tones.append(tone * (1 + inside * (np.interp(g, (-1, 0, 1) if blunt else (-.01, .01), (.54, .92, 1.32) if blunt else (dark + .16 * ramp(k, .4, .1), 1.16)) * own - 1))); us.append(u); full += [1 if solid else i + (1 - i) * (s.least + (s.most - s.least) * s.share(x)) for i, x in zip(inside, u)]
+        if blunt: us.append(np.array([path(a, .93) for a in x])); rows.append([s.out(q, -.002) for q in us[-1]]); tones.append(tones[-1] * .55)
+        v, t = outward(*grid(rows, closed=False), s.o, True); tones = np.concatenate(tones) * (1 + .07 * s.rnd.uniform(-1, 1, len(v))); q = np.repeat(np.interp(np.linspace(0, 1, len(us)), (.70, 1), (1, tip)), len(c)); q[:len(full)] *= full          # at the edges the colour of the coat
+        s.laid.append(tree(v, t)); s.add(v, t, s.over_skin(np.concatenate(us), s.colour * tones[:, None] + .012 * np.tile(ridge, len(us))[:, None] * max(0, 1 - s.colour.max() / .06), q), s.b.at['Head'])
+
+    def curls(s, n, low, h=.0045):
+        """Curls packed over the whole top: one closed surface with a knob for every curl and dents where three of them meet. low(d) is the lowest elevation of the curls at the angle d from the front."""
+        if s.hat: return
+        k = (np.arange(n) + .5) / n; g = np.arange(n) * 2.39996 + s.rnd.uniform(-.22, .22, n); w = np.arccos(1 - .92 * k) * (1 + .03 * s.rnd.uniform(-1, 1, n)); flat = np.stack([w * np.cos(g), w * np.sin(g)], 1); three = np.array(delaunay_2d_cdt([Vector(q) for q in flat], [], [], 0, 1e-6)[2])
+        size = s.rnd.uniform(.55, 1.35, n); own = s.rnd.uniform(.84, 1.16, n); lean = s.rnd.uniform(-.055, .055, (n, 2)); pairs = {}; q, high, tones = list(flat + lean), list(h * size), list(1.30 * own)
+        for a, b in {tuple(sorted(e)) for f in three for e in zip(f, np.roll(f, 1))}: pairs[a, b] = len(q); q.append((flat[a] + flat[b]) / 2 + s.rnd.uniform(-.022, .022, 2)); high.append(h * s.rnd.uniform(-.45, .35)); tones.append(.80 * (own[a] + own[b]) / 2)
+        t = []
+        for f in three:
+            m = len(q); q.append(flat[f].mean(0)); high.append(-h * s.rnd.uniform(.6, 1.1)); tones.append(.46)
+            for a, b in zip(f, np.roll(f, 1)): e = pairs[tuple(sorted((a, b)))]; t += [(a, e, m), (e, b, m)]
+        q = np.array(q); w = np.hypot(*q.T); u = np.stack([np.sin(w) * q[:, 0] / w, np.cos(w), np.sin(w) * q[:, 1] / w], 1); d = np.abs(np.arctan2(u[:, 2], u[:, 0])); over = ramp(math.pi / 2 - w - low(d), -.06, .10); v = np.array([s.at(x, -.006 + i * (.0085 + r)) for x, i, r in zip(u, over, high)])
+        t = np.array(t); t = t[(over[t] > 0).any(1)]; v, t = outward(v, t, s.o); tones = np.array(tones); share = np.array([i + (1 - i) * s.share(x) for i, x in zip(over, u)]); c = s.over_skin(u, s.colour * tones[:, None] + .012 * (tones > 1)[:, None] * max(0, 1 - s.colour.max() / .06), share); v, t, use = pick(v, t); s.laid.append(tree(v, t)); s.add(v, t, c[use], s.b.at['Head'])
+
+    def parting(s, path, w=.0018, n=14):
+        """A narrow line of skin along path, on the coat."""
+        if s.hat: return
+        u = np.array([path(k) for k in np.linspace(0, 1, n)]); side = unit(np.cross(np.gradient(u, axis=0), u)); u = np.array([[unit(q + e * a * w * k / .1) for e in (-1, 1)] for q, a, k in zip(u, side, np.interp(np.linspace(0, 1, n), (0, .7, 1), (1, .9, .15)))]); v = np.array([[s.o + q * (s.skin_deep.ray_cast(Vector(s.o), Vector(q), .3)[3] + .0016) for q in r] for r in u]); v, t = outward(*grid(v, closed=False), s.o, True); u = u.reshape(-1, 3); s.add(v, t, s.over_skin(u, s.colour, np.full(len(u), .25)), s.b.at['Head'])
 
 
-def cropped(b):
-    """Cut short all around and brushed to the front."""
-    s = Scalp(b, 111); s.cap(.0030); s.swept(unit(np.array((.30, .95, .08))), count=27, second=14, lift=-.0045); s.done()
+def way(*p):
+    """Directions k 0..1 along the points p, at an even pace."""
+    p = unit(np.array(p, float)); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; return lambda k: unit(np.array([np.interp(k * d[-1], d, q) for q in p.T]))
 
 
-def short(b):
-    """Short hair that lies in a whorl around the crown; the farmer's is open at the top, where his hat sits."""
-    if straw_hat in b.who['wear']: return short_hair(b)
-    s = Scalp(b, 114); s.cap(); s.swept(unit(np.array((-.50, .84, .18))), count=25, second=13, lift=-.002); fringe_ = np.linspace(-.75, .75, 8)
-    for a in fringe_: u = s.out(s.line(a, .22), .010); g = s.out(s.line(a * 1.05 + .10, .02), .008); s.strand([u, (u + g) / 2 + (.006, .006, 0), g], .0125, .0050, 5, .0040, root=.5, tip=.2, head=True)
-    s.done()
+def buzz_cut(b):
+    """One short length; the skin shows through, more towards the ears and the nape."""
+    s = Clipped(b, 111, (-.35, .72, -.70, .60), .12); s.coat(44, (0, .04, .09, .14, .20, .27, .34, .41, .48, .56, .65, .76, .88), tone=1.0, grain=.11, front=(.10, .62, .96)); s.done()
 
 
-def swept_back(b):
-    s = Scalp(b, 112); s.cap(); goal = unit(np.array((-.93, -.22, 0))); s.swept(goal, count=23, second=12); nape(s, np.linspace(-.065, .065, 7), .036); s.done()
+def textured_crop(b):
+    """High skin fade; short choppy tufts brushed forward into a blunt fringe."""
+    s = Clipped(b, 112, (-.02, .52, -.35, .50)); s.top = lambda u: u * (.006 * s.share(u, .12))
+    s.lay(lambda c, k: way((-1, .62, .62 * c), (-.75, 1, .72 * c), (-.1, 1, .66 * c), (.5, 1, .62 * c + .06), s.line(.76 * c + .04, .22), s.line(.80 * c, .08), s.line(.78 * c, -.035 + .06 * c * c))(k), 12, 15, .0060, .0036, .20, True, start=.50); s.coat(36, tone=.88, front=(.75, 1, 1)); s.done()
 
 
-def tied_back(b):
-    """Combed back into a short tail."""
-    s = Scalp(b, 113); s.cap(); goal = unit(np.array((-.96, .12, 0))); s.swept(goal, count=23, second=10); k = s.out(goal, .008); a = np.arange(8) * math.pi / 4; v, t = band(np.array([k + (0, .013 * math.sin(e), .013 * math.cos(e)) for e in a]), np.array((-1., 0, 0)), ((-.007, -.004), (-.007, .002), (.007, .002), (.007, -.004))); s.add(*outward(v, t, k, True), np.tile((.05, .025, .012), (len(v), 1)), b.at['Head'])
-    for i in range(8): z = s.rnd.uniform(-1, 1); s.strand([k, k + (-.022, .002, .006 * z), k + (-.040, -.030, .012 * z), k + (-.040, -.085 - .02 * s.rnd.uniform(0, 1), .014 * z)], .0110, .0055, 7, .006, .003, True)
-    s.done()
+def quiff(b):
+    """Faded sides; the front stands up over its whole width and rolls back and to one side."""
+    s = Clipped(b, 113, (-.15, .52, -.55, .42)); front_ = lambda u: float(ramp(u[0], -.05, .60)) * float(ramp(abs(u[2]), .86, .52)); s.top = lambda u: s.share(u, .10) * (u * .007 + front_(u) * np.array((.010, .021, .017 * u[2] + .004)))
+    s.lay(lambda c, k: way(s.line(.78 * c, 0), s.line(.78 * c + .04, .10), s.line(.78 * c + .12, .24), (.35, 1, .74 * c + .12), (-.30, 1, .78 * c + .08), (-.90, .85, .76 * c), (-1, .40, .60 * c))(k), 10, 13, .0020, .0030, .22); s.coat(front=(.75, 1, 1)); s.done()
+
+
+def side_part(b):
+    """A clean parting on the left, combed over; tapered at the ears and the nape."""
+    s = Clipped(b, 114, (-.38, .25, -.75, .15), .04); p = -.42; s.top = lambda u: u * s.share(u, .30) * (.002 + .015 * float(ramp(u[2] - p * u[1], -.02, .34)))
+    front, middle, back = way(*[s.line(a, 0) for a in np.linspace(-.44, .78, 7)]), way((.35, 1, p), (.42, 1, .10), (.30, .95, .62), (.05, .55, 1)), way((-.95, 1, p), (-1.05, .95, -.05), (-1, .75, .30), (-.95, .45, .60))
+    s.lay(lambda c, k: unit(front(k) * max(0, -c) + middle(k) * (1 - abs(c)) + back(k) * max(0, c)), 11, 12, .0020, .0022, .22, rim=.06, start=.22); s.coat(front=(.75, 1, 1)); s.parting(way(s.line(-.47, .015), (.35, 1, p - .035), (-.60, 1, p - .035))); s.done()
+
+
+def slick_undercut(b):
+    """Everything on top combed straight back from a high forehead, in full colour over the crown; below it, clearly set off, stubble that fades at the nape."""
+    s = Clipped(b, 115, (-.45, .15, -.80, .0), 0, .74, .009); s.top = lambda u: u * (.007 * float(ramp(u[1], .42, .66))) + float(ramp(u[0], .15, .55)) * float(ramp(abs(u[2]), .80, .45)) * np.array((-.002, .010, 0))
+    s.lay(lambda c, k: way(s.line(.78 * c, 0), s.line(.79 * c, .14), (.55, 1, .84 * c), (-.2, 1, .95 * c), (-.85, .90, .88 * c), (-1, .30 + .25 * c * c, .66 * c))(k), 9, 12, .0016, .0040, .12, start=.05, dark=.80, solid=True); s.coat(front=(.75, 1, 1)); s.done()
+
+
+def curly_top(b):
+    """Short curls packed over the top, faded sides."""
+    s = Clipped(b, 116, (-.10, .50, -.45, .40)); s.top = lambda u: u * (.010 * s.share(u, .10) * float(ramp(u[1], .10, .80)))
+    s.curls(80, lambda d: np.interp(d, (0, .60, .85, 1.1, 2.0, math.pi), (.38, .36, .28, .42, .46, .34))); s.coat(30, (0, .05, .12, .20, .30, .42, .55, .72, .90), tone=.74, front=(.75, 1, 1)); s.done()
 
 
 def under_hat(b):
@@ -1615,7 +1692,7 @@ def under_hat(b):
     lean = turn(np.array((0, 0, 1.)), math.radians(7)); spot = np.array((.040, .830, 0)); v = b.out.v[-1]; q = (v - spot) @ lean; lim = np.interp(q[:, 1], (-.004, .003, .050, .081, .093, .104), (0, .003, -.007, -.019, -.034, -.060)); far = np.hypot(q[:, 0] / (.108 + lim), q[:, 2] / (.086 + lim)); on = q[:, 1] > -.004; k = np.where(on, np.minimum(1, 1 / np.maximum(far, 1e-6)), 1); q = q * np.stack([k, 1 + 0 * k, k], 1); q[:, 1] = np.minimum(q[:, 1], .094); b.out.v[-1] = q @ lean.T + spot
 
 
-MEN_STYLES = dict(short=short, cropped=cropped, swept_back=swept_back, tied_back=tied_back)
+MEN_STYLES = dict(textured_crop=textured_crop, quiff=quiff, side_part=side_part, slick_undercut=slick_undercut, curly_top=curly_top, buzz_cut=buzz_cut)
 
 
 def drawn_brows_and_lashes(b):
@@ -1722,7 +1799,7 @@ def person(r, job):
     """Everything worker() needs to build a row of the table."""
     import outfits
     import things
-    woman = r['sex'] == 'f'; hat = not woman and r['kind'] in ('field', 'meadow'); clothes = (family if woman else mens_family)(r['kind'], r['main'], r['second'], job); hair = ((HAIR_STYLES if woman else MEN_STYLES)[r['style']], *((under_hat,) if hat and r['style'] != 'short' else ()), drawn_brows_and_lashes if woman else brows)
+    woman = r['sex'] == 'f'; hat = not woman and r['kind'] in ('field', 'meadow'); clothes = (family if woman else mens_family)(r['kind'], r['main'], r['second'], job); hair = ((HAIR_STYLES if woman else MEN_STYLES)[r['style']], *((under_hat,) if hat else ()), drawn_brows_and_lashes if woman else brows)
     return dict(WOMAN if woman else MAN, **{**(FACES if woman else MEN)[r['face']], 'hair': HAIR_COLOURS[r['hair']], 'accent': r['accent'], 'material': r['material'], 'belt': r['belt'], 'extras': r['extras'], 'wear': (*clothes, outfits.finish, clothes_on, outfits.small_things, *hair, outfits.head_things), 'job': job, 'holds': things.holds(job)})
 
 
@@ -1776,7 +1853,7 @@ if __name__ == '__main__' and 'bpy' in sys.modules:
     sys.modules['human'] = sys.modules['__main__']           # things.py and outfits.py import this very copy
     import bmesh
     import bpy
-    from mathutils.geometry import convex_hull_2d
+    from mathutils.geometry import convex_hull_2d, delaunay_2d_cdt
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
     from mathutils.kdtree import KDTree

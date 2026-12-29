@@ -20,6 +20,7 @@ PAINT = dict(white=(.66, .64, .58), cream=(.56, .48, .34), linen=(.42, .35, .23)
              indigo=(.035, .045, .17), navy=(.016, .026, .070), royal=(.035, .085, .32), sky=(.20, .34, .48), ice=(.42, .52, .56), petrol=(.012, .085, .115), teal=(.018, .16, .15), jade=(.045, .24, .13), bottle=(.012, .060, .035), moss=(.085, .115, .030), olive=(.110, .100, .026), hemp=(.16, .20, .060),
              leaf=(.090, .19, .035), sage=(.21, .26, .15), khaki=(.18, .15, .085), clay=(.26, .15, .085), tan=(.25, .13, .055), leather=(.075, .034, .015), chestnut=(.13, .045, .018), coffee=(.045, .024, .014), coal=(.018, .017, .018), soot=(.030, .028, .027), slate=(.085, .100, .120), steel=(.20, .215, .235),
              ash=(.24, .23, .215), stone=(.30, .28, .24), brass=(.40, .24, .05), copper=(.40, .14, .06), silver=(.48, .50, .52), gold=(.60, .34, .05), denim=(.065, .105, .175), light_denim=(.170, .235, .320), dark_denim=(.030, .048, .090), black_denim=(.035, .037, .042))
+TIED = 'tied', 'tail', 'braid', 'plait', 'bun', 'knot'                 # men wear their hair short
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'people.tsv')
 
 
@@ -37,9 +38,10 @@ def read():
         out.setdefault(r['job'], []).append(dict(name=r['appearance'], sex=r['sex'], kind=r['outfit'], main=paint(r['main colour']), second=paint(r['second colour']), accent=paint(r['accent']), tint=r['main colour'], style=r['hair style'], hair=r['hair colour'], face=r['face'], material=words('material'), belt=r['belt'], extras=words('extras')))
     group = {}
     for job, rows in out.items():
-        assert len(rows) == 3 and len({(r['style'], r['hair']) for r in rows}) == 3 and {r['sex'] for r in rows} == {'f', 'm'}, job; styles = [r['style'] for r in rows if r['sex'] == 'f']; assert len(set(styles)) == len(styles), f'{job}: two women with one hair style'
+        assert len(rows) == 3 and len({(r['style'], r['hair']) for r in rows}) == 3 and {r['sex'] for r in rows} == {'f', 'm'}, job; assert len({(r['sex'], r['style']) for r in rows}) == 3, f'{job}: two of its men or women with one hair style'
         for r in rows:
             assert group.setdefault((r['kind'], r['tint']), job) == job, f"{job} and {group[r['kind'], r['tint']]} share the colour {r['tint']}"
+            assert r['style'] in (human.HAIR_STYLES if r['sex'] == 'f' else human.MEN_STYLES) and not (r['sex'] == 'm' and any(q in r['style'] for q in TIED)), f"{r['name']}: hair style {r['style']}"
             for q in (*r['material'], *r['extras']): assert q in DIRT or q in WEAVE or q in WORN or q in ON_HEAD or q in ('trim', 'tattoo'), q
             assert r['belt'] in BELTS, r['belt']
     return out
@@ -272,9 +274,15 @@ def pin(b, flower=False):
     q, t = shape('ball', c + u * .005, u, (.007, .8)); put(b, 'hair pin', q, t, paint('honey'), j)
 
 
+def strap(b, n=24):
+    """Rings of a goggle strap that lies flat on short hair: both edges follow the head."""
+    a = np.arange(n) * 2 * math.pi / n; tilt = np.interp(np.abs((a + math.pi) % (2 * math.pi) - math.pi), (0, 1.5, math.pi), (.56, .42, .10)); o = np.array((.030, .795 + b.who['raise'], 0)); u = np.array([[unit(np.array((math.cos(q), h + e, math.sin(q)))) for q, h in zip(a, tilt)] for e in (-.085, 0, .085)]); far = np.array([[np.linalg.norm(on_hair(b, q, 0.) - o) for q in r] for r in u])
+    far += np.maximum(far[1] - (far[0] + far[2]) / 2, 0); far = np.maximum(far, (np.roll(far, 1, 1) + np.roll(far, -1, 1)) / 2); return [o + u[i] * (far[i] + h)[:, None] for i, h in ((0, -.001), (0, .0045), (2, .0045), (2, -.001))]
+
+
 def goggles(b):
     """Goggles pushed up to the hair, on a strap around the head."""
-    j = b.at['Head']; a = np.arange(20) * 2 * math.pi / 20; tilt = np.interp(np.abs((a + math.pi) % (2 * math.pi) - math.pi), (0, 1.5, math.pi), (.56, .42, .10)); p = np.array([on_hair(b, unit(np.array((math.cos(q), h, math.sin(q)))), .002) for q, h in zip(a, tilt)]); p = (np.roll(p, 1, 0) + 2 * p + np.roll(p, -1, 0)) / 4; n = unit(p - (.030, .795 + b.who['raise'], 0)); up = np.array((0, 1., 0)); v, t = grid([p - up * .009, p - up * .007 + n * .004, p + up * .007 + n * .004, p + up * .009]); v, t = outward(v, t, v - np.tile(n, (4, 1)) * .05); put(b, 'goggles', v, t, paint('leather'), j)
+    j = b.at['Head']; a = np.arange(20) * 2 * math.pi / 20; tilt = np.interp(np.abs((a + math.pi) % (2 * math.pi) - math.pi), (0, 1.5, math.pi), (.56, .42, .10)); p = np.array([on_hair(b, unit(np.array((math.cos(q), h, math.sin(q)))), .002) for q, h in zip(a, tilt)]); p = (np.roll(p, 1, 0) + 2 * p + np.roll(p, -1, 0)) / 4; n = unit(p - (.030, .795 + b.who['raise'], 0)); up = np.array((0, 1., 0)); rings = strap(b) if b.who['sex'] == 'male' else [p - up * .009, p - up * .007 + n * .004, p + up * .007 + n * .004, p + up * .009]; v, t = grid(rings); v, t = outward(v, t, v - unit(v - (.030, .795 + b.who['raise'], 0)) * .05, True) if b.who['sex'] == 'male' else outward(v, t, v - np.tile(n, (4, 1)) * .05); put(b, 'goggles', v, t, paint('leather'), j)
     for s in SIDE.values(): u = unit(np.array((1., .56, .40 * s))); c = on_hair(b, u, .004); x = unit(np.cross((0, 1., 0), u)); y = np.cross(u, x); ring = [np.array([c + (x * math.cos(q) * 1.15 + y * math.sin(q)) * r + u * h for q in np.arange(9) * 2 * math.pi / 9]) for r, h in ((.021, -.004), (.021, .014), (.016, .015), (.016, .010))]; v, t = outward(*grid(ring), np.tile(c, (36, 1)), True); put(b, 'goggles', v, t, paint('brass'), j); v, t = outward(*grid([ring[3], [c + u * .010] * 9]), np.tile(c - u * .05, (18, 1))); put(b, 'goggles', v, t, (.05, .10, .11), j)
 
 
