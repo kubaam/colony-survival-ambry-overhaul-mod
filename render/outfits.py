@@ -13,7 +13,7 @@ except ImportError:                                            # crew.py and bui
     Vector = None
 
 import human
-from human import SIDE, bent, covered, grid, mix, noise, outward, ramp, speckle, tree, unit
+from human import SIDE, bent, covered, grid, mix, noise, normals, outward, ramp, smooth, speckle, tree, unit
 
 PAINT = dict(white=(.66, .64, .58), cream=(.56, .48, .34), linen=(.42, .35, .23), sand=(.36, .27, .15), straw=(.50, .34, .10), honey=(.55, .30, .035), mustard=(.40, .235, .03), ochre=(.36, .17, .03), amber=(.46, .20, .02), pumpkin=(.44, .12, .018), rust=(.27, .065, .018),
              terracotta=(.33, .11, .055), brick=(.24, .045, .025), scarlet=(.40, .022, .018), crimson=(.24, .012, .025), wine=(.115, .014, .028), rose=(.42, .13, .15), blush=(.50, .27, .22), berry=(.22, .018, .085), plum=(.095, .022, .085), violet=(.16, .055, .24), lavender=(.32, .24, .44),
@@ -47,64 +47,54 @@ def read():
     return out
 
 
-# ---------------------------------------------------------------- cloth: every pattern is a colour of the vertices
-MAIN = 'shirt', 'plaid shirt', 'work shirt', 'blouse', 'top', 'jacket', 'coat', 'vest', 'cuirass', 'shoulder plates'
-CLOTH = (*MAIN, 'shorts', 'skirt', 'trousers', 'dungarees', 'apron', 'sleeve cuffs', 'cuffs', 'pockets')
-low = lambda v: ramp(v[:, 1], .10, -.45); front = lambda v: ramp(v[:, 0], -.02, .08); chest = lambda v: front(v) * ramp(v[:, 1], .50, .30) * ramp(v[:, 1], -.35, -.05)
-# colours of the stains, share of the cloth from 0 to 1 at the points v
+# ---------------------------------------------------------------- cloth: colours of the vertices, so nothing here may be finer than the mesh, some 4 cm; lines are cut into the mesh by weave.py
+CLOTH = 'shirt', 'plaid shirt', 'work shirt', 'blouse', 'top', 'jacket', 'coat', 'vest', 'cuirass', 'shoulder plates', 'shorts', 'skirt', 'trousers', 'dungarees', 'apron', 'sleeve cuffs', 'cuffs', 'pockets'
+low = lambda v: ramp(v[:, 1], -.10, -.85); front = lambda v: ramp(v[:, 0], -.08, .13); chest = lambda v: front(v) * ramp(v[:, 1], .46, .20) * ramp(v[:, 1], -.40, .05)
+cloud = lambda v, seed: ramp(noise(v, .21, seed), -.6, .8)
+# stains: colour, share of the cloth from 0 to 1 at the points v: strongest where the work reaches the cloth, with a wide soft edge
 DIRT = dict(
-    soot=((.020, .019, .019), lambda v: .85 * ramp(noise(v, .070, 5) + .5 * chest(v), .25, 1.0)),
-    scorch=((.060, .022, .008), lambda v: .9 * ramp(noise(v, .045, 9), .45, .95) * ramp(v[:, 1], .45, .1)),
-    flour=((.74, .72, .66), lambda v: .72 * ramp(noise(v, .040, 3) + .65 * chest(v), .52, 1.15)),
-    clay=((.36, .20, .12), lambda v: .85 * ramp(noise(v, .055, 7) + .45 * chest(v) + .3 * low(v), .40, 1.0)),
-    dust=((.44, .40, .33), lambda v: .42 * ramp(noise(v, .080, 4) + .6 * low(v), .15, 1.1)),
-    mud=((.12, .080, .045), lambda v: .8 * ramp(noise(v, .060, 6) + 1.1 * low(v), .55, 1.3)),
-    grease=((.022, .020, .018), lambda v: .75 * ramp(noise(v, .038, 8) + .25 * chest(v), .55, .95)),
-    ink=((.015, .020, .060), lambda v: .85 * ramp(noise(v, .030, 12) + .2 * chest(v), .72, 1.0)),
-    chalk=((.70, .68, .62), lambda v: .7 * ramp(noise(v, .028, 13) + .3 * chest(v), .62, 1.05)),
-    moss=((.060, .105, .025), lambda v: .6 * ramp(noise(v, .065, 14) + .4 * low(v), .45, 1.1)),
-    salt=((.62, .64, .62), lambda v: .55 * ramp(noise(v, .050, 15) + .8 * low(v), .55, 1.3)),
-    cement=((.40, .39, .37), lambda v: .85 * ramp(noise(v, .050, 16) + .6 * low(v) + .3 * chest(v), .40, 1.2)),
-    juice=((.20, .010, .050), lambda v: .8 * ramp(noise(v, .032, 17) + .3 * chest(v), .66, 1.0)),
-    pollen=((.62, .40, .04), lambda v: .6 * ramp(noise(v, .045, 18) + .35 * chest(v), .50, 1.1)))
+    soot=((.020, .019, .019), lambda v: (.22 + .50 * chest(v) + .30 * low(v)) * cloud(v, 5)),
+    scorch=((.060, .022, .008), lambda v: .60 * chest(v) * cloud(v, 9)),
+    flour=((.74, .72, .66), lambda v: .24 * chest(v) * cloud(v, 3)),
+    clay=((.36, .20, .12), lambda v: (.45 * chest(v) + .45 * low(v)) * cloud(v, 7)),
+    dust=((.44, .40, .33), lambda v: (.06 + .30 * low(v)) * (.5 + .5 * cloud(v, 4))),
+    mud=((.12, .080, .045), lambda v: .75 * low(v) * (.4 + .6 * cloud(v, 6))),
+    grease=((.022, .020, .018), lambda v: .55 * chest(v) * cloud(v, 8)),
+    ink=((.015, .020, .060), lambda v: .15 * chest(v) * cloud(v, 12)),
+    chalk=((.70, .68, .62), lambda v: .35 * chest(v) * cloud(v, 13)),
+    moss=((.060, .105, .025), lambda v: .40 * low(v) * cloud(v, 14)),
+    salt=((.62, .64, .62), lambda v: .35 * low(v) * (.4 + .6 * cloud(v, 15))),
+    cement=((.40, .39, .37), lambda v: (.30 * chest(v) + .45 * low(v)) * cloud(v, 16)),
+    juice=((.20, .010, .050), lambda v: .30 * chest(v) * cloud(v, 17)),
+    pollen=((.62, .40, .04), lambda v: .35 * chest(v) * cloud(v, 18)))
 SPLASHES = (.50, .02, .03), (.03, .12, .46), (.60, .40, .02), (.03, .28, .12), (.32, .05, .36), (.62, .60, .55)
-
-
-def splashed(v, c, size, amount, seed):
-    for i, q in enumerate(SPLASHES): c = mix(c, np.array(q), .92 * ramp(noise(v, size, seed + 3 * i) + .12 * chest(v), amount, amount + .10))
-    return c
-
-
-stripe = lambda x, period: ((x / period) % 1 < .5).astype(float)
-# weaves: colour of the cloth from its points, its colour, the accent and the garment
+# cloth: its colour from the points, the plain colour and the folds, -1 in a crease and 1 on a ridge
 WEAVE = dict(
-    linen_weave=lambda v, c, a, name: c * (1 + .16 * speckle(v, 21))[:, None],
-    wool=lambda v, c, a, name: c * (.90 + .20 * noise(v, .018, 22) + .10 * speckle(v, 23))[:, None],
-    waxed=lambda v, c, a, name: c * (.72 + .42 * ramp(noise(v, .040, 24), -.2, .9))[:, None],
-    worn_leather=lambda v, c, a, name: mix(c * (.80 + .25 * noise(v, .05, 25))[:, None], np.array((.36, .20, .10)), .45 * ramp(noise(v, .022, 26), .35, .9)),
-    faded=lambda v, c, a, name: mix(c, c * .6 + .22, .55 * ramp(noise(v, .075, 27), .0, .9)),
-    patches=lambda v, c, a, name: np.where((((np.floor(v[:, 1] / .085) * 7 + np.floor(v[:, 2] / .085) * 13 + (v[:, 0] > .02) * 5) % 9) == 0)[:, None], c * .45 + np.array(a) * .22 + .02, c),
-    stripes=lambda v, c, a, name: mix(c, np.array(a), .85 * (np.rint(np.arctan2(v[:, 2], v[:, 0]) * 21 / math.pi) % 4 < 2)) if name == 'skirt' else mix(c, np.array(a), .80 * stripe(v[:, 2] + .3 * np.abs(v[:, 0]), .070)) if name in MAIN else c,
-    bands=lambda v, c, a, name: mix(c, np.array(a), .80 * stripe(v[:, 1], .080)) if name in MAIN else c,
-    checks=lambda v, c, a, name: mix(c, np.array(a), .42 * (stripe(v[:, 2] + .5 * v[:, 0], .10) + stripe(v[:, 1], .10))) if name in MAIN or name == 'skirt' else c,
-    embroidery=lambda v, c, a, name: mix(c, np.array(a), .9 * (np.abs((v[:, 1] - v[:, 1].min()) - (.145 if np.ptp(v[:, 1]) > .42 else .070)) < .019) * ((np.arctan2(v[:, 2], v[:, 0]) * 9 / math.pi) % 1 < .55)) if name in ('skirt', 'apron', 'top') else c,
-    paint=lambda v, c, a, name: splashed(v, c, .034, .74, 31),
-    dye=lambda v, c, a, name: splashed(v, c, .070, .52, 41))
+    linen_weave=lambda v, c, f: c * (1.04 + .08 * f)[:, None],
+    wool=lambda v, c, f: c * (.92 + .14 * f)[:, None],
+    waxed=lambda v, c, f: c * (.86 + .14 * f.clip(0))[:, None],
+    worn_leather=lambda v, c, f: mix(c * (.94 + .16 * f)[:, None], np.array((.36, .20, .10)), .08 * f.clip(0)),
+    faded=lambda v, c, f: mix(c, c * .6 + .22, .18 + .30 * f.clip(0) + .12 * cloud(v, 27)),
+    **dict.fromkeys(('patches', 'stripes', 'bands', 'checks', 'embroidery', 'paint', 'dye'), lambda v, c, f: c))          # drawn by weave.py
+
+
+def folds(v, t):
+    """-1 in a crease, 1 on a ridge; the roundness of the body under the cloth does not count."""
+    d = ((v - smooth(v, t, 6)) * normals(v, t)).sum(1)[:, None]; d = d - smooth(d, t, 14); return smooth((d / .005).clip(-1, 1), t, 1)[:, 0]
 
 
 def finish(b):
-    """Weave, stains and coloured trimmings on everything that is cloth."""
+    """Light in the folds, stains and coloured trimmings on everything that is cloth."""
     who = b.who; a = np.array(who['accent'])
     for i, (name, v, t, c, j, cloth_) in enumerate(b.parts):
         c = np.array(c, float)
-        if 'trim' in who['material']:
-            if name in ('edging', 'sleeve cuffs', 'cuffs', 'knot'): c = a * (c.mean(1) / c.mean())[:, None]
-            elif name == 'skirt': c = mix(c, a, (v[:, 1] < v[:, 1].min() + .022).astype(float))
+        if 'trim' in who['material'] and name in ('edging', 'sleeve cuffs', 'cuffs', 'knot'): c = a * (c.mean(1) / c.mean())[:, None]
         if name in CLOTH:
+            f = folds(v, t); c = c * (1 + .16 * f)[:, None]
             for q in who['material']:
-                if q in WEAVE: c = WEAVE[q](v, c, a, name)
+                if q in WEAVE: c = WEAVE[q](v, c, f)
             for q in who['material']:
-                if q in DIRT: colour, share = DIRT[q]; c = mix(c, np.array(colour) * (1 + .15 * speckle(v, 28))[:, None], share(v))
+                if q in DIRT: colour, share = DIRT[q]; c = mix(c, np.array(colour), share(v))
         b.parts[i] = (name, v, t, c, j, cloth_)
 
 

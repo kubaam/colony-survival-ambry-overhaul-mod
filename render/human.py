@@ -546,13 +546,21 @@ class Worker:
         c = np.broadcast_to(c, (len(v), 3)); j = np.broadcast_to(j, len(v)); s.v.append(v); s.t.append(np.asarray(t) + s.n); s.c.append(c); s.j.append(j); s.names.append(name); s.n += len(v); s.count[name] = s.count.get(name, 0) + len(v)
 
 
+def joined(out):
+    """Writes corners of a part that the game cannot tell apart only once: same place, bone and 8-bit colour."""
+    old = n = 0
+    for i, (v, t, c, j) in enumerate(zip(out.v, out.t, out.c, out.j)):
+        _, first, new = np.unique(np.c_[np.float32(v), (np.clip(c * GRADE, 0, 1) * 65535).round() // 256, j], axis=0, return_index=True, return_inverse=True); out.v[i], out.t[i], out.c[i], out.j[i] = v[first], new.ravel()[t - old] + n, c[first], j[first]; old += len(v); n += len(first)
+    out.n = n
+
+
 def speckle(v, seed=0):
     return np.random.default_rng(seed).uniform(-1, 1, len(v))
 
 
 def cloth(v, col, seed, dirt):
-    """Woven colour: uneven yarn, faded and darker patches, mud where dirt is near 1."""
-    k = 1 + .10 * noise(v, .05, seed) + .07 * noise(v, .012, seed + 1) + .06 * speckle(v, seed); return mix(np.asarray(col) * k[:, None], np.asarray(MUD) * (1 + .2 * noise(v, .02, seed + 2))[:, None], dirt)
+    """Colour of cloth, faded here and there, mud where dirt is near 1. Anything finer than the mesh would only blur into blotches."""
+    k = 1 + .07 * noise(v, .16, seed); return mix(np.asarray(col) * k[:, None], np.asarray(MUD) * (1 + .2 * noise(v, .16, seed + 2))[:, None], dirt)
 
 
 def flat_apex(q, t, mh, tips):
@@ -647,7 +655,7 @@ def off_feet(b, j):
 
 
 def shirt_and_trousers(b, shirt_colour=LINEN, trousers_colour=WOOL, mud=1., detail=(1150, 800), cuff=None):
-    """Sharper folds, sleeves cut under the elbow, both parted under the belt. Three colours make a plaid shirt."""
+    """Sharper folds, sleeves cut under the elbow, both parted under the belt. Three colours make a plaid shirt, see weave.py."""
     plaid = np.ndim(shirt_colour) == 2; main = np.array(shirt_colour[0] if plaid else shirt_colour)
     WAIST = b.who['waist']
     rest, bt, fit, at, bones, out, solid = b.rest, b.bt, b.fit, b.at, b.bones, b.out, b.solid
@@ -659,12 +667,12 @@ def shirt_and_trousers(b, shirt_colour=LINEN, trousers_colour=WOOL, mud=1., deta
     shirt = weld(*shirt); boot, bt2 = cut(game(boots, b.who), tris(bf), (0, -.80, 0), (0, 1, 0)); shoe = tree(boot, bt2)
     v, t = shirt; f = t[~((np.hypot(v[t][..., 0] - .015, v[t][..., 2]) < .100) & (v[t][..., 1] > .50)).any(1)]; v, f, _ = pick(v, f); b.layer = smooth(v, f, 10), f          # what goes over the shirt is cut from it, without the collar
     shirt = bent(*shirt, count=360 if plaid else detail[0]); legs = bent(*legs, count=detail[1]); legs = push(smooth(legs[0], legs[1], 1), shoe, .009, .05), legs[1]; legs = cut(*legs, (0, -.856, 0), (0, -1, 0))
-    v, t = shirt; j = bones(v, t); hem = ramp(v[:, 1], .20, .13); arm = np.abs(v[:, 2]) > .28; damp = .16 * ramp(noise(v, .09, 5), .1, .8)
-    if plaid: q, f, c = woven(b, v, t, shirt_colour, .165); wear(b, 'shirt', q, f, c * (1 + .06 * noise(q, .05, 82))[:, None], bones(q), False)
-    else: wear(b, 'shirt', v, t, cloth(v, main, 1, mud * (.35 * hem * ramp(noise(v, .04, 6), -.3, .6) + .25 * arm * ramp(noise(v, .03, 7), 0, .8) + damp)), j)
+    v, t = shirt; j = bones(v, t); hem = ramp(v[:, 1], .20, .13); arm = np.abs(v[:, 2]) > .28; damp = .16 * ramp(noise(v, .16, 5), -.2, .9)
+    if plaid: b.plaid = shirt_colour
+    wear(b, 'shirt', v, t, cloth(v, main, 1, mud * (.35 * hem * ramp(noise(v, .16, 6), -.6, .9) + .25 * arm * ramp(noise(v, .16, 7), -.3, 1.) + damp)), j)
     c = t[(np.hypot(v[t][..., 0], v[t][..., 2]) < .15).all(1) & (v[t][..., 1] > .48).all(1)][:, ::-1]; q, c, i = pick(v + normals(v, t) * -.0015, c); wear(b, 'shirt', q, c, main * .9, j[i], False)          # inside of the collar
     v, t = legs; knee = np.exp(-((v[:, 1] - fit['L']['knee'][1]) / .06) ** 2) * (v[:, 0] > 0); dirt = ramp(v[:, 1] + .05 * noise(v, .05, 8), -.62, -.86)
-    wear(b, 'trousers', v, t, cloth(v, trousers_colour, 9, mud * (.75 * dirt + .45 * knee * ramp(noise(v, .035, 10), -.5, .5))), off_feet(b, bones(v, t)))
+    wear(b, 'trousers', v, t, cloth(v, trousers_colour, 9, mud * (.75 * dirt + .45 * knee)), off_feet(b, bones(v, t)))
     for s, ax, ring in cuffs:
         v, t = band(ring, ax, [(x, y + (.024 if cuff and y > 0 else 0)) for x, y in ((-.002, -.008), (.005, .003), (-.006, .0090), (-.024, .0115), (-.042, .0100), (-.045, -.004))], .003, 11 + SIDE[s]); v, t = outward(v, t, core(v, ring, ax), True); wear(b, 'sleeve cuffs', v, t, cloth(v, np.multiply(cuff or main, 1.05), 12, .2 * mud * ramp(noise(v, .02, 13), 0, .7)), at['LowerArm' + s], False)
     b.shirt, b.legs, b.boot = shirt, legs, (boot, bt2); b.shirt_bones = bones(*shirt)
@@ -1029,8 +1037,8 @@ def eased(v, t, j, least=.017):
 
 
 def vest(b, colour=TAN, front=.29, closed=False, gap=.010, count=360, low=.170, hole=.34, high=0.):
-    usual = b.bones; field = lambda v, arm, along: np.min([v[:, 1] - low, (hole - arm) * .12, neckline(v - (0, high, 0), .385 if closed else .43, .095, .475 if closed else .505), np.where((v[:, 0] > .03) & (not closed), np.abs(v[:, 2]) - .008 - .070 * ramp(v[:, 1], front - .06, .43), 1)], 0); v, t = shell(b, field, gap, count, 6, .9); v, t = eased(v, t, riding(b, v, usual(v), True)); v, t = hem(v, t, .009); rim = np.arange(len(v)) >= len(v) - 0
-    wear(b, 'vest', v, t, np.multiply(colour, (1 + .14 * noise(v, .035, 70) + .08 * speckle(v, 71))[:, None]), riding(b, v, usual(v), True))
+    import weave; usual = b.bones; field = lambda v, arm, along: np.min([v[:, 1] - low, (hole - arm) * .12, neckline(v - (0, high, 0), .385 if closed else .43, .095, .475 if closed else .505), np.where((v[:, 0] > .03) & (not closed), np.abs(v[:, 2]) - .008 - .070 * ramp(v[:, 1], front - .06, .43), 1)], 0); v, t = shell(b, field, gap, count, 6, .9); v, t = eased(v, t, riding(b, v, usual(v), True)); weave.lining(b, v, t, colour, riding(b, v, usual(v), True)); v, t = hem(v, t, .009); rim = np.arange(len(v)) >= len(v) - 0
+    wear(b, 'vest', v, t, np.multiply(colour, (1 + .08 * noise(v, .16, 70))[:, None]), riding(b, v, usual(v), True))
     for i, p in enumerate(b.parts):
         if p[0] == 'shirt': b.parts[i] = (*p[:4], riding(b, p[1], p[4]), p[5])
     b.shirt_bones = riding(b, b.shirt[0], b.shirt_bones); b.bones = lambda v, t=None: riding(b, v, usual(v, t))
@@ -1146,9 +1154,9 @@ def tool_belt(b, colour=LEATHER, at=.112):
 
 def armour(b, colour=TAN, gap=.0125):
     """Short leather cuirass on broad straps, with shoulder caps and bracers."""
-    dark = np.multiply(colour, .7); tone_ = lambda v, k: np.multiply(colour, (k + .14 * noise(v, .03, 77) + .07 * speckle(v, 78))[:, None]); v, t, row, m = tube(b, .215, gap, (TOP_EDGE[0], np.add(TOP_EDGE[1], .022)), hull=.45, m=10); a = np.tile(np.arange(44), m + 2); col = tone_(v, 1.); col[(row <= 1) | (row >= m)] *= .60; col[(row == 5) | (a % 11 == 5)] *= .72; wear(b, 'cuirass', v, t, col, b.bones(v)); shoulder_straps(b, dark, .017, (.094, .106, .106, .092), .16)
+    dark = np.multiply(colour, .7); tone_ = lambda v, k: np.multiply(colour, (k + .14 * noise(v, .03, 77) + .07 * speckle(v, 78))[:, None]); v, t, row, m = tube(b, .215, gap, (TOP_EDGE[0], np.add(TOP_EDGE[1], .022)), hull=.45, m=10); a = np.tile(np.arange(44), m + 2); col = tone_(v, 1.); col[(row <= 1) | (row >= m)] *= .82; col[(row == 5) | (a % 11 == 5)] *= .80; wear(b, 'cuirass', v, t, col, b.bones(v)); shoulder_straps(b, dark, .017, (.094, .106, .106, .092), .16)
     for a, z, out_, n, step in ((-9, .50, .0270, 190, '3'),) if hasattr(b, 'layer') else ((.24, .60, .0170, 95, ''), (.08, .42, .0235, 95, ''), (-9, .24, .0300, 110, '')):          # shoulder plates of three overlapping leaves
-        v, t = shell(b, lambda v, arm, along: np.min([(arm - .42) * .12, (z - along) * .2, (along - a) * .2], 0), out_, n, 7, hide=False); i, w = b.near(v); at_ = (b.along[i] * w).sum(1); m = len(v); v, t = hem(v, t, .010); c = tone_(v, .72); rim = np.r_[ramp(at_, z - .055, z - .030), np.ones(len(v) - m)]; wear(b, 'shoulder plates', v, t, mix(c, np.multiply(LEATHER, .55), rim), np.where(v[:, 2] < 0, b.at['ShoulderL' + step], b.at['ShoulderR' + step]) if hasattr(b, 'layer') else b.bones(v))
+        v, t = shell(b, lambda v, arm, along: np.min([(arm - .42) * .12, (z - along) * .2, (along - a) * .2], 0), out_, n, 7, hide=False); i, w = b.near(v); at_ = (b.along[i] * w).sum(1); m = len(v); v, t = hem(v, t, .010); c = tone_(v, .72); rim = np.r_[ramp(at_, z - .055, z - .030), np.ones(len(v) - m)]; wear(b, 'shoulder plates', v, t, mix(c, np.multiply(LEATHER, .55), .3 * rim), np.where(v[:, 2] < 0, b.at['ShoulderL' + step], b.at['ShoulderR' + step]) if hasattr(b, 'layer') else b.bones(v))
     v, t = shell(b, lambda v, arm, along: np.min([(along - 1.36) * .2, (1.90 - along) * .2, (arm - .5)], 0), .0085, 200, 4, hide=False); i, w = b.near(v); at_ = (b.along[i] * w).sum(1); m = len(v); v, t = hem(v, t, .006); band_ = np.r_[np.max([np.exp(-((at_ - q) / .035) ** 2) for q in (1.46, 1.63, 1.80)], 0), np.ones(len(v) - m)]; wear(b, 'bracers', v, t, mix(tone_(v, .72), np.multiply(LEATHER, .5), band_), b.bones(v))
 
 
@@ -1164,21 +1172,27 @@ def bare_hands(b):
 
 def clothes_on(b):
     """Leaves out cloth that other pieces hide, hands the rest to the mesh and measures the dressed trunk for the arms."""
+    import weave; b.plain = {}
     levels = np.linspace(-.12, .46, 20); bare = b.rest, b.bt, b.arm; vs = np.concatenate([q[0] for q in b.worn]); near_ = b.near(vs); b.arm = np.r_[bare[2], (bare[2][near_[0]] * near_[1]).sum(1)]; n = len(bare[0]); ts = [bare[1]]
     for v, t in b.worn: ts.append(t + n); n += len(v)
     for i in range(len(b.parts) - 1, -1, -1):                   # inner layers keep clear of the outer ones
-        q = b.parts[i]; outer = [p[1:3] for p in b.parts[i + 1:] if p[5]]
+        q = b.parts[i]; outer = [p[1:3] for p in b.parts[i + 1:] if p[5] and (p[0] != 'edging' or q[0] == 'blouse')]          # the band of a neckline is sewn on: a shirt that sank below it left a slit; a blouse off the shoulders would look out above it
         if q[5] and outer:
             vested = q[0] == 'shirt' and any(p[0] == 'vest' for p in b.parts[i + 1:]); v, t = tucked(q[1], q[2], outer, *((.018, .022, 0, .065, .03) if vested else (.012,)))
             if vested: v = push(v, b.solid, .0025, .03)          # not into the chest
             b.parts[i] = (q[0], v, t if q[0] in ('shirt', 'trousers') else q[2], *q[3:])
     b.rest, b.bt = np.r_[bare[0], vs], np.concatenate(ts); mid, r = outline(b, levels, 36); b.rest, b.bt, b.arm = bare; b.girth['body'] = dict(levels=levels.round(4).tolist(), mid=mid.round(4).tolist(), r=r.round(4).tolist())
     vs, ts, n = [*b.out.v, b.rest], [*b.out.t, b.bt + b.out.n], b.out.n + len(b.rest)
-    for _, v, t, *_ in b.parts: vs.append(v); ts.append(t + n); n += len(v)
+    for q in b.parts:
+        if q[0] != 'lining': vs.append(q[1]); ts.append(q[2] + n); n += len(q[1])
     scene = tree(np.concatenate(vs), np.concatenate(ts))
     for name, v, t, c, j, cloth_ in b.parts:
         if cloth_ and name not in ('skirt', 'apron'): t = t[grow(t, visible(v, t, scene, 30), len(v), 1)]
-        if len(t): v, t, i = pick(v, t); b.out.add(name, v, t, c[i], j[i])
+        if not len(t): continue
+        v, t, i = pick(v, t); c, j = c[i], j[i]
+        if name == 'shirt' and not any(p[0] in OVER_SHIRT for p in b.parts): j = weave.even(b, v, t, j)
+        if cloth_ or name == 'plaid shirt': b.plain[len(b.out.v)] = v, t, c, j; v, t, c, j = weave.pattern(b, name, v, t, c, j)
+        b.out.add(name, v, t, c, j)
 
 
 # ---------------------------------------------------------------- workshop and field pieces: denim, plaid, cargo, belts, laced boots
@@ -1190,34 +1204,6 @@ def merged(parts):
     for v, t in parts:
         if len(t): vs.append(v); ts.append(t + n); n += len(v)
     return np.concatenate(vs), np.concatenate(ts)
-
-
-def woven(b, v, t, colours, period=.095):
-    """Plaid: broad bands in both directions, darkest where they cross. The cloth is cut along them and every piece has one colour, so nothing can part from it when it bends."""
-    base, light, dark = (np.array(c) for c in colours); i, w = b.near(v); arm = (b.arm[i] * w).sum(1); sleeve = arm[t].mean(1) > .55; o = .02; sets = []
-    for sg in (1, -1): p, f = trim(*pick(v, t[~sleeve])[:2], sg * (pick(v, t[~sleeve])[0][:, 0] - o)); sets.append((p, f, lambda q, sg=sg: np.stack([q[:, 1], np.arctan2(sg * q[:, 2], sg * (q[:, 0] - o)) * 14 * .060 / (2 * math.pi)], 1), sg > 0))
-    for s, sg in SIDE.items():
-        on = sleeve & (v[t][..., 2].mean(1) * sg > 0)
-        if not on.any(): continue
-        arm_, f, _ = pick(v, t[on]); c = b.fit[s]['shoulder']; ax = unit(b.fit[s]['elbow'] - c); x = unit(np.cross(ax, (0, 1., 0))); y = np.cross(ax, x)
-        for e in (1, -1): p, g = trim(arm_, f, e * ((arm_ - c) @ x)); sets.append((p, g, lambda q, e=e, c=c, ax=ax, x=x, y=y: np.stack([(q - c) @ ax, np.arctan2(e * ((q - c) @ y), e * ((q - c) @ x)) * 6 * .060 / (2 * math.pi)], 1), False))
-    vs, ts, cs, m = [], [], [], 0
-    for p, f, lines, front in sets:
-        if not len(f): continue
-        parts = [(p, f)]
-        for k in (0, 1):
-            for lo in (.05, .55):
-                c = lines(p)[:, k] / period
-                for n in range(math.floor(c.min()), math.ceil(c.max()) + 1):
-                    cut_ = []
-                    for q, g in parts:
-                        d = lines(q)[:, k] / period - n - lo; d = np.where(np.abs(d) < .13, 0, d); cut_ += [(q, g)] if d.min() >= 0 or d.max() <= 0 else [r for r in (trim(q, g, d), trim(q, g, -d)) if len(r[1])]
-                    parts = cut_
-        for q, g in parts:                                       # what the middle of a piece says holds for all of it
-            size = np.linalg.norm(np.cross(q[g[:, 1]] - q[g[:, 0]], q[g[:, 2]] - q[g[:, 0]]), axis=1)
-            if size.sum() < 2e-6: continue
-            u = ((lines(q[g].reshape(-1, 3)).reshape(-1, 3, 2).mean(1) * size[:, None]).sum(0) / size.sum() / period) % 1; n = sum(.05 < x < .55 for x in u); col = (base * .75 + light * .25, base, dark * .55 + base * .45)[n]; vs.append(q); ts.append(g + m); cs.append(np.tile(col, (len(q), 1))); m += len(q)
-    return np.concatenate(vs), np.concatenate(ts), np.concatenate(cs)
 
 
 def near_vertex(v, p):
@@ -1236,9 +1222,9 @@ def edging(b, v, t, colour, above=.36, wide=.016):
 def short_shirt(b, name, colours, front, low, sleeve, count, tie_up, wide=.088, gap=.0080):
     """Shirt open at the neck with short rolled sleeves; tie_up knots it under the bust."""
     dip = lambda v: .022 * np.exp(-(v[:, 2] / .05) ** 2) * (v[:, 0] > 0) if tie_up else 0; field = lambda v, arm, along: np.min([v[:, 1] - low + dip(v) + 9 * (arm > .3), neckline(v, front, wide), (sleeve - along) * .2], 0); v, t = shell(b, field, gap, count, 3, .9); edge = v, t
-    if np.ndim(colours) == 2: rim, rf = hem(v, t, gap); rf = rf[len(t):]; q, g, _ = pick(rim, rf); wear(b, name, q, g, np.multiply(colours[0], .8), b.bones(q)); v, t, c = woven(b, v, t, colours); main = np.mean(colours[:2], 0)
-    else: v, t = hem(v, t, gap); main = colours; c = cloth(v, main, 81, 0 * v[:, 0])
-    wear(b, name, v, t, c * (1 + .06 * noise(v, .05, 82))[:, None], b.bones(v), np.ndim(colours) == 1); edging(b, *edge, np.multiply(main, .8) if np.ndim(colours) == 1 else np.multiply(colours[0], .9))
+    if np.ndim(colours) == 2: b.plaid = colours; main = np.mean(colours[:2], 0)
+    else: main = colours
+    v, t = hem(v, t, gap); wear(b, name, v, t, cloth(v, main, 81, 0 * v[:, 0]), b.bones(v), np.ndim(colours) == 1); edging(b, *edge, np.multiply(main, .8) if np.ndim(colours) == 1 else np.multiply(colours[0], .9))
     for s, sg in SIDE.items():
         o, e = b.fit[s]['shoulder'], b.fit[s]['elbow']; ax = unit(e - o); c_ = o + (e - o) * sleeve; q = v[(v[:, 2] * sg > .15) & (np.abs((v - c_) @ ax) < .020)]; ring = loop(q, c_, ax, 14, np.array((1., 0, 0))); p, f = band(ring, ax, ((.006, -.006), (.007, .004), (-.008, .0075), (-.026, .0065), (-.030, -.002)), .001, 83 + sg); p, f = outward(p, f, core(p, ring, ax), True); wear(b, 'cuffs', p, f, cloth(p, np.multiply(main, .9), 12, 0 * p[:, 0]), b.bones(p))
     if not tie_up: return
@@ -1824,7 +1810,7 @@ FALLEN = dict(Hips=(0, 0, 0), Middle=(0, .15, 0), Torso=(0, .30, 0), Head=(0, .6
 
 def corpse(path, b, own):
     """The dressed body without its things, hanging in the rest pose of the game's skeleton, with a third of the detail. A triangle over two bones is written once for each of them: the importer cannot light it otherwise."""
-    import gen, glb, things
+    import gen, glb, things, weave
     old = {k + s: (np.eye(3)[None], np.array([np.multiply(p, (1, 1, SIDE.get(s, 1)))], float)) for k, p in FALLEN.items() for s in (SIDE if p[2] else ('',))}; hands = {s: seat(b.fit[s], s, 0., PALM, s in b.who['holds']) for s in SIDE}; R, _, _ = refit(old, {**b.fit, **b.girth}, hands); R['Lids'] = R['Head']
     at, plain = {}, {}; names = glb.read(gen.J + 'harry.glb')['bones']
     for name, parent, pivot, mixed in joints(b.fit):
@@ -1832,9 +1818,11 @@ def corpse(path, b, own):
         M, o = at.get(parent, (np.eye(3), np.zeros(3))); p = M @ np.array(pivot, float) + o; M = M @ (part_turn(T(R[mixed[0]]) @ R[mixed[1]], mixed[2])[0] if mixed else (T(R[parent]) @ R[name])[0] if parent else R[name][0]); at[name] = M, p - M @ np.array(pivot, float)
         k = (mixed[1] if mixed[2] > .4 else mixed[0]) if mixed else name; side = k[-1] if k[-1] in 'LR' and k != 'Lids' else ''; k = k[:-1] if side else k; k = {'Lids': 'Head', 'Clavicle': 'Torso', 'Shoulder': 'UpperArm', 'Twist1': 'LowerArm', 'Twist2': 'LowerArm'}.get(k, k); plain[name] = k if k == 'Torso' else k + side
     turns, moves, to = (np.array([f(n) for n in b.order[:-4]]) for f in (lambda n: at[n][0], lambda n: at[n][1], lambda n: names.index(plain[n]))); m = gen.Mesh(names)
-    for name, v, t, c, j in list(zip(b.out.names, b.out.v, b.out.t, b.out.c, b.out.j))[:own]:
-        if name in ('lids', 'lashes', 'buttons', 'laces', 'boot laces'): continue
-        t = np.asarray(t) - sum(map(len, b.out.v[:next(i for i, q in enumerate(b.out.v) if q is v)])); q, f = bent(v, t, count=max(40, int(len(v) * .33))) if len(v) > 60 else (v, t); i = near_vertex(v, q); J = j[i]; p = np.einsum('nij,nj->ni', turns[J], q) + moves[J]; J = to[J]
+    for part, (name, v, t, c, j) in enumerate(list(zip(b.out.names, b.out.v, b.out.t, b.out.c, b.out.j))[:own]):
+        if name in ('lids', 'lashes', 'buttons', 'laces', 'boot laces', 'lining'): continue
+        t = np.asarray(t) - sum(map(len, b.out.v[:part])); v, t, c, j = b.plain.get(part, (v, t, c, j)); q, f = bent(v, t, count=max(40, int(len(v) * .33))) if len(v) > 60 else (v, t); i = near_vertex(v, q)
+        if part in b.plain: q, f, c, j = weave.pattern(b, name, q, f, c[i], j[i], False); i = np.arange(len(q))
+        J = j[i]; p = np.einsum('nij,nj->ni', turns[J], q) + moves[J]; J = to[J]
         for k in np.unique(J):
             on = (J[f] == k).any(1) | (names[k] == 'Hips') & (name in ('shorts', 'trousers')) & (p[f][:, :, 1] > -.20).all(1)          # the seat stays closed when the legs part
             z, g, w = pick(p, f[on]); m.raw(z, np.clip(c[i][w] * GRADE, 0, 1), np.full(len(z), k), g)
@@ -1865,7 +1853,7 @@ if __name__ == '__main__' and 'bpy' in sys.modules:
     elif job == 'model':                                         # OUT.glb ...: all in one start of Blender
         who = people()
         for out in names:
-            bpy.ops.wm.read_factory_settings(use_empty=True); b, own = worker(assets, who[os.path.basename(out)[:-4]]); w = b.out; skin(out, *(np.concatenate(q) for q in (w.v, w.c, w.j, w.t)), b.order)
+            bpy.ops.wm.read_factory_settings(use_empty=True); b, own = worker(assets, who[os.path.basename(out)[:-4]]); w = b.out; joined(w); skin(out, *(np.concatenate(q) for q in (w.v, w.c, w.j, w.t)), b.order)
             far = []                                         # how thick the dressed forearms are
             for s in SIDE: e, w_ = (np.array(b.fit[s][k]) for k in ('elbow', 'wrist')); v = np.concatenate(w.v[:own]); on = np.isin(np.concatenate(w.j[:own]), [b.at[k + s] for k in ('LowerArm', 'Twist1', 'Twist2')]); far.append(np.percentile(np.linalg.norm(np.cross(v[on] - e, unit(w_ - e)), axis=1), 90))
             b.girth['body']['arm'] = round(float(np.clip(max(far), .032, .060)), 4)
