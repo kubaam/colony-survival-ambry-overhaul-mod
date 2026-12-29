@@ -100,6 +100,7 @@ save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed
     'dllpath': 'AmbryColonists.dll', 'jsonFiles': [{'fileType': 'addOrReplaceNPCTypes', 'relativePath': 'npctypes.json'}, {'fileType': 'addOrOverrideTextureMappingEntries', 'relativePath': 'texturemapping.json'}, {'fileType': 'addOrReplaceAudio', 'relativePath': 'audio/audioFiles.json'}] + era_files + files}])
 shutil.copy(here / 'mod/AmbryColonists.dll', out); shutil.copytree(here / 'mod/src', out / 'src')
 (out / 'README.txt').write_text('''Ambry Colonists 1.17.0 (Colony Survival 0.18)
+Novinka 1.17: hladky teren, skutecne stromy, fotkove povrchy, voda s odrazy, nove modely mesta, moderni ucesy.
 Novinka 1.16: konopi: 5 odrud s % THC/CBD na vlastnich polich, growbox bez farmare, live rosin, jointy, CBD olej, space cake.
 Novinka 1.15: remesla (Pekar, Sladek, Bylinkar, Hodinar), 6 trvalych technik, balista, Teslova civka, kourovy kos, hospoda, vyveska.
 Novinka 1.14: po Svetove vystave nekonecne legendy, kazda chce vic.
@@ -115,13 +116,17 @@ Tamtez Deni v kolonii: zakazky, karavany, divy, odhad nocniho utoku, vyzvy a vyp
 
 INSTALACE
 1. Zavři hru i server. Starou složku gamedata/mods/AmbryColonists smaž.
-2. Složku AmbryColonists dej do "Colony Survival/gamedata/mods/". Hotovo, nic se nespouští.
-Hezčí obraz (tráva, světlo, Mléčná dráha, zvuky nářadí, detailní konopí) si mód zapne sám při startu serveru.
-Když server spustíš dřív než hru, funguje hned; když svět hostuješ přímo ze hry, projeví se od jejího dalšího spuštění.
+2. Složku AmbryColonists dej do "Colony Survival/gamedata/mods/". Nic dalšího se nespouští.
+3. Spusť hru a načti svět. Mód si přitom sám zapne nový vzhled.
+4. Poprvé hru ještě jednou vypni a zapni. Od té chvíle je nový terén, stromy, voda i město vidět hned od začátku.
 
 MULTIPLAYER
-Mod musí mít server. Kdo se jen připojuje, dostane postavy, bloky, novou éru i zvuky ze serveru sám.
-Hezčí obraz a detailní konopí má ten, kdo má mód ve složce mods a aspoň jednou na svém počítači spustil svět s módem.
+Hostitel musí mít mód vždy. Kdo se jen připojuje, dostane postavy, bloky, konopí i zvuky ze serveru sám (poprvé asi 290 MB),
+ale terén, stromy, vodu a většinu města vidí ve starém vzhledu.
+Kdo chce plný vzhled i při připojení, nainstaluje si mód stejně a jednou u sebe spustí jakýkoli svět s módem, viz kroky 3 a 4.
+
+ENGLISH: close the game, put the AmbryColonists folder into "Colony Survival/gamedata/mods/", load a world, then restart the game once.
+Full guide: https://github.com/kubaam/colony-survival-ambry-overhaul-mod/blob/main/docs/INSTALL.md
 
 PRŮMYSLOVÁ ÉRA
 Funguje ve stávajícím světě. Začíná za Soustruhem výzkumem "1. Pára" a pokračuje podle čísel. Nové věci mají vlastní záložku

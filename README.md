@@ -54,10 +54,12 @@ Vanilla colonists are boxes that slide around. With Ambry Colonists the colony c
 
 The better picture (sky, light, grass, tool sounds, detailed hemp) switches itself on when a world with the mod starts on your PC; if you host from inside the game, it shows from the next start of the game.
 
+**Step-by-step guide in Czech and English, also for friends who join: [docs/INSTALL.md](docs/INSTALL.md).**
+
 That's it. Start the game and load your world: **existing worlds work**, nothing needs a new map.
 
 > [!TIP]
-> **Playing with friends?** Only the host needs steps 1–2. Joining players get the colonists, blocks, era and sounds from the server automatically. See [Multiplayer](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Multiplayer).
+> **Playing with friends?** Only the host needs steps 1–2. Joining players get the colonists, blocks, era and sounds from the server automatically. The new ground, trees, water and most town models need the mod folder on their PC too. See [Multiplayer](https://github.com/kubaam/colony-survival-ambry-overhaul-mod/wiki/Multiplayer).
 
 > [!WARNING]
 > **Back up your world before you remove the mod.** Industrial-era blocks stop working without it. To uninstall, run `VYPNOUT-LEPSI-OBRAZ.cmd` and then delete the folder.
@@ -103,7 +105,7 @@ Everything visible in the mod (models, animations, textures, sounds) is generate
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **1.15.0**, four new professions, new defences and permanent techniques.
+See [CHANGELOG.md](CHANGELOG.md). Latest: **1.17.0**, smooth ground, real trees and water, photo-scanned surfaces, a detailed town, five hemp strains and realistic people for all jobs.
 
 ## ⚖️ License and credits
 
