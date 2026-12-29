@@ -45,6 +45,7 @@ namespace AmbryVisuals
         private string waterReported, surfacesReported;
         private readonly SmoothPeople people = new SmoothPeople();
         private readonly Footing footing = new Footing();
+        private readonly Stride stride = new Stride();
         private readonly Marker marker = new Marker();
         private PlayerBody body;
         private static readonly FieldInfo OwnLight = typeof(PlayerBody).GetField("lightInstance", BindingFlags.NonPublic | BindingFlags.Instance), OwnColour = typeof(PlayerBody).GetField("lastLightColor", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -175,17 +176,20 @@ namespace AmbryVisuals
             }
             if (standingBroken || SmoothGround.Broken)
             {
+                stride.Stop();
                 return;
             }
             try
             {
                 footing.Update();
                 marker.Update();
+                stride.Update();
             }
             catch (Exception exception)
             {
                 standingBroken = true;
-                Report("people and block frame stay on the cubes: " + exception);
+                stride.Stop();
+                Report("people, players and block frame stay on the cubes: " + exception);
             }
         }
 

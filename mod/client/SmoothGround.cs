@@ -25,12 +25,14 @@ namespace AmbryVisuals
         private const byte Air = 0, Plant = 1, Hung = 2, Tree = 3, Natural = 4, Water = 5, Built = 6, Unknown = 7;
 
         /// <summary>Blocks a corner looks at to each side and how far up and down a column is followed.</summary>
-        private const int Reach = 4, Climb = 6, Near = 2;
+        private const int Reach = 4, Climb = 5, Near = 2;
+        /// <summary>A step this high is a wall: hills climb by one or two blocks, only people cut more. The ground ends there, upright and sharp.</summary>
+        private const int Wall = 3;
         private const float Sigma = 1.8f, NormalSigma = 2.6f;                               // light needs a calmer surface than the shape
-        private const float MaxSide = .45f, MaxUp = 1.6f;
+        private const float MaxSide = .45f, MaxUp = 2f;
 
         /// <summary>Lifts are kept in one byte.</summary>
-        private const float LiftStep = 1 / 64f;
+        private const float LiftStep = 1 / 32f;
 
         /// <summary>How far the ground may rise or fall at the feet of an object on a slope.</summary>
         private const float FeetUp = .35f, FeetDown = -.1f;
@@ -38,11 +40,14 @@ namespace AmbryVisuals
         /// <summary>Upright part of the normal where rock begins to show through grass, and where it is strongest.</summary>
         private const float RockFrom = .72f, RockFull = .54f, RockMost = .8f;
 
+        /// <summary>How far grass rolls over the edge of a wall, and how thick the turf that hangs over it stays.</summary>
+        private const float Roll = .14f, Turf = .4f;
+
         /// <summary>Added to the number of the second surface: the shader paints it as rock between grass. Numbers of surfaces stay below it.</summary>
         private const int RockMark = 1024;
 
         /// <summary>Block grid of one worker: the piece of 32 and 8 blocks around it.</summary>
-        private const int Pad = 8, S = 48, Edge = Reach + Near, W = 32 + 2 * Edge, Rows = 35;
+        private const int Pad = 8, S = 48, Edge = Reach + Near, W = 32 + 2 * Edge, Rows = 38;
         private const sbyte NoTop = sbyte.MinValue, Unread = sbyte.MaxValue;
 
         /// <summary>After a failure the game's own shape, shader and picture stay on.</summary>
@@ -95,9 +100,6 @@ namespace AmbryVisuals
             public readonly float3[] Moved = new float3[33 * 33 * 33];
             public readonly float3[] Normal = new float3[33 * 33 * 33];
             public readonly bool[] Exact = new bool[33 * 33 * 33];
-
-            /// <summary>Upper edge of something dug.</summary>
-            public readonly bool[] Rim = new bool[33 * 33 * 33];
 
             /// <summary>Lush and dry spots of the meadows, 0 to 3, so that far hills are not one flat green.</summary>
             public readonly byte[] Spot = new byte[33 * 33 * 33];
@@ -192,11 +194,97 @@ namespace AmbryVisuals
                 if (found < 0) continue;
                 uint l = piece.Lifts[found];
                 float fx = math.saturate(feet.x - at.x - b.x + .5f), fz = math.saturate(feet.z - at.z - b.z + .5f);
-                float lift = math.lerp(math.lerp((sbyte)l, (sbyte)(l >> 8), fx), math.lerp((sbyte)(l >> 16), (sbyte)(l >> 24), fx), fz) * LiftStep;
+                float lift = Within(l, fx, fz);
                 float ground = at.y + b.y + 1 + lift - feet.y;
-                return math.abs(ground) < 1.9f ? ground : 0;
+                return math.abs(ground) < MaxUp + 1 ? ground : 0;
             }
             return 0;
+        }
+
+        public static bool Solid(ushort type)
+        {
+            byte[] k = kinds;
+            return k != null && type < k.Length && k[type] >= Tree && k[type] != Water;
+        }
+
+        /// <summary>
+        /// The natural ground under a player: the top of the cubes that carry the body and the height that is drawn under its middle.
+        /// False on anything built, in water and in the air. Main thread only.
+        /// </summary>
+        public static bool Under(World world, Vector3 at, float feet, float radius, out float cube, out float drawn)
+        {
+            cube = drawn = 0;
+            if (Broken || kinds == null) return false;
+            int x = (int)math.round(at.x), z = (int)math.round(at.z), from = (int)math.floor(feet - .4f), best = int.MinValue;
+            if (feet - from > .6f)                                                           // the round foot of the body glides over the edge of the next step
+            {
+                from++;
+                radius += .1f;
+            }
+            byte kind = Air;
+            for (int k = 0; k < 4; k++)
+            {
+                byte under;
+                int y = Floor(world, (int)math.round(at.x + ((k & 1) * 2 - 1) * radius), from, (int)math.round(at.z + ((k >> 1) * 2 - 1) * radius), out under);
+                if (y > best) { best = y; kind = under; }
+            }
+            if (kind != Natural) return false;
+            int top = Floor(world, x, best, z, out kind);
+            ushort above;
+            if (kind != Natural || !world.TryGetTypeAt(new V(x, top + 1, z), out above) || above >= kinds.Length || kinds[above] >= Tree) return false;
+            cube = best + .5f;
+            drawn = top + .5f;
+            int3 block = new int3(x, top, z), piece = block & -32;
+            block -= piece;
+            if (!Tops.TryGetValue(piece, out (ushort[] Cells, uint[] Lifts) moved)) return false;
+            int found = Array.BinarySearch(moved.Cells, (ushort)((block.x << 5 | block.y) << 5 | block.z));
+            if (found >= 0) drawn += Within(moved.Lifts[found], at.x - x + .5f, at.z - z + .5f);
+            return true;
+        }
+
+        /// <summary>The highest block at or up to three below a height, whatever it is.</summary>
+        private static int Floor(World world, int x, int from, int z, out byte kind)
+        {
+            kind = Air;
+            for (int y = from; y > from - 4; y--)
+            {
+                ushort type;
+                if (!world.TryGetTypeAt(new V(x, y, z), out type) || type >= kinds.Length) return int.MinValue;
+                kind = kinds[type];
+                if (kind >= Tree) return y;
+            }
+            return int.MinValue;
+        }
+
+        /// <summary>Whether a step of natural ground, and nothing built of the same height, is within reach of a player. Main thread only.</summary>
+        public static bool Steps(World world, Vector3 at, float feet, float reach)
+        {
+            bool step = false;
+            int y = (int)math.floor(feet + .6f);
+            for (int x = (int)math.round(at.x - reach); x <= (int)math.round(at.x + reach); x++)
+            {
+                for (int z = (int)math.round(at.z - reach); z <= (int)math.round(at.z + reach); z++)
+                {
+                    ushort type, above;
+                    if (!world.TryGetTypeAt(new V(x, y, z), out type) || !world.TryGetTypeAt(new V(x, y + 1, z), out above) || type >= kinds.Length || above >= kinds.Length) return false;
+                    if (type == 0 || Solid(above)) continue;
+                    if (kinds[type] == Natural) step = true;
+                    else if (Solid(type) || kinds[type] < Tree && ItemTypes.GetType(type).CollidersAnyPhysics) return false;
+                }
+            }
+            return step;
+        }
+
+        private static float Within(uint l, float x, float z)
+        {
+            return Within((sbyte)l, (sbyte)(l >> 8), (sbyte)(l >> 16), (sbyte)(l >> 24), x, z) * LiftStep;
+        }
+
+        /// <summary>Height on the top of a block from its four corners. The square is drawn as two triangles, so it is no smooth blend.</summary>
+        public static float Within(float l00, float l10, float l01, float l11, float x, float z)
+        {
+            if ((l11 - l00) * (l11 - l00) > (l10 - l01) * (l10 - l01) + .001f) return x + z < 1 ? l00 + (l10 - l00) * x + (l01 - l00) * z : l11 + (l01 - l11) * (1 - x) + (l10 - l11) * (1 - z);
+            return x > z ? l00 + (l10 - l00) * x + (l11 - l10) * z : l00 + (l11 - l01) * x + (l01 - l00) * z;
         }
 
         /// <summary>How far the highest corner of the top of a block was raised.</summary>
@@ -397,6 +485,8 @@ namespace AmbryVisuals
                         s.Light[c] = (ushort)(Math.Max(s.Light[c] >> 8, a[i].Misc >> 8 & 255) << 8 | Math.Max(s.Light[c] & 255, a[i].Misc & 255));
                     }
                 }
+                int* kind = stackalloc int[16];                                              // surfaces at the four corners of a face and how much of each
+                float* part = stackalloc float[16];
                 for (int q = 0; q < count; q += 4)
                 {
                     MeshBuffersNativeStruct<UnsafeTempJobAllocator>.Vertex* a = v + q;
@@ -422,47 +512,55 @@ namespace AmbryVisuals
                     {
                         continue;                                                            // its corners touch a built block and stay where they are
                     }
-                    int exact = 0, rims = 0;
+                    int exact = 0;
                     int* slots = stackalloc int[4];
                     for (int i = 0; i < 4; i++)
                     {
                         int c = slots[i] = Prepare(s, job, a[i].Position);
                         exact += s.Exact[c] ? 1 : 0;
-                        rims += s.Rim[c] ? 1 : 0;
                         a[i].Position += s.Moved[c];
                         bounds.Encapsulate(a[i].Position);
                     }
                     if (side == 2) Remember(s, cell);
-                    bool sharp = exact > 2 || side != 2 && rims > 0 && rims + exact == 4;
-                    if (sharp && !(PhotoSurfaces.Works && packed && side == 2 && Open(s, cell)))
-                    {
-                        continue;                                                            // a dug hole or a wall: sharp, as the game draws it
-                    }
-                    float3 n = math.normalizesafe(math.cross(a[2].Position - a[0].Position, a[3].Position - a[1].Position), s.Normal[slots[0]]);
+                    float3 n = math.cross(a[2].Position - a[0].Position, a[3].Position - a[1].Position);
+                    if (math.lengthsq(n) < 1e-6f) continue;                                  // a step that has become part of the slope
+                    n = math.normalize(n);
                     if (math.dot(n, side == 2 ? new float3(0, 1, 0) : side == 3 ? new float3(0, -1, 0) : side == 0 ? new float3(1, 0, 0) : side == 1 ? new float3(-1, 0, 0) : side == 4 ? new float3(0, 0, 1) : new float3(0, 0, -1)) < 0) n = -n;
-                    int cover = side == 2 || side == 3 ? -1 : Cover(s, cell);                // a side is now part of the slope and looks like its surface
-                    if (cover >= 0 && math.abs(n.y) > .25f && cover < job.FaceCount)
+                    bool upright = side != 2 && side != 3 && math.abs(n.y) < .25f, sharp = exact > 2 || upright;
+                    int light = Math.Max(Math.Max((int)(a[0].Misc >> 8 & 255), (int)(a[1].Misc >> 8 & 255)), Math.Max((int)(a[2].Misc >> 8 & 255), (int)(a[3].Misc >> 8 & 255)));
+                    bool wall = upright && packed && PhotoSurfaces.Works && Outdoors(light) > 0;
+                    if (sharp && !wall && !(PhotoSurfaces.Works && packed && side == 2 && Open(s, cell)))
+                    {
+                        continue;                                                            // a tunnel or a cellar: as the game draws it
+                    }
+                    int cover = side == 2 || side == 3 || upright ? -1 : Cover(s, cell);     // a side is now part of the slope and looks like its surface
+                    if (cover >= 0 && cover < job.FaceCount)
                     {
                         uint top = job.Faces[cover].Data[2];
                         for (int i = 0; i < 4; i++) a[i].Misc = top << 16 | a[i].Misc & 0xffff;
                     }
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (wall) Layers(s, job, cell, side, slots[i], kind + i * 4, part + i * 4);
+                        else for (int k = 0; k < 4; k++) { kind[i * 4 + k] = s.Surface[slots[i] * 4 + k]; part[i * 4 + k] = Weighed(s, slots[i], k); }
+                    }
                     int own = (int)(a[0].Misc >> 16), other = own, group = Rock(cover >= 0 ? cover : s.Type[cell], job) ? (int)job.Faces[stone].Data[2] : own;
                     float* rock = stackalloc float[4];
                     float rocky = 0;
-                    for (int i = 0; i < 4 && cover >= 0 | side == 2 && grass[cover >= 0 ? cover : s.Type[cell]]; i++)
+                    for (int i = 0; i < 4 && !wall && cover >= 0 | side == 2 && grass[cover >= 0 ? cover : s.Type[cell]]; i++)
                     {
-                        rock[i] = s.Exact[slots[i]] ? 0 : math.lerp(0, RockMost, Rocky(s.Normal[slots[i]].y)) * math.smoothstep(.98f, 1, Pure(s, slots[i]));
+                        rock[i] = s.Exact[slots[i]] ? 0 : math.lerp(0, RockMost, Rocky(s.Normal[slots[i]].y)) * math.smoothstep(.98f, 1, Pure(part + i * 4));
                         rocky = math.max(rocky, rock[i]);
                     }
                     float most = 0, seen = 0;
                     for (int i = 0; i < 4; i++)
                     {
-                        seen += Share(s, slots[i], group);
-                        for (int k = 0; k < 4 && Pure(s, slots[i]) < .93f; k++)
+                        seen += Share(kind + i * 4, part + i * 4, group);
+                        for (int k = 0; k < 4 && Pure(part + i * 4) < .93f; k++)
                         {
-                            int m = s.Surface[slots[i] * 4 + k];
+                            int m = kind[i * 4 + k];
                             float all = 0;
-                            for (int j = 0; j < 4 && m >= 0 && m != group; j++) all += Share(s, slots[j], m);
+                            for (int j = 0; j < 4 && m >= 0 && m != group; j++) all += Share(kind + j * 4, part + j * 4, m);
                             if (all > most || all == most && all > 0 && m < other) { most = all; other = m; }
                         }
                     }
@@ -470,10 +568,10 @@ namespace AmbryVisuals
                     float more = 0;
                     for (int i = 0; i < 16 && other != own && PhotoSurfaces.Works; i++)
                     {
-                        int m = s.Surface[slots[i >> 2] * 4 + (i & 3)];
+                        int m = kind[i];
                         if (m < 0 || m >= third.Length || third[m] == 0 || m == group || m == other) continue;
                         float all = 0;
-                        for (int j = 0; j < 4; j++) all += Share(s, slots[j], m);
+                        for (int j = 0; j < 4; j++) all += Share(kind + j * 4, part + j * 4, m);
                         if (lawn[third[m]] && (lawn[third[own]] || lawn[third[other]])) all *= .2f;      // a fourth kind: another green is missed least
                         if (all > more || all == more && all > 0 && m < last) { more = all; last = m; }
                     }
@@ -483,19 +581,20 @@ namespace AmbryVisuals
                     for (int i = 0; i < 4; i++)
                     {
                         int c = slots[i], sun = (int)(a[i].Misc >> 8 & 255), room = (int)(a[i].Misc & 255);
-                        if (sharp) { }                                                       // keeps the light of the game, only its border is blended
+                        if (wall) room = (int)math.lerp(room, 255, Outdoors(light) * .8f);   // an open wall, not the inside of a block
+                        else if (sharp) { }                                                  // keeps the light of the game, only its border is blended
                         else if (s.Light[c] != 0) { sun = s.Light[c] >> 8; room = s.Light[c] & 255; }
                         else if (!s.Exact[c]) room = (int)math.lerp(room, 255, Outdoors(sun));    // no top of this piece meets here: a cliff, or the seam to the next piece
-                        a[i].Misc = a[i].Misc & 0xffff0000 | (sharp ? (uint)(sun << 8 | room) : (uint)Open(sun, sun) << 8 | Open(room, sun));
+                        a[i].Misc = a[i].Misc & 0xffff0000 | (sharp && !wall ? (uint)(sun << 8 | room) : (uint)Open(sun, sun) << 8 | Open(room, sun));
                         if (packed)
                         {
-                            float mine = Share(s, c, group), theirs = Share(s, c, other), extra = last == own ? 0 : Share(s, c, last), sum = mine + theirs + extra;
-                            int part = sum > 0 ? (int)math.round(extra / sum * 7) : 0, bits = part == 0 && last == own ? 0 : third[last] | part << 4;
+                            float mine = Share(kind + i * 4, part + i * 4, group), theirs = Share(kind + i * 4, part + i * 4, other), extra = last == own ? 0 : Share(kind + i * 4, part + i * 4, last), sum = mine + theirs + extra;
+                            int thirds = sum > 0 ? (int)math.round(extra / sum * 7) : 0, bits = thirds == 0 && last == own ? 0 : third[last] | thirds << 4;
                             a[i].Misc = a[i].Misc & 0x07fffefe | (uint)(bits & 31) << 27 | (uint)(bits >> 5 & 1) << 8 | (uint)(bits >> 6);
-                            a[i].Position = Pack(a[i].Position, other, bare ? rock[i] : other == own || seen == 0 || theirs == 0 ? 0 : theirs / sum, s.Exact[c] ? n : s.Normal[c], s.Spot[c]);
+                            a[i].Position = Pack(a[i].Position, other, bare ? rock[i] : other == own || seen == 0 || theirs == 0 ? 0 : theirs / sum, s.Exact[c] || upright ? n : s.Normal[c], s.Spot[c]);
                         }
                     }
-                    if (math.lengthsq(a[0].Position - a[2].Position) > math.lengthsq(a[1].Position - a[3].Position) + .01f)
+                    if (math.lengthsq(a[0].Position - a[2].Position) > math.lengthsq(a[1].Position - a[3].Position) + .001f)
                     {
                         uint o = (uint)q;                                                    // fold the square along its shorter diagonal
                         uint* t = index + q / 4 * 6;
@@ -568,7 +667,7 @@ namespace AmbryVisuals
             if (!s.Have[c])
             {
                 s.Have[c] = true;
-                s.Moved[c] = math.round(Corner(s, x, y, z, out s.Normal[c], out s.Exact[c], out s.Rim[c]) * 256) / 256;
+                s.Moved[c] = math.round(Corner(s, x, y, z, out s.Normal[c], out s.Exact[c]) * 256) / 256;
                 for (int k = 0; k < 4; k++) { s.Surface[c * 4 + k] = -1; s.Share[c * 4 + k] = 0; }
                 float2 world = (job.Result->Position + new int3(x, y, z)).xz;
                 float lush = Mathf.PerlinNoise(world.x * .021f + 300, world.y * .021f + 300) * .65f + Mathf.PerlinNoise(world.x * .09f + 500, world.y * .09f + 500) * .35f;
@@ -610,16 +709,37 @@ namespace AmbryVisuals
             return s.Kind[cell] == Natural && s.Kind[cell + S] < Natural ? cell : -1;
         }
 
-        /// <summary>Part of the strongest surface around a corner.</summary>
-        private static float Pure(Scratch s, int c)
+        /// <summary>Part of the strongest of four surfaces.</summary>
+        private static float Pure(float* part)
         {
-            float all = 0, most = 0;
-            for (int k = c * 4; k < c * 4 + 4; k++)
+            float all = part[0] + part[1] + part[2] + part[3];
+            return all > 0 ? math.max(math.max(part[0], part[1]), math.max(part[2], part[3])) / all : 1;
+        }
+
+        /// <summary>
+        /// The kinds of ground that show in an upright wall around one of its corners, so that layers of earth and rock run
+        /// into each other instead of ending in stairs. The air above the edge counts as the block below: grass covers the edge.
+        /// </summary>
+        private static void Layers(Scratch s, Job job, int cell, int side, int slot, int* kind, float* part)
+        {
+            for (int k = 0; k < 4; k++) { kind[k] = -1; part[k] = 0; }
+            int x = cell / (S * S) - Pad, y = slot / 33 % 33, z = cell % S - Pad, along = side < 2 ? 1 : S * S, front = side == 0 ? S * S : side == 1 ? -S * S : side == 4 ? 1 : -1;
+            int from = side < 2 ? Cell(x, 0, slot % 33) : Cell(slot / (33 * 33), 0, z);
+            for (int up = -2; up < 2; up++)
             {
-                all += s.Share[k];
-                most = math.max(most, s.Share[k]);
+                for (int k = -2; k < 2; k++)
+                {
+                    int c = from + (y + up) * S + k * along;
+                    for (int down = 0; down < 2 && s.Kind[c] < Natural; down++) c -= S;
+                    if (s.Kind[c] != Natural || s.Kind[c + front] >= Natural || s.Type[c] >= job.FaceCount) continue;
+                    int material = (int)job.Faces[Rock(s.Type[c], job) ? stone : s.Type[c]].Data[2];
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (kind[i] < 0) kind[i] = material;
+                        if (kind[i] == material) { part[i] += Weight[up + Reach] * Weight[k + Reach]; break; }
+                    }
+                }
             }
-            return all > 0 ? most / all : 1;
         }
 
         /// <summary>No wall within two blocks: bare flat ground, not the floor of a small hole.</summary>
@@ -640,10 +760,16 @@ namespace AmbryVisuals
             return PhotoSurfaces.Works && ore[type] && stone < job.FaceCount;
         }
 
-        private static float Share(Scratch s, int c, int material)
+        private static float Share(int* kind, float* part, int material)
         {
-            for (int k = c * 4; k < c * 4 + 4; k++) if (s.Surface[k] == material) return s.Share[k] * (PhotoSurfaces.Works && material == sandFace ? math.lerp(2, 1, math.smoothstep(.75f, .95f, math.abs(s.Normal[c].y))) : 1);   // loose sand covers a steep face; shaded earth in it looked like soot
+            for (int k = 0; k < 4; k++) if (kind[k] == material) return part[k];
             return 0;
+        }
+
+        /// <summary>Loose sand covers a steep face; shaded earth in it looked like soot.</summary>
+        private static float Weighed(Scratch s, int c, int k)
+        {
+            return s.Share[c * 4 + k] * (PhotoSurfaces.Works && s.Surface[c * 4 + k] == sandFace ? math.lerp(2, 1, math.smoothstep(.75f, .95f, math.abs(s.Normal[c].y))) : 1);
         }
 
         /// <summary>Position on whole 1/256 of a block; the bits below carry the second surface, its share, the normal and the spot of the meadow for our shader.</summary>
@@ -677,18 +803,6 @@ namespace AmbryVisuals
             return math.smoothstep(RockFrom, RockFull, upright);
         }
 
-        /// <summary>Whether one side of a block is open and grown over: part of a grass slope. Main thread only.</summary>
-        public static bool GrassSide(World world, int x, int y, int z, int right, int ahead)
-        {
-            if (Broken || kinds == null)
-            {
-                return false;
-            }
-            int3 at = Look(world, x, y, z), b = new int3(x, y, z) - at;
-            int c = Cell(b.x, b.y, b.z), beside = c + right * S * S + ahead, cover = Around.Kind[c] == Natural && Around.Kind[beside] < Natural ? Cover(Around, c) : -1;
-            return cover >= 0 && grass[cover] && Top(Around, b.x + right, b.y + 1, b.z + ahead) != NoTop;
-        }
-
         /// <summary>For things that stand on the ground: how far one corner of a block has moved, up 1 for its top and 0 for its bottom. Main thread only.</summary>
         public static Vector3 Corner(World world, int x, int y, int z, int right, int up, int ahead, out Vector3 light)
         {
@@ -708,8 +822,8 @@ namespace AmbryVisuals
                 return Vector3.zero;
             }
             float3 normal;
-            bool exact, rim;
-            Vector3 moved = Corner(Around, x - at.x + right, y - at.y + up, z - at.z + ahead, out normal, out exact, out rim);
+            bool exact;
+            Vector3 moved = Corner(Around, x - at.x + right, y - at.y + up, z - at.z + ahead, out normal, out exact);
             light = normal;
             return moved;
         }
@@ -824,7 +938,7 @@ namespace AmbryVisuals
         /// <summary>Height of the surface of a column next to the corner height, relative to it, or NoTop inside a wall and where somebody has dug.</summary>
         private static int Top(Scratch s, int x, int y, int z)
         {
-            int slot = ((x + Edge) * W + z + Edge) * Rows + y + 1;
+            int slot = ((x + Edge) * W + z + Edge) * Rows + y + 2;
             int found = s.Top[slot];
             if (found != Unread)
             {
@@ -844,6 +958,7 @@ namespace AmbryVisuals
             else
             {
                 for (found = -1; found > -Climb && kind[c + S * found] < Natural; found--) { }
+                if (kind[c + S * found] < Natural) found = NoTop;                            // deeper than any slope
             }
             int above = c + S * ((found == NoTop ? 0 : found) + 1);
             while (kind[above - S] < Natural && above / S % S > 1) above -= S;               // a deep shaft may be a dug one too
@@ -856,17 +971,16 @@ namespace AmbryVisuals
         }
 
         /// <summary>
-        /// Where the corner between eight blocks goes: straight onto the blurred surface, along its slope. On gentle ground that
-        /// is up or down, on a cliff it is to the side, so tall steps become round without a separate rule.
+        /// Where the corner between eight blocks goes: up or down onto the blurred surface, never to the side. So all corners of a
+        /// step end in one point, the step disappears, and the height drawn over any spot follows from the top of its column alone.
         /// </summary>
-        private static float3 Corner(Scratch s, int x, int y, int z, out float3 normal, out bool exact, out bool rim)
+        private static float3 Corner(Scratch s, int x, int y, int z, out float3 normal, out bool exact)
         {
             normal = new float3(0, 1, 0);
             exact = true;
-            rim = false;
-            bool hangs = false, sky = false, shore = false, stands = false, upright = false, below = false, above = false, cut = false, open = false;
+            bool hangs = false, sky = false, shore = false, stands = false, upright = false, below = false, above = false;
             byte[] kind = s.Kind;
-            int solid = 0;
+            int solid = 0, thick = Climb;
             float2 uphill = 0;
             for (int i = -1; i <= 0; i++)
             {
@@ -874,23 +988,20 @@ namespace AmbryVisuals
                 {
                     int c = Cell(x + i, y - 1, z + j);
                     byte low = kind[c], high = kind[c + S];
+                    if (low >= Built || high >= Water || high == Natural && low < Natural && low != Air)
+                    {
+                        return 0;                                                            // built block touches it, it is under water or hangs from a ceiling
+                    }
                     if (high == Natural && low == Air)
                     {
                         hangs = true;                                                        // over the mouth of a tunnel
                         continue;
-                    }
-                    if (low >= Built || high >= Water || high == Natural && low < Natural)
-                    {
-                        return 0;                                                            // built block touches it, it is under water or hangs from a ceiling
                     }
                     if (low < Natural && Roofed(kind, c) || low == Natural && high < Natural && Roofed(kind, c + S))
                     {
                         return 0;                                                            // tunnels and mines stay as they were dug
                     }
                     sky |= low == Air && high == Air;
-                    bool dug = Top(s, x + i, y, z + j) == NoTop;
-                    cut |= dug;
-                    open |= !dug && low == Natural && high < Natural;
                     shore |= low == Water;
                     bool lowPlant = low == Plant && !torch[s.Type[c]], highPlant = high == Plant && !torch[s.Type[c + S]];
                     stands |= highPlant && low == Natural;
@@ -898,37 +1009,32 @@ namespace AmbryVisuals
                     below |= lowPlant && kind[c - S] == Natural;
                     above |= high == Natural && kind[c + 2 * S] == Plant && !torch[s.Type[c + 2 * S]];
                     solid += (low == Natural ? 1 : 0) + (high == Natural ? 1 : 0);
+                    for (int down = 1; down < thick && low == Natural && high < Natural; down++) if (kind[c - S * down] < Natural) thick = down;
                     uphill += new float2(i + .5f, j + .5f) * (high == Natural ? 1 : -1);
                 }
             }
-            if (solid == 8 || solid == 0 && !hangs || hangs && !(cut && sky) || cut && !open && !hangs)
-            {
-                return 0;                                                                    // the floor and the walls of a cut are exact, so everybody sees what is dug
-            }
-            float height, fx, fz;
-            if (!Blur(s, x, hangs ? y + 1 : y, z, out height, out fx, out fz, out normal))
+            if (solid == 8 || solid == 0 && !hangs || hangs && !sky)
             {
                 return 0;
             }
+            float height, fx, fz;
+            float2 drop;
+            bool edge;
+            if (!Blur(s, x, hangs ? y + 1 : y, z, out height, out fx, out fz, out normal, out drop, out edge) || edge && shore || hangs && !edge)
+            {
+                return 0;                                                                    // the floor and the walls of a cut are exact, so everybody sees what is dug
+            }
             if (hangs)
             {
-                return new float3(0, math.clamp(height + 1, 0, .95f) * math.smoothstep(.05f, .2f, math.length(new float2(fx, fz))), 0); // the slope above the mouth begins right at its edge; a level bridge keeps its thickness
+                return new float3(0, math.clamp(height + 1 - Turf, 0, .95f) * math.smoothstep(.05f, .2f, math.length(new float2(fx, fz))), 0); // the slope above the mouth begins near its edge; a level bridge keeps its thickness
             }
             exact = false;
-            if (cut)
+            float least = Turf - thick;                                                      // the ceiling of a cellar stays closed and as good as level
+            if (edge)
             {
-                rim = true;
-                float sum = height;
-                int levels = 1;
-                for (int d = -1; d <= 1; d += 2)                                             // a step ends here with two corners: the ground must meet the wall in one line, or dark slits stay open
-                {
-                    float other;
-                    float3 ignored;
-                    if (!Edged(s, x, y + d, z) || !Blur(s, x, y + d, z, out other, out fx, out fz, out ignored)) continue;
-                    sum += other + d;
-                    levels++;
-                }
-                return new float3(0, stands ? 0 : math.clamp(sum / levels, -1.3f, 1.3f), 0);         // the rim lies on the slope and its walls stay upright
+                bool rolls = math.any(drop != 0) && !stands;
+                if (rolls) normal = math.normalize(normal + new float3(drop.x, 0, drop.y) * .35f);
+                return new float3(0, stands ? 0 : math.clamp(height - (rolls ? Roll : 0), math.max(least, -MaxUp), MaxUp), 0);     // the ground meets the wall in one line and the wall stays upright
             }
             if (stands && above && math.lengthsq(uphill) > .01f)
             {
@@ -947,38 +1053,13 @@ namespace AmbryVisuals
             {
                 int feet = below ? -1 : 1;                                                   // the slope begins at the feet of the object, without a wall beside it
                 float3 ignored;
-                return new float3(0, feet + (Blur(s, x, y + feet, z, out height, out fx, out fz, out ignored) ? math.clamp(height * .5f, FeetDown, FeetUp) : 0), 0);
+                return new float3(0, feet + (Blur(s, x, y + feet, z, out height, out fx, out fz, out ignored, out drop, out edge) ? math.clamp(height * .5f, FeetDown, FeetUp) : 0), 0);
             }
             if (shore)
             {
                 return Shore(s, x, y, z);
             }
-            height -= Sunken(s, x, y, z);
-            if (upright)
-            {
-                return new float3(0, math.clamp(height, -MaxUp, MaxUp), 0);
-            }
-            float step = -height / (1 + fx * fx + fz * fz);
-            float dx = math.clamp(step * fx, -MaxSide, MaxSide), dz = math.clamp(step * fz, -MaxSide, MaxSide);
-            return new float3(dx, math.clamp(height + fx * dx + fz * dz, -MaxUp, MaxUp), dz);   // stopped at the side, it still ends on the slope
-        }
-
-        /// <summary>Whether natural ground meets the wall of a cut at this corner.</summary>
-        private static bool Edged(Scratch s, int x, int y, int z)
-        {
-            bool cut = false, open = false;
-            for (int i = -1; i <= 0; i++)
-            {
-                for (int j = -1; j <= 0; j++)
-                {
-                    int c = Cell(x + i, y - 1, z + j);
-                    bool dug = Top(s, x + i, y, z + j) == NoTop;
-                    if (s.Kind[c] >= Built || s.Kind[c + S] >= Water) return false;
-                    cut |= dug;
-                    open |= !dug && s.Kind[c] == Natural && s.Kind[c + S] < Natural;
-                }
-            }
-            return cut && open;
+            return new float3(0, math.clamp(height - Sunken(s, x, y, z), math.max(least, -MaxUp), MaxUp), 0);
         }
 
         /// <summary>How far the slope around a corner is lowered or raised so that it runs through the feet of the torches near it. It fades out over two blocks: no mound, no niche.</summary>
@@ -1012,24 +1093,63 @@ namespace AmbryVisuals
             for (int k = 0; k < 4 && ground; k++)
             {
                 float height, fx, fz;
+                float2 drop;
                 float3 ignored;
-                ground = Blur(s, x + (k & 1), y, z + (k >> 1), out height, out fx, out fz, out ignored);
+                bool edge;
+                ground = Blur(s, x + (k & 1), y, z + (k >> 1), out height, out fx, out fz, out ignored, out drop, out edge);
                 sunk += (height + (fx * side.x + fz * side.y) * .25f) * .25f;                // a hung torch is close to its wall
             }
             return s.Sunk[c] = ground ? math.clamp(sunk - (s.Kind[c] == Hung ? .3f : 0), -1, 1) : 0;
         }
 
-        /// <summary>Height and slope of the ground around a corner, and the wider slope the light uses. False where there is too little ground.</summary>
-        private static bool Blur(Scratch s, int x, int y, int z, out float height, out float fx, out float fz, out float3 normal)
+        /// <summary>
+        /// Height and slope of the ground around a corner, and the wider slope the light uses. Only ground counts that is connected
+        /// with the corner without a wall. It is an edge where a wall passes through the corner; drop then points to the lower side.
+        /// False where there is no such ground, as halfway up a wall.
+        /// </summary>
+        private static bool Blur(Scratch s, int x, int y, int z, out float height, out float fx, out float fz, out float3 normal, out float2 drop, out bool edge)
         {
+            height = fx = fz = 0;
+            normal = new float3(0, 1, 0);
+            drop = 0;
+            edge = false;
+            int* ring = stackalloc int[4];                                                   // the four columns in a circle
+            int start = -1, mine = 0, low = 0, high = 0;
+            for (int k = 0; k < 4; k++)
+            {
+                ring[k] = Top(s, x - 1 + (k >> 1), y, z - 1 + Beside(k));
+                if (ring[k] != NoTop && (start < 0 || Math.Abs(ring[k]) < Math.Abs(ring[start]))) start = k;
+            }
+            if (start < 0) return false;
+            mine = 1 << start;
+            low = high = ring[start];
+            for (int k = 0; k < 8; k++)
+            {
+                int a = k & 3, b = a + 1 & 3;
+                if ((mine >> a & 1) == (mine >> b & 1) || ring[a] == NoTop || ring[b] == NoTop || Math.Abs(ring[a] - ring[b]) >= Wall) continue;
+                mine |= 1 << a | 1 << b;
+                low = math.min(low, math.min(ring[a], ring[b]));
+                high = math.max(high, math.max(ring[a], ring[b]));
+            }
+            edge = mine != 15;
+            if (edge)
+            {
+                if (low > 0 || high < 0) return false;
+                for (int k = 0; k < 4; k++)
+                {
+                    int i = k >> 1, j = Beside(k);
+                    if ((mine >> k & 1) == 0 && s.Kind[Cell(x - 1 + i, y - 1, z - 1 + j)] < Natural) drop += new float2(i - .5f, j - .5f);
+                }
+            }
+            int level = math.max(y + math.min(low, 0), -2);                                  // every corner of a step looks from the same block, or it would not end in one point
             int* tops = stackalloc int[4 * Reach * Reach];
-            bool cut = false;
+            bool cut = edge;
             for (int k = 0; k < 4 * Reach * Reach; k++)
             {
-                tops[k] = Top(s, x - Reach + k / (2 * Reach), y, z - Reach + k % (2 * Reach));
-                cut |= tops[k] == NoTop;
+                tops[k] = Top(s, x - Reach + k / (2 * Reach), level, z - Reach + k % (2 * Reach));
+                cut |= tops[k] == NoTop || k % (2 * Reach) > 0 && Math.Abs(tops[k] - tops[k - 1]) >= Wall || k >= 2 * Reach && Math.Abs(tops[k] - tops[k - 2 * Reach]) >= Wall;
             }
-            if (cut) Reached(tops);
+            if (cut) Reached(tops, mine);
             float sum = 0, sx = 0, sz = 0, sh = 0, sxx = 0, szz = 0, sxh = 0, szh = 0, all = 0, wx = 0, wz = 0, wh = 0, wxx = 0, wzz = 0, wxh = 0, wzh = 0;
             for (int i = 0; i < 2 * Reach; i++)
             {
@@ -1046,8 +1166,6 @@ namespace AmbryVisuals
                     all += w; wx += w * ox; wz += w * oz; wh += w * top; wxx += w * ox * ox; wzz += w * oz * oz; wxh += w * ox * top; wzh += w * oz * top;
                 }
             }
-            height = fx = fz = 0;
-            normal = new float3(0, 1, 0);
             if (sum < .3f)
             {
                 return false;
@@ -1055,27 +1173,32 @@ namespace AmbryVisuals
             height = sh / sum;
             fx = (sxh - height * sx) / math.max(sxx - sx * sx / sum, .1f * sum);
             fz = (szh - height * sz) / math.max(szz - sz * sz / sum, .1f * sum);
-            height -= fx * sx / sum + fz * sz / sum;                                         // beside a cut the ground is seen from one side only
+            height += level - y - fx * sx / sum - fz * sz / sum;                             // beside a wall the ground is seen from one side only
             normal = math.normalize(new float3((wh * wx / all - wxh) / math.max(wxx - wx * wx / all, .1f * all), 1, (wh * wz / all - wzh) / math.max(wzz - wz * wz / all, .1f * all)));
             return true;
         }
 
-        /// <summary>Beside something dug only the ground counts that can be reached from the corner in steps of one block: the floors of other trenches are no slope.</summary>
-        private static void Reached(int* tops)
+        /// <summary>Second half of the place of a column in the circle around a corner: 0, 1, 1, 0.</summary>
+        private static int Beside(int k)
         {
-            const int N = 2 * Reach;
+            return k == 1 || k == 2 ? 1 : 0;
+        }
+
+        /// <summary>Beside a wall only the ground counts that can be reached from the corner over the steps of a hill: neither the foot of the wall nor the floor of another trench is part of the slope.</summary>
+        private static void Reached(int* tops, int mine)
+        {
+            const int N = 2 * Reach, First = (Reach - 1) * (N + 1);
             bool* seen = stackalloc bool[N * N];
-            const int First = (Reach - 1) * (N + 1);
-            bool rim = tops[First] == NoTop || tops[First + 1] == NoTop || tops[First + N] == NoTop || tops[First + N + 1] == NoTop;
-            for (int k = 0; k < N * N; k++) seen[k] = (k / N == Reach || k / N == Reach - 1) && (k % N == Reach || k % N == Reach - 1) && tops[k] != NoTop && (!rim || tops[k] == 0);   // where trenches cross, their floor is no ground either
+            for (int k = 0; k < N * N; k++) seen[k] = false;
+            for (int k = 0; k < 4; k++) seen[First + (k >> 1) * N + Beside(k)] = (mine >> k & 1) != 0;
             for (bool more = true; more;)
             {
                 more = false;
                 for (int k = 0; k < N * N; k++)
                 {
                     if (seen[k] || tops[k] == NoTop) continue;
-                    if (k >= N && seen[k - N] && Math.Abs(tops[k] - tops[k - N]) < 2 || k < N * N - N && seen[k + N] && Math.Abs(tops[k] - tops[k + N]) < 2
-                        || k % N > 0 && seen[k - 1] && Math.Abs(tops[k] - tops[k - 1]) < 2 || k % N < N - 1 && seen[k + 1] && Math.Abs(tops[k] - tops[k + 1]) < 2) seen[k] = more = true;
+                    if (k >= N && seen[k - N] && Math.Abs(tops[k] - tops[k - N]) < Wall || k < N * N - N && seen[k + N] && Math.Abs(tops[k] - tops[k + N]) < Wall
+                        || k % N > 0 && seen[k - 1] && Math.Abs(tops[k] - tops[k - 1]) < Wall || k % N < N - 1 && seen[k + 1] && Math.Abs(tops[k] - tops[k + 1]) < Wall) seen[k] = more = true;
                 }
             }
             for (int k = 0; k < N * N; k++) if (!seen[k]) tops[k] = NoTop;

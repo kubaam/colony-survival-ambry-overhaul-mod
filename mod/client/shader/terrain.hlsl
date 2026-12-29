@@ -99,11 +99,11 @@ O main(V i){
     float3 aw=pow(abs(normalize(lerp(n,N,smoothstep(.985,.9,dot(n,N))*saturate(2-dist/15)))),6);aw/=dot(aw,1);aw=saturate(aw-.03);aw/=dot(aw,1);
     float3 v=eye/max(dist,.001);float s=saturate((px*px-.0025)*26.666668),fade=1-s*s*(3-2*s);
     tint=calm(tint);float nv=max(dot(n,v),.1);float3 flat=v-n*dot(n,v),sg=n<0?-1:1,sum=0;alb=emi=hgt=0;float occ=0;
-    float rock=step(1.5,i.cb.w),mix=saturate(i.cb.w-2*rock),edge=4*mix*(1-mix);
-    if(rock)mix+=edge*(noise(i.p.xz*.25,8)*.65+noise(i.p.xz)*.35-.5)*1.2;else mix+=edge*(noise(i.p.xz*1.0)*.6+noise(i.p.xz*4+7.3)*.4-.5)*(i.ia.x<i.ib.x?.9:-.9)*lerp(.45,1,saturate(40/dist)); // far away a calm line, not torn flakes
+    float rock=step(1.5,i.cb.w),mix=saturate(i.cb.w-2*rock),edge=4*mix*(1-mix),up=saturate(2-5*abs(N.y));float2 torn=abs(N.y)<.4?float2(i.p.x+i.p.z,i.p.y):i.p.xz; // borders on a wall are torn along the wall, seen from above they would hang down like a curtain
+    if(rock)mix+=edge*(noise(i.p.xz*.25,8)*.65+noise(i.p.xz)*.35-.5)*1.2;else mix+=edge*(noise(torn)*.6+noise(torn*4+7.3)*.4-.5)*(i.ia.x<i.ib.x?.9:-.9)*lerp(.45,1,saturate(40/dist)); // far away a calm line, not torn flakes
     float soft=rock?.18:lerp(.07,.45,saturate((dist-25)/100));float3 lush=lerp(float3(.80,.86,.74),float3(1.09,1.12,.96),i.n.w-1);
     float4 pc=scans&&i.c3.x>.5?sM.Load(int3(i.c3.x+.5,6,0)):-1,sc=pc.x>=0?sM.Load(int3(pc.x+.5,0,0)):-1;bool three=sa.x>=0&&(sb.x>=0||i.cb.w<=0)&&rock<.5;
-    float3 part=float3(0,three?i.cb.w:0,sc.x>=0?i.c3.y:0);part.x=saturate(1-part.y-part.z);float3 give=4*part*(1-part),score=part+give*1.25*lerp(.45,1,saturate(40/dist))*float3(rag(i.p.xz,sa.x,i.col.rgb),rag(i.p.xz,sb.x,i.cb.rgb),rag(i.p.xz,sc.x,pc.yzw));
+    float3 part=float3(0,three?i.cb.w:0,sc.x>=0?i.c3.y:0);part.x=saturate(1-part.y-part.z);float3 give=4*part*(1-part),score=part+give*1.25*lerp(.45,1,saturate(40/dist))*float3(rag(torn,sa.x,i.col.rgb),rag(torn,sb.x,i.cb.rgb),rag(torn,sc.x,pc.yzw));
     float3 can=score+give*.7;bool3 need=part>0&&can>max(score.x,max(score.y,score.z))-2*soft;
     [unroll]for(int a=0;a<3;a++)if(aw[a]>0){
       float3 U,B=float3(0,1,0),A=0;float2 uv;A[a]=sg[a];
@@ -126,7 +126,8 @@ O main(V i){
         a2.rgb*=lerp(1,float3(.38,.34,.28)*(scans?1.4:1),rock);al.rgb=lerp(al.rgb,dot(al.rgb,.34)*float3(1.15,.98,.6),band*.8);stony+=rock*t*aw[a]; // warm grey rock behind a rim of dry earth
         al=lerp(al,a2,t);em=lerp(em,e2,t);hg=lerp(hg,h2,t);tn=lerp(tn,t2,t);cv=lerp(cv,c2,t);}
       occ+=cv*aw[a];alb+=al*aw[a];emi+=em*aw[a];hgt+=hg*aw[a];sum+=aw[a]*(U*tn.x*TX+B*tn.y*TY+n*tn.z);}                  // detail added to the smooth normal
-    sum.xz*=lerp(.5,.7,saturate((dist-20)/80));W=normalize(sum);cave=occ; // softer light, or every bump of a meadow is half yellow and half blue
+    float dim=dot(alb.rgb,float3(.3,.5,.2));alb.rgb=lerp(alb.rgb,lerp(alb.rgb,dim*float3(1.25,1,.66),.75)*2.2,up*smoothstep(.98,1.12,alb.r/max(alb.g,.001))*smoothstep(.2,.08,dim)); // dry earth in a cut: wet soil in the shade looked like a hole
+    stony=max(stony,up*.8);sum.xz*=lerp(.5,.7,saturate((dist-20)/80));W=normalize(sum);cave=occ; // softer light, or every bump of a meadow is half yellow and half blue
   }
   float4 q=W.yzzx*W.xyzz;float3 sh=float3(dot(d[30],q),dot(d[31],q),dot(d[32],q))+d[33].xyz*(W.x*W.x-W.y*W.y);float4 w1=float4(W,1);
   sh+=float3(dot(d[27],w1),dot(d[28],w1),dot(d[29],w1));sh*=rsqrt(max(dot(sh,sh),1e-4))*(L0.y*L0.z*(i.l.x*i.l.x)*.5);
