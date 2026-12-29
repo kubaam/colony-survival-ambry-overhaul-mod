@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **You walk on the smooth ground:** up and down the slopes evenly, without jumping up every block. Walls, stairs and everything built stop you as before. Other players and people stand on the drawn ground too.
+- **No more gaps in the ground** beside walls, over cellars and at the gate. Trenches, pits and cut hillsides keep clean edges; earth and rock run into each other instead of ending in stairs.
+- **Denser, shorter grass** that is rooted on the slope.
+
 ## 1.17.0
 Everything below is on from the first start. It needs only the mod folder; players who join without it see the old ground, trees, water and town models.
 

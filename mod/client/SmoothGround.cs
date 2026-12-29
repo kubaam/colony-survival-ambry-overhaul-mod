@@ -256,21 +256,20 @@ namespace AmbryVisuals
             return int.MinValue;
         }
 
-        /// <summary>Whether a step of natural ground, and nothing built of the same height, is within reach of a player. Main thread only.</summary>
-        public static bool Steps(World world, Vector3 at, float feet, float reach)
+        /// <summary>Whether a step of natural ground, and nothing built of the same height, lies ahead of a player. Main thread only.</summary>
+        public static bool Steps(World world, Vector3 at, float feet, float radius, Vector3 ahead)
         {
             bool step = false;
             int y = (int)math.floor(feet + .6f);
-            for (int x = (int)math.round(at.x - reach); x <= (int)math.round(at.x + reach); x++)
+            for (int k = 0; k < 6; k++)
             {
-                for (int z = (int)math.round(at.z - reach); z <= (int)math.round(at.z + reach); z++)
-                {
-                    ushort type, above;
-                    if (!world.TryGetTypeAt(new V(x, y, z), out type) || !world.TryGetTypeAt(new V(x, y + 1, z), out above) || type >= kinds.Length || above >= kinds.Length) return false;
-                    if (type == 0 || Solid(above)) continue;
-                    if (kinds[type] == Natural) step = true;
-                    else if (Solid(type) || kinds[type] < Tree && ItemTypes.GetType(type).CollidersAnyPhysics) return false;
-                }
+                Vector3 p = at + ahead * (radius + (k < 3 ? .05f : .35f)) + new Vector3(ahead.z, 0, -ahead.x) * (radius * .9f * (k % 3 - 1));
+                int x = (int)math.round(p.x), z = (int)math.round(p.z);
+                ushort type, above;
+                if (kinds == null || !world.TryGetTypeAt(new V(x, y, z), out type) || !world.TryGetTypeAt(new V(x, y + 1, z), out above) || type >= kinds.Length || above >= kinds.Length) return false;
+                if (type == 0 || Solid(above)) continue;
+                if (kinds[type] == Natural) step = true;
+                else if (Solid(type) || kinds[type] < Tree && ItemTypes.GetType(type).CollidersAnyPhysics) return false;
             }
             return step;
         }
@@ -298,12 +297,12 @@ namespace AmbryVisuals
             return math.max(0, math.cmax(new int4((sbyte)l, (sbyte)(l >> 8), (sbyte)(l >> 16), (sbyte)(l >> 24)))) * LiftStep;
         }
 
-        private static ModLoader.ModCallbackDescription Describe(string name)
+        public static ModLoader.ModCallbackDescription Describe(string name, float index = 1000000f)
         {
             ModLoader.ModCallbackDescription d = new ModLoader.ModCallbackDescription(name);
             d.Parents = new ModLoader.ModCallbackRelationship[0];
             d.Children = new ModLoader.ModCallbackRelationship[0];
-            d.CallbackSortIndex = 1000000f;
+            d.CallbackSortIndex = index;
             return d;
         }
 

@@ -42,7 +42,7 @@ namespace AmbryVisuals
         private bool townReported;
         private bool treesReported;
         private bool groundReported, standingBroken;
-        private string waterReported, surfacesReported;
+        private string waterReported, surfacesReported, strideReported;
         private readonly SmoothPeople people = new SmoothPeople();
         private readonly Footing footing = new Footing();
         private readonly Stride stride = new Stride();
@@ -174,22 +174,25 @@ namespace AmbryVisuals
                 Report("smooth ground off: " + SmoothGround.Error);
                 meadow.Clear();                                                              // its blades stand on the slopes that are gone
             }
+            stride.Attach();
+            if (stride.State != strideReported)
+            {
+                strideReported = stride.State;
+                Report(strideReported);
+            }
             if (standingBroken || SmoothGround.Broken)
             {
-                stride.Stop();
                 return;
             }
             try
             {
                 footing.Update();
                 marker.Update();
-                stride.Update();
             }
             catch (Exception exception)
             {
                 standingBroken = true;
-                stride.Stop();
-                Report("people, players and block frame stay on the cubes: " + exception);
+                Report("people and block frame stay on the cubes: " + exception);
             }
         }
 
