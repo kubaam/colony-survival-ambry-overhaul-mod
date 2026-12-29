@@ -154,6 +154,7 @@ namespace AmbryVisuals
             if (GameManager.WorldContext.World == null)
             {
                 kinds = null;                                                                // the next world may number its blocks differently
+                ThirdFaces = Array.Empty<int>();                                             // and its faces: the photo surfaces look them up before the first piece of it is drawn
                 Tops.Clear();
             }
             else if (rebuild && GameManager.WorldContext.World.MeshTracker != null)

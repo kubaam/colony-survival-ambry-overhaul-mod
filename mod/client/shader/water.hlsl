@@ -124,7 +124,7 @@ float4 main(float4 pos:SV_Position,float4 uv0:TEXCOORD0):SV_Target{
     float damp=smoothstep(-.95-.35*n,-.35,b.x)*b.w*g[101].w*smoothstep(60,40,far)*smoothstep(1,.7,b.z),film=smoothstep(-.30-.4*run-.25*n,-.05,b.x)*damp;
     float3 V=-dir,R=reflect(dir,normalize(float3((n-.5)*.10,1,(n-.5)*.10)));R.y=max(R.y,.02);float F=(.02+.98*pow(1-saturate(V.y),5))*film*g[101].y,open=1;
     float3 image=heaven(R,.05);if(F>.02&&scene){float4 met=mirror(p,R,1.5,image);image=lerp(image,met.rgb,met.a);}
-    float f=froth(c,b.x,far)*b.w*step(abs(b.z-.5),.12);float3 sun=probe(float3(0,1,0))+SUN*(max(L.y,0)*.8);
+    float f=froth(c,b.x,far)*b.w*step(abs(b.z-.5),.12)*smoothstep(.6,.85,abs(normalize(floorUp).y));float3 sun=probe(float3(0,1,0))+SUN*(max(L.y,0)*.8);
     return blend(lerp(F*image,float3(.75,.80,.82)*sun,f),(1-F)*(1-.45*damp)*(1-f));}
   float dist=slant*w;float3 P=EYE+D*w,V=-dir;float4 nt=tNormal.SampleLevel(sPoint,uv,0);float3 N0=normalize(nt.xyz*2-1);bool top=N0.y>.6;if(top)N0=float3(0,1,0);
   // waves: three layers of one picture; the size of a pixel on the water comes from the flat surface, so edges never sparkle

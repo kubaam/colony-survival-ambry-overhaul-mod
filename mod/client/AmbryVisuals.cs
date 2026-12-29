@@ -42,7 +42,7 @@ namespace AmbryVisuals
         private bool townReported;
         private bool treesReported;
         private bool groundReported, standingBroken;
-        private string waterReported;
+        private string waterReported, surfacesReported;
         private readonly SmoothPeople people = new SmoothPeople();
         private readonly Footing footing = new Footing();
         private readonly Marker marker = new Marker();
@@ -154,6 +154,11 @@ namespace AmbryVisuals
             {
                 treesReported = true;
                 Report("trees off: " + Trees.Error);
+            }
+            if (PhotoSurfaces.State != surfacesReported)
+            {
+                surfacesReported = PhotoSurfaces.State;
+                Report("surfaces: " + surfacesReported);
             }
             RealWater.Update();
             if (RealWater.State != waterReported)

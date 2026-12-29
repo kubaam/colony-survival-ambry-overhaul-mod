@@ -96,10 +96,10 @@ for q in ('hempreal', 'hempstation'): subprocess.run([sys.executable, str(here /
 shutil.copytree(here / 'render/town', out / 'client/town', ignore=shutil.ignore_patterns('*.ply', '*.log'))      # detailed town from render/town.sh, not sent either
 shutil.copy(here / 'render/milkyway.jpg', out / 'client'); (out / 'client/hits.txt').write_text('\n'.join(hit_lines) + '\n'); shutil.copytree(here / 'render/snd', out / 'audio')
 for q in (here / 'mod').glob('*.cmd'): shutil.copy(q, out)
-save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.16.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
+save(out / 'modInfo.json', [{'name': 'Ambry Colonists', 'description': 'Detailed colonists with job animations, creepy zombies and realistic block textures and models', 'version': '1.17.0', 'compatibleversions': ['0.18.0'], 'isoptional': False, 'marksgamemodded': True,
     'dllpath': 'AmbryColonists.dll', 'jsonFiles': [{'fileType': 'addOrReplaceNPCTypes', 'relativePath': 'npctypes.json'}, {'fileType': 'addOrOverrideTextureMappingEntries', 'relativePath': 'texturemapping.json'}, {'fileType': 'addOrReplaceAudio', 'relativePath': 'audio/audioFiles.json'}] + era_files + files}])
 shutil.copy(here / 'mod/AmbryColonists.dll', out); shutil.copytree(here / 'mod/src', out / 'src')
-(out / 'README.txt').write_text('''Ambry Colonists 1.16.0 (Colony Survival 0.18)
+(out / 'README.txt').write_text('''Ambry Colonists 1.17.0 (Colony Survival 0.18)
 Novinka 1.16: konopi: 5 odrud s % THC/CBD na vlastnich polich, growbox bez farmare, live rosin, jointy, CBD olej, space cake.
 Novinka 1.15: remesla (Pekar, Sladek, Bylinkar, Hodinar), 6 trvalych technik, balista, Teslova civka, kourovy kos, hospoda, vyveska.
 Novinka 1.14: po Svetove vystave nekonecne legendy, kazda chce vic.

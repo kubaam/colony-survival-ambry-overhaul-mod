@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.17.0
+Everything below is on from the first start. It needs only the mod folder; players who join without it see the old ground, trees, water and town models.
+
+- **Smooth ground:** hills, fields and shores are drawn as one surface instead of steps. Blocks, digging and building work as before: you still walk on the cubes, so feet can be up to about half a metre off on steep banks.
+- **Real trees and bushes** with trunks, branches and leaves, several kinds, also for berry bushes and trees that a forester fells.
+- **Photo-scanned surfaces** on 42 blocks: grass, soil, sand, rock, planks, bricks and more (CC0 scans of Poly Haven, listed in `client/surfaces_credits.md`).
+- **Real water:** reflections, clear shallows, waves, foam, a wet shore and a view of its own under water.
+- **Detailed town:** beds, crates, red tiled roofs, furnaces, torches, anvils, strongboxes, tool carts, scroll shelves, crossbows and guard's posts.
+- **People:** modern haircuts for men and clean cloth textures.
+- Leaving a world and joining again keeps the whole look.
+
 ## 1.16.0
 - **Five hemp strains**, each a field of its own with its own look, strength, growing time and yield: Northern Lights (18% THC), White Widow (21%), Amnesia Haze (24%), Gorilla Glue (28%) and Charlotte's Web (17% CBD). They grow on any arable ground and in three stages. Command Tool → Hemp Strains.
 - **Grow Box:** grows hemp by itself, without a farmer or a field. Right-click it to choose the strain. Every harvest takes 2 water and 1 coal from the stockpile.
