@@ -15,10 +15,17 @@ namespace AmbryVisuals
         private const int Radius = 4;
         private const int ScanUp = 10;
         private const int ScanDown = 22;
-        private const int BladesNear = 34;
-        private const int BladesFar = 16;
+        /// <summary>Blades per block and their height, by the distance of a cell in cells: the meadow runs out slowly.</summary>
+        private static readonly int[] BladesAt = { 34, 34, 24, 15, 8 };
+        private static readonly float[] TallAt = { 1f, 1f, .92f, .75f, .5f };
         private const float RefreshSeconds = 12f;
         private const int TerrainLayer = 8;
+
+        /// <summary>Layers per block of height: on a slope every blade must stay close to the root height of its layer, or the wind moves it off the ground.</summary>
+        private const float Steps = 4f;
+
+        /// <summary>Part of the slope that the light of a blade follows.</summary>
+        private const float SlopeLight = .45f;
 
         /// <summary>Colours of the game's grass blocks (types.json), darkened by the average of their grey texture.</summary>
         private static readonly string[] GrassTypes = { "grass", "grassdry", "grassfen", "grassheath", "grassheathpurple", "grassmax", "grassmid", "grasswet" };
@@ -37,7 +44,7 @@ namespace AmbryVisuals
         {
             public readonly List<Layer> Layers = new List<Layer>();
             public float BuiltAt;
-            public bool Near;
+            public int Ring;
         }
 
         private readonly Dictionary<Vector2Int, Cell> cells = new Dictionary<Vector2Int, Cell>();
@@ -51,6 +58,7 @@ namespace AmbryVisuals
             public readonly List<Vector3> Normals = new List<Vector3>();
             public readonly List<Color32> Colors = new List<Color32>();
             public readonly List<int> Triangles = new List<int>();
+            public Vector3 Slope = Vector3.up;
             public int Sun;
             public int Shade;
             public int Samples;
@@ -66,7 +74,7 @@ namespace AmbryVisuals
                     Colors.Add(low); Colors.Add(side == 0 ? low : high); Colors.Add(side == 0 ? high : low);
                     for (int i = 0; i < 3; i++)
                     {
-                        Normals.Add(Vector3.up);                         // lit like the ground below, so no blade flickers
+                        Normals.Add(Slope);                         // lit like the ground below, so no blade flickers
                         Triangles.Add(o + i);
                     }
                 }
@@ -143,7 +151,7 @@ namespace AmbryVisuals
             {
                 foreach (Layer layer in pair.Value.Layers)
                 {
-                    Vector3 origin = FloatingOrigin.RealToFake(new Vector3(pair.Key.x * CellSize, layer.Ground + .5f, pair.Key.y * CellSize));
+                    Vector3 origin = FloatingOrigin.RealToFake(new Vector3(pair.Key.x * CellSize, layer.Ground / Steps + .5f, pair.Key.y * CellSize));
                     Matrix4x4 place = Matrix4x4.identity;
                     float gust = .55f + .45f * Mathf.Sin(time * .37f + pair.Key.x * .5f);
                     place.m01 = gust * .30f * Mathf.Sin(time * 1.9f + pair.Key.x * .9f + pair.Key.y * .6f);
@@ -184,7 +192,7 @@ namespace AmbryVisuals
                         continue;
                     }
                     Cell cell;
-                    float need = !cells.TryGetValue(key, out cell) ? 1000f - distance : cell.Near != distance < 2.2f ? 500f - distance : Time.time - cell.BuiltAt - RefreshSeconds;
+                    float need = !cells.TryGetValue(key, out cell) ? 1000f - distance : cell.Ring != Ring(distance) ? 500f - distance : Time.time - cell.BuiltAt - RefreshSeconds;
                     if (need > urgency)
                     {
                         urgency = need;
@@ -194,11 +202,16 @@ namespace AmbryVisuals
             }
             if (urgency > 0f)
             {
-                Build(world, best, height, (best - center).magnitude < 2.2f);
+                Build(world, best, height, Ring((best - center).magnitude));
             }
         }
 
-        private void Build(World world, Vector2Int key, int height, bool near)
+        private static int Ring(float distance)
+        {
+            return Mathf.Min(Radius, Mathf.RoundToInt(distance));
+        }
+
+        private void Build(World world, Vector2Int key, int height, int ring)
         {
             builders.Clear();
             for (int x = 0; x < CellSize; x++)
@@ -217,7 +230,7 @@ namespace AmbryVisuals
                         Color tint;
                         if (above == 0 && tints.TryGetValue(type, out tint))
                         {
-                            Grow(world, wx, y, wz, x, z, tint, near ? BladesNear : BladesFar);
+                            Grow(world, wx, y, wz, x, z, tint, ring);
                             break;
                         }
                         above = type;
@@ -234,7 +247,7 @@ namespace AmbryVisuals
                 cells[key] = cell = new Cell();
             }
             cell.BuiltAt = Time.time + Random.value * 3f;
-            cell.Near = near;
+            cell.Ring = ring;
             foreach (KeyValuePair<int, Builder> pair in builders)
             {
                 Builder builder = pair.Value;
@@ -252,32 +265,59 @@ namespace AmbryVisuals
             }
         }
 
-        private void Grow(World world, int wx, int y, int wz, int x, int z, Color tint, int count)
+        private Builder Layered(int y, ref Vector3 moved, bool lit, byte sun, byte shade)
         {
+            int key = Mathf.RoundToInt((y + moved.y) * Steps);
+            moved.y += y - key / Steps;
             Builder builder;
-            if (!builders.TryGetValue(y, out builder))
+            if (!builders.TryGetValue(key, out builder))
             {
-                builders[y] = builder = new Builder();
+                builders[key] = builder = new Builder();
             }
-            byte sun, shade;
-            if (world.MeshTracker.TryGetBakedLighting(new Pipliz.Vector3Int(wx, y + 1, wz), out sun, out shade))
+            if (lit)
             {
                 builder.Sun += sun;
                 builder.Shade += shade;
                 builder.Samples++;
             }
-            System.Random random = new System.Random(unchecked(wx * 73856093 ^ wz * 19349663));
-            float lush = .5f + .5f * Mathf.PerlinNoise(wx * .13f + 40f, wz * .13f + 40f);          // meadows have thick and thin spots
-            int blades = Mathf.RoundToInt(count * (.45f + .75f * lush));
-            for (int i = 0; i < blades; i++)
+            return builder;
+        }
+
+        /// <summary>One corner of the column of a block, down blocks below its top, seen from the middle of the cell's first top.</summary>
+        private static Vector3 Corner(World world, int wx, int y, int wz, int x, int z, int right, int ahead, int down, out Vector3 light)
+        {
+            int block = down == 0 ? y : y - down + 1;                                        // the block whose side ends here is surely loaded
+            return new Vector3(x - .5f + right, -down, z - .5f + ahead) + SmoothGround.Corner(world, wx, block, wz, right, down == 0 ? 1 : 0, ahead, out light);
+        }
+
+        /// <summary>Blades on one square of the drawn ground, as many as its size asks for.</summary>
+        private void Spread(System.Random random, int y, Vector3 a0, Vector3 a1, Vector3 a2, Vector3 a3, float g0, float g1, float g2, float g3, Vector3 light, int blades, float lush, Color tint, int ring, bool lit, byte sun, byte shade)
+        {
+            Vector3 across = Vector3.Cross(a3 - a0, a2 - a1) * .5f;
+            float size = across.magnitude, bare = SmoothGround.Broken ? 0f : SmoothGround.Rocky(light.normalized.y) * .95f;
+            if (Mathf.Abs(across.y) < .35f * size)
             {
-                float px = x - .5f + (float)random.NextDouble(), pz = z - .5f + (float)random.NextDouble();
-                float yaw = (float)random.NextDouble() * 6.283f, tall = (.12f + .20f * (float)random.NextDouble()) * (.6f + .7f * lush), wide = .011f + .011f * (float)random.NextDouble();
-                Vector3 root = new Vector3(px, -.01f, pz), side = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)) * wide;
+                return;                                                                      // an upright wall
+            }
+            Vector3 slope = light.normalized;
+            slope = new Vector3(slope.x * SlopeLight, slope.y, slope.z * SlopeLight).normalized; // the bumps of the ground catch sun that a blade would not
+            int count = Mathf.FloorToInt(blades * Mathf.Min(size, 3f) + (float)random.NextDouble());
+            for (int i = 0; i < count; i++)
+            {
+                float u = (float)random.NextDouble(), v = (float)random.NextDouble();
+                float yaw = (float)random.NextDouble() * 6.283f, tall = (.12f + .20f * (float)random.NextDouble()) * (.6f + .7f * lush) * TallAt[ring], wide = .011f + .011f * (float)random.NextDouble();
+                if (Mathf.Lerp(Mathf.Lerp(g0, g1, u), Mathf.Lerp(g2, g3, u), v) < .8f + .15f * (float)random.NextDouble() || random.NextDouble() < bare)
+                {
+                    continue;                                                                // sand, snow or rock shows here, although the block is grass
+                }
+                Vector3 moved = Vector3.Lerp(Vector3.Lerp(a0, a1, u), Vector3.Lerp(a2, a3, u), v);
+                Builder builder = Layered(y, ref moved, lit, sun, shade);
+                builder.Slope = slope;
+                Vector3 root = moved + new Vector3(0f, -.01f, 0f), side = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)) * wide;
                 Vector3 tip = root + new Vector3(-Mathf.Sin(yaw) * tall * .45f, tall, Mathf.Cos(yaw) * tall * .45f);
-                float tone = .82f + .40f * (float)random.NextDouble(), dry = (float)random.NextDouble() * SeasonDry[Season];
-                Color high = Color.Lerp(tint * tone * 1.22f, new Color(.62f, .52f, .26f), dry);
-                Color low = tint * tone * .78f;
+                float tone = .88f + .28f * (float)random.NextDouble(), dry = (float)random.NextDouble() * SeasonDry[Season];
+                Color high = Color.Lerp(tint * tone * 1.10f, new Color(.62f, .52f, .26f), dry);
+                Color low = tint * tone * .90f;                                              // the root has the colour of the ground
                 if (Season == 3)
                 {
                     high = Color.Lerp(high, Frost * TextureLight, .35f);
@@ -286,9 +326,46 @@ namespace AmbryVisuals
                 builder.Triangle(root - side, root + side, tip, low, high);
                 Blades++;
             }
+        }
+
+        private void Grow(World world, int wx, int y, int wz, int x, int z, Color tint, int ring)
+        {
+            byte sun, shade;
+            bool lit = world.MeshTracker.TryGetBakedLighting(new Pipliz.Vector3Int(wx, y + 1, wz), out sun, out shade);
+            byte sunAbove, shadeAbove;
+            if (!SmoothGround.Broken && world.MeshTracker.TryGetBakedLighting(new Pipliz.Vector3Int(wx, y + 2, wz), out sunAbove, out shadeAbove))
+            {
+                lit = true;                                                                  // the step beside the block is a slope now
+                int open = Mathf.Max(sun, sunAbove);
+                sun = SmoothGround.Open(open, open);
+                shade = (byte)Mathf.Lerp(SmoothGround.Open(Mathf.Max(shade, shadeAbove), open), 255f, SmoothGround.Outdoors(sun));   // as bright as the ground they stand on
+            }
+            Vector3 n0, n1, n2, n3;
+            Vector3 a0 = Corner(world, wx, y, wz, x, z, 0, 0, 0, out n0), a1 = Corner(world, wx, y, wz, x, z, 1, 0, 0, out n1), a2 = Corner(world, wx, y, wz, x, z, 0, 1, 0, out n2), a3 = Corner(world, wx, y, wz, x, z, 1, 1, 0, out n3);
+            float g0 = SmoothGround.Grassy(world, wx, y, wz, 0, 0), g1 = SmoothGround.Grassy(world, wx, y, wz, 1, 0), g2 = SmoothGround.Grassy(world, wx, y, wz, 0, 1), g3 = SmoothGround.Grassy(world, wx, y, wz, 1, 1);
+            System.Random random = new System.Random(unchecked(wx * 73856093 ^ wz * 19349663));
+            float lush = .5f + .5f * Mathf.PerlinNoise(wx * .13f + 40f, wz * .13f + 40f);          // meadows have thick and thin spots
+            int blades = Mathf.RoundToInt(BladesAt[ring] * (.45f + .75f * lush));
+            Vector3 middle = (a0 + a1 + a2 + a3) * .25f;
+            Spread(random, y, a0, a1, a2, a3, g0, g1, g2, g3, n0 + n1 + n2 + n3, blades, lush, tint, ring, lit, sun, shade);
+            for (int side = 0; side < 4; side++)                                             // the sides of the steps are grass slopes too
+            {
+                int right = side == 0 ? 1 : side == 1 ? -1 : 0, ahead = side == 2 ? 1 : side == 3 ? -1 : 0;
+                int r0 = right > 0 ? 1 : 0, r1 = right < 0 ? 0 : 1, z0 = ahead > 0 ? 1 : 0, z1 = ahead < 0 ? 0 : 1;
+                for (int down = 0; down < 4 && SmoothGround.GrassSide(world, wx, y - down, wz, right, ahead); down++)
+                {
+                    a0 = Corner(world, wx, y, wz, x, z, r0, z0, down, out n0);
+                    a1 = Corner(world, wx, y, wz, x, z, r1, z1, down, out n1);
+                    a2 = Corner(world, wx, y, wz, x, z, r0, z0, down + 1, out n2);
+                    a3 = Corner(world, wx, y, wz, x, z, r1, z1, down + 1, out n3);
+                    float s0 = r0 == 0 ? z0 == 0 ? g0 : g2 : z0 == 0 ? g1 : g3, s1 = r1 == 0 ? z1 == 0 ? g0 : g2 : z1 == 0 ? g1 : g3;
+                    Spread(random, y, a0, a1, a2, a3, s0, s1, s0, s1, n0 + n1 + n2 + n3, blades, lush, tint, ring, lit, sun, shade);
+                }
+            }
             if (random.NextDouble() < .06 * lush * SeasonFlowers[Season])
             {
-                Vector3 foot = new Vector3(x - .3f + .6f * (float)random.NextDouble(), 0f, z - .3f + .6f * (float)random.NextDouble());
+                Vector3 foot = middle + new Vector3(.6f * (float)random.NextDouble() - .3f, 0f, .6f * (float)random.NextDouble() - .3f);
+                Builder builder = Layered(y, ref foot, lit, sun, shade);
                 Color petal = Petals[(int)(Mathf.PerlinNoise(wx * .05f, wz * .05f + 9f) * 3.99f)];
                 for (int k = 0; k < 2 + random.Next(3); k++)
                 {

@@ -4,6 +4,8 @@
 
 **Clean cloth on clothes (`render/weave.py`):** stripes, checks and bands are cut into the mesh as sharp faces instead of colours blurred between corners, and vest armholes have a lining. Shown in the test copy for 10 of 76 jobs, with the old men's hair: Test 45, HempTest 35, living people 102.1 MB of 103. **Open:** build all people and clips again with haircuts and cloth together, then repeat crew.py, the size check and the tests. Known remains: vests stand off the shoulder, trim of off-shoulder blouses (tailor_f2, jeweller_f1, tabulator_f2) is torn at the armpit, patterns bend at a raised arm.
 
+**Smooth ground (`mod/client/SmoothGround.cs`, `mod/client/shader/`):** natural ground is drawn as rolling slopes with rock on steep parts; dug holes, tunnels and walls keep the shape of the game. `shader/ground.py` builds `ambryground.bundle` from the shader of the installed game, so the bundle and the DLL must always be shipped together; the bundle is not in the repository. After an error the look of the game comes back by itself. Checked in its own game copy only: digging, tunnel, cave, night, draw distance 1024, forced error. **Open:** frame time not compared (more blades on slopes); jagged triangles of grass and earth on cut walls; crops on a slope can stand on a small hump; torches light less by day in the open.
+
 **Installed in the owner's game on 2026-12-28 (1.16.0, commit 92a78e2 and later data), not released on GitHub.** World and version 1.15.0 are in `world_backups/`. All tests pass: Test 45, HempTest 35, HempLive 11, Live, clientsetup 8; the people smoother ran over 29,000 models without a crash.
 Next: the owner looks at the six converted jobs, then all 76 are produced (see "Realistic people").
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -30,6 +31,7 @@ namespace AmbryVisuals
         private const float Haze = 1.2f;
 
         private readonly HashSet<int> gradedProfiles = new HashSet<int>();
+        private readonly List<VolumeProfile> profiles = new List<VolumeProfile>();
         private readonly List<ColorAdjustments> colors = new List<ColorAdjustments>();
         private readonly List<WhiteBalance> balances = new List<WhiteBalance>();
         private Cubemap milkyWay;
@@ -37,7 +39,12 @@ namespace AmbryVisuals
         private readonly Foley foley = new Foley();
         private readonly HempLook hemp = new HempLook();
         private bool hempBroken;
+        private bool groundReported, standingBroken;
         private readonly SmoothPeople people = new SmoothPeople();
+        private readonly Footing footing = new Footing();
+        private readonly Marker marker = new Marker();
+        private PlayerBody body;
+        private static readonly FieldInfo OwnLight = typeof(PlayerBody).GetField("lightInstance", BindingFlags.NonPublic | BindingFlags.Instance), OwnColour = typeof(PlayerBody).GetField("lastLightColor", BindingFlags.NonPublic | BindingFlags.Instance);
         private int grassReports;
         private float nextGrassReport;
         private TOD_Scattering[] hazes = new TOD_Scattering[0];
@@ -99,12 +106,16 @@ namespace AmbryVisuals
                     PrepareLight();
                     PrepareMoon();
                     PrepareWeather();
+                    NaturalLook.Apply(hazes, colors, profiles);
                 }
                 people.Update();
-                Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength);
+                ShowGround();
+                Shader.SetGlobalFloat("_PipTorchStrength", TorchStrength * (1f - .7f * daylight));
                 Camera eye = PlayerCamera.GetCamera(SeatIndex.Primary);
                 if (eye != null && ClientWrapper.IsAlive)
                 {
+                    PrepareTorches(FloatingOrigin.FakeToReal(eye.transform.position), eye.transform.forward);
+                    SmoothGround.Prune(FloatingOrigin.FakeToReal(eye.transform.position));
                     meadow.Draw(FloatingOrigin.FakeToReal(eye.transform.position));
                     foley.Update(FloatingOrigin.FakeToReal(eye.transform.position));
                     ShowHemp(true);
@@ -112,7 +123,7 @@ namespace AmbryVisuals
                     {
                         grassReports++;
                         nextGrassReport = Time.time + 20f;
-                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
+                        Report(foley.Played + " tool sounds, " + meadow.State + ", " + hemp.State + ", " + people.State + ", " + SmoothGround.State + ", " + footing.State + ", eye " + FloatingOrigin.FakeToReal(eye.transform.position));
                     }
                 }
                 else
@@ -126,6 +137,34 @@ namespace AmbryVisuals
             {
                 Report("disabled: " + exception);
                 enabled = false;
+                SmoothGround.Stop(exception);                                                // nobody would look after the ground any more
+                SmoothGround.Update();
+            }
+        }
+
+        /// <summary>The ground repairs itself after a failure; here it is only written down.</summary>
+        private void ShowGround()
+        {
+            SmoothGround.Update();
+            if (SmoothGround.Broken && !groundReported)
+            {
+                groundReported = true;
+                Report("smooth ground off: " + SmoothGround.Error);
+                meadow.Clear();                                                              // its blades stand on the slopes that are gone
+            }
+            if (standingBroken || SmoothGround.Broken)
+            {
+                return;
+            }
+            try
+            {
+                footing.Update();
+                marker.Update();
+            }
+            catch (Exception exception)
+            {
+                standingBroken = true;
+                Report("people and block frame stay on the cubes: " + exception);
             }
         }
 
@@ -385,6 +424,35 @@ namespace AmbryVisuals
             }
         }
 
+        /// <summary>1 where the player looks at ground under open daylight, 0 at night and when he stands in a cave or looks into one.</summary>
+        private float daylight;
+
+        /// <summary>Torches painted the meadow around them yellow at noon. Under open daylight they are weak, in caves, before the mouth of one and at night as strong as before.</summary>
+        private void PrepareTorches(Vector3 eye, Vector3 look)
+        {
+            TOD_Sky sky = TOD_Sky.Instance;
+            byte sun, shade;
+            if (body == null) body = FindAnyObjectByType<PlayerBody>();
+            if (body == null || sky == null || SmoothGround.Broken || GameManager.WorldContext.World == null || !GameManager.WorldContext.World.MeshTracker.TryGetBakedLighting(new Pipliz.Vector3Int(eye), out sun, out shade))
+            {
+                daylight = 0f;
+                return;
+            }
+            byte ahead = sun;
+            for (int step = 1; step <= 8; step++)
+            {
+                Pipliz.Vector3Int at = new Pipliz.Vector3Int(eye + look * step);
+                ushort type;
+                byte next;
+                if (!GameManager.WorldContext.World.TryGetTypeAt(at, out type) || type != 0 || !GameManager.WorldContext.World.MeshTracker.TryGetBakedLighting(at, out next, out shade)) break;
+                ahead = next;
+            }
+            daylight = Mathf.MoveTowards(daylight, sky.LerpValue * Mathf.Min(Mathf.InverseLerp(200f, 250f, sun), Mathf.InverseLerp(100f, 230f, ahead)), Time.unscaledDeltaTime * 2f);
+            Lighting.LightInstance torch = (Lighting.LightInstance)OwnLight.GetValue(body);
+            Color full = (Color)OwnColour.GetValue(body) * 10f;                              // the game sets this every frame
+            if (torch != null) torch.prop_LightColor = full * (1f - .75f * daylight);
+        }
+
         private void PrepareCameras()
         {
             foreach (PlayerCamera player in FindObjectsByType<PlayerCamera>(FindObjectsSortMode.None))
@@ -400,6 +468,7 @@ namespace AmbryVisuals
                     existing.Add(component.GetType().Name + (component.active ? "" : "(off)"));
                 }
                 Grade(profile);
+                profiles.Add(profile);
                 Report("camera " + player.name + " effects before: " + string.Join(",", existing.ToArray()));
             }
             foreach (PlayerCamera player in FindObjectsByType<PlayerCamera>(FindObjectsSortMode.None))
@@ -420,7 +489,7 @@ namespace AmbryVisuals
             }
             foreach (ColorAdjustments color in colors)
             {
-                color.saturation.Override(Mathf.Lerp(1f + SeasonColour[season] + grey, -2f, night));
+                color.saturation.Override(Mathf.Lerp(1f + SeasonColour[season] + grey + (NaturalLook.On ? NaturalLook.Colour : 0f), -2f, night));
             }
         }
 

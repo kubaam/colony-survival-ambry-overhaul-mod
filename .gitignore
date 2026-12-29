@@ -18,3 +18,5 @@ mod/client/*.dll
 mod/*.exe
 render/people/
 render/human_assets/
+mod/client/shader/*.bundle
+mod/client/shader/*.dxbc
