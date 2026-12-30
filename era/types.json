@@ -1,1343 +1,1504 @@
 {
- "ambrysteelpipe": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrysteelpipe.png",
-  "isPlaceable": false
- },
- "ambrysteamengine": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrysteamengine.png",
-  "isPlaceable": false
- },
- "ambrycement": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrycement.png",
-  "isPlaceable": false
- },
- "ambrycopperwire": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrycopperwire.png",
-  "isPlaceable": false
- },
- "ambrylightbulb": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrylightbulb.png",
-  "isPlaceable": false
- },
- "ambryelectricmotor": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambryelectricmotor.png",
-  "isPlaceable": false
- },
- "ambrybattery": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrybattery.png",
-  "isPlaceable": false
- },
- "ambryplastic": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambryplastic.png",
-  "isPlaceable": false
- },
- "ambryrifleammo": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambryrifleammo.png",
-  "isPlaceable": false
- },
- "ambryrifle": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambryrifle.png",
-  "isPlaceable": false,
-  "attachBehaviour": [
-   {
-    "ammo": [
-     {
-      "type": "ambryrifleammo"
-     }
-    ],
-    "boundscenter": [
-     0,
-     0,
-     0
-    ],
-    "boundssize": [
-     0.06,
-     0.06,
-     0.06
-    ],
-    "cooldown": 1.4,
-    "damage": 2200,
-    "force": 90.0,
-    "hitForce": 25,
-    "id": "client_weapon",
-    "meshitemtype": "projectile_slingbullet",
-    "shootaudio": "ambryrifle",
-    "spawndistance": 0.3,
-    "spawnoffset": [
-     0,
-     -0.2,
-     0
-    ]
-   }
-  ]
- },
- "ambrymachinegun": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrymachinegun.png",
-  "isPlaceable": false
- },
- "ambryhealingsalve": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambryhealingsalve.png",
-  "isPlaceable": false
- },
- "ambrysmokeherbs": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambrysmokeherbs.png",
-  "isPlaceable": false
- },
- "ambrybarleybeer": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambrybarleybeer.png",
-  "isPlaceable": false
- },
- "ambryberrywine": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambryberrywine.png",
-  "isPlaceable": false
- },
- "ambryclockwork": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambryclockwork.png",
-  "isPlaceable": false
- },
- "ambrypocketwatch": {
-  "categories": [
-   "ambrycrafts"
-  ],
-  "icon": "./icons/ambrypocketwatch.png",
-  "isPlaceable": false
- },
- "ambrypowertools": {
-  "categories": [
-   "ambryera"
-  ],
-  "icon": "./icons/ambrypowertools.png",
-  "isPlaceable": false,
-  "attachBehaviour": [
-   {
-    "craftingspeed": 16.0,
-    "durability": 20000.0,
-    "id": "tool",
-    "scienceHint": "ambry.powertools"
-   }
-  ]
- },
- "ambryjoint": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryjoint.png",
-  "isPlaceable": false
- },
- "ambrycbdoil": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambrycbdoil.png",
-  "isPlaceable": false
- },
- "ambrynorthernlights": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambrynorthernlights.png",
-  "isPlaceable": false
- },
- "ambryrosinnorthernlights": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryrosinnorthernlights.png",
-  "isPlaceable": false
- },
- "ambrywhitewidow": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambrywhitewidow.png",
-  "isPlaceable": false
- },
- "ambryrosinwhitewidow": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryrosinwhitewidow.png",
-  "isPlaceable": false
- },
- "ambrycharlottesweb": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambrycharlottesweb.png",
-  "isPlaceable": false
- },
- "ambryrosincharlottesweb": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryrosincharlottesweb.png",
-  "isPlaceable": false
- },
- "ambryamnesiahaze": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryamnesiahaze.png",
-  "isPlaceable": false
- },
- "ambryrosinamnesiahaze": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryrosinamnesiahaze.png",
-  "isPlaceable": false
- },
- "ambrygorillaglue": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambrygorillaglue.png",
-  "isPlaceable": false
- },
- "ambryrosingorillaglue": {
-  "categories": [
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryrosingorillaglue.png",
-  "isPlaceable": false
- },
- "ambrycabbagesoup": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambrycabbagesoup.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 3
- },
- "ambryfishstew": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryfishstew.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 4
- },
- "ambrymeatpie": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambrymeatpie.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 6
- },
- "ambryberrypie": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryberrypie.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 5
- },
- "ambryherbaltea": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryherbaltea.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 3
- },
- "ambrybarleybread": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambrybarleybread.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 4
- },
- "ambrysandwich": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambrysandwich.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 6
- },
- "ambryhemptea": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryhemptea.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 3
- },
- "ambryspacecake": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryspacecake.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 7
- },
- "ambryfruitcake": {
-  "categories": [
-   "food"
-  ],
-  "icon": "./icons/ambryfruitcake.png",
-  "isPlaceable": false,
-  "colonyPointsMeal": 7
- },
- "ambryconcrete": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambryconcrete.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryconcretedark": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambryconcretedark.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryconcretepanel": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambryconcretepanel.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryasphalt": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambryasphalt.png",
-  "maxStackSize": 200,
-  "movementCost": -1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrytileswhite": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambrytileswhite.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrysteelplate": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambrysteelplate.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryceilinglight": {
-  "categories": [
-   "ambryera",
-   "decorative"
-  ],
-  "icon": "./icons/ambryceilinglight.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF",
-  "customData": {
-   "torches": {
-    "merged": {
-     "color": "#eef4ff",
-     "intensity": 6.0,
-     "range": 18,
-     "volume": 0.0
-    }
-   }
-  }
- },
- "ambrycobbleroad": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrycobbleroad.png",
-  "maxStackSize": 200,
-  "movementCost": -1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrytimberframe": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrytimberframe.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "woodPlace",
-  "onRemoveAudio": "woodDeleteLight",
-  "sideall": "SELF"
- },
- "ambrycheckerfloor": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrycheckerfloor.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrycarpetred": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrycarpetred.png",
-  "maxStackSize": 200,
-  "movementCost": -1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrymarble": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrymarble.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambrymosaicblue": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambrymosaicblue.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryherringbone": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambryherringbone.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "woodPlace",
-  "onRemoveAudio": "woodDeleteLight",
-  "sideall": "SELF"
- },
- "ambryterracotta": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambryterracotta.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryhempcrete": {
-  "categories": [
-   "decorative",
-   "ambryhemp"
-  ],
-  "icon": "./icons/ambryhempcrete.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "stonePlace",
-  "onRemoveAudio": "stoneDelete",
-  "sideall": "SELF"
- },
- "ambryhedge": {
-  "categories": [
-   "decorative"
-  ],
-  "icon": "./icons/ambryhedge.png",
-  "maxStackSize": 200,
-  "movementCost": 1,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "SELF"
- },
- "ambrynorthernlights1": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrynorthernlights1.ply",
-  "onRemoveAmount": 0,
-  "requiredFertilityBelow": 8
- },
- "ambrynorthernlights2": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrynorthernlights2.ply",
-  "onRemoveAmount": 0
- },
- "ambrynorthernlights3": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrynorthernlights3.ply",
-  "onRemoveAmount": 0
- },
- "ambrynorthernlights4": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrynorthernlights4.ply",
-  "onRemove": [
-   {
-    "type": "ambrynorthernlights",
-    "amount": 1
-   },
-   {
-    "type": "hemp",
-    "chance": 0.5
-   }
-  ]
- },
- "ambrywhitewidow1": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrywhitewidow1.ply",
-  "onRemoveAmount": 0,
-  "requiredFertilityBelow": 8
- },
- "ambrywhitewidow2": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrywhitewidow2.ply",
-  "onRemoveAmount": 0
- },
- "ambrywhitewidow3": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrywhitewidow3.ply",
-  "onRemoveAmount": 0
- },
- "ambrywhitewidow4": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrywhitewidow4.ply",
-  "onRemove": [
-   {
-    "type": "ambrywhitewidow",
-    "amount": 1
-   },
-   {
-    "type": "ambrywhitewidow",
-    "chance": 0.35
-   },
-   {
-    "type": "hemp",
-    "chance": 0.5
-   }
-  ]
- },
- "ambrycharlottesweb1": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrycharlottesweb1.ply",
-  "onRemoveAmount": 0,
-  "requiredFertilityBelow": 8
- },
- "ambrycharlottesweb2": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrycharlottesweb2.ply",
-  "onRemoveAmount": 0
- },
- "ambrycharlottesweb3": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrycharlottesweb3.ply",
-  "onRemoveAmount": 0
- },
- "ambrycharlottesweb4": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrycharlottesweb4.ply",
-  "onRemove": [
-   {
-    "type": "ambrycharlottesweb",
-    "amount": 1
-   },
-   {
-    "type": "ambrycharlottesweb",
-    "chance": 0.2
-   },
-   {
-    "type": "hemp",
-    "chance": 0.5
-   }
-  ]
- },
- "ambryamnesiahaze1": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambryamnesiahaze1.ply",
-  "onRemoveAmount": 0,
-  "requiredFertilityBelow": 8
- },
- "ambryamnesiahaze2": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambryamnesiahaze2.ply",
-  "onRemoveAmount": 0
- },
- "ambryamnesiahaze3": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambryamnesiahaze3.ply",
-  "onRemoveAmount": 0
- },
- "ambryamnesiahaze4": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambryamnesiahaze4.ply",
-  "onRemove": [
-   {
-    "type": "ambryamnesiahaze",
-    "amount": 2
-   },
-   {
-    "type": "ambryamnesiahaze",
-    "chance": 0.25
-   },
-   {
-    "type": "hemp",
-    "chance": 0.5
-   }
-  ]
- },
- "ambrygorillaglue1": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrygorillaglue1.ply",
-  "onRemoveAmount": 0,
-  "requiredFertilityBelow": 8
- },
- "ambrygorillaglue2": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrygorillaglue2.ply",
-  "onRemoveAmount": 0
- },
- "ambrygorillaglue3": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrygorillaglue3.ply",
-  "onRemoveAmount": 0
- },
- "ambrygorillaglue4": {
-  "attachBehaviour": [
-   {
-    "id": "randomRotations",
-    "type": "mainrotations"
-   }
-  ],
-  "blueprints": {
-   "type": "skip"
-  },
-  "colliders": [
-   {
-    "impactsPhysics": false,
-    "max": [
-     0.5,
-     0.1,
-     0.5
-    ],
-    "min": [
-     -0.5,
-     -0.5,
-     -0.5
-    ]
-   }
-  ],
-  "isSolid": false,
-  "movementCost": 2,
-  "needsBase": true,
-  "onPlaceAudio": "grassDelete",
-  "onRemoveAudio": "grassDelete",
-  "sideall": "ambryhempreal",
-  "customData": {
-   "useNormalMap": true
-  },
-  "mesh": "./meshes/ambrygorillaglue4.ply",
-  "onRemove": [
-   {
-    "type": "ambrygorillaglue",
-    "amount": 1
-   },
-   {
-    "type": "ambrygorillaglue",
-    "chance": 0.6
-   },
-   {
-    "type": "hemp",
-    "chance": 0.5
-   }
-  ]
- }
+	"ambrysteelpipe": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrysteelpipe.png",
+		"isPlaceable": false
+	},
+	"ambrysteamengine": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrysteamengine.png",
+		"isPlaceable": false
+	},
+	"ambrycement": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrycement.png",
+		"isPlaceable": false
+	},
+	"ambrycopperwire": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrycopperwire.png",
+		"isPlaceable": false
+	},
+	"ambrylightbulb": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrylightbulb.png",
+		"isPlaceable": false
+	},
+	"ambryelectricmotor": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambryelectricmotor.png",
+		"isPlaceable": false
+	},
+	"ambrybattery": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrybattery.png",
+		"isPlaceable": false
+	},
+	"ambryplastic": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambryplastic.png",
+		"isPlaceable": false
+	},
+	"ambryrifleammo": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambryrifleammo.png",
+		"isPlaceable": false
+	},
+	"ambryrifle": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambryrifle.png",
+		"isPlaceable": false,
+		"attachBehaviour": [
+			{
+				"ammo": [
+					{
+						"type": "ambryrifleammo"
+					}
+				],
+				"boundscenter": [
+					0,
+					0,
+					0
+				],
+				"boundssize": [
+					0.06,
+					0.06,
+					0.06
+				],
+				"cooldown": 1.4,
+				"damage": 2200,
+				"force": 90.0,
+				"hitForce": 25,
+				"id": "client_weapon",
+				"meshitemtype": "projectile_slingbullet",
+				"shootaudio": "ambryrifle",
+				"spawndistance": 0.3,
+				"spawnoffset": [
+					0,
+					-0.2,
+					0
+				]
+			}
+		]
+	},
+	"ambrymachinegun": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrymachinegun.png",
+		"isPlaceable": false
+	},
+	"ambryhealingsalve": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambryhealingsalve.png",
+		"isPlaceable": false
+	},
+	"ambrysmokeherbs": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambrysmokeherbs.png",
+		"isPlaceable": false
+	},
+	"ambrybarleybeer": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambrybarleybeer.png",
+		"isPlaceable": false
+	},
+	"ambryberrywine": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambryberrywine.png",
+		"isPlaceable": false
+	},
+	"ambryclockwork": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambryclockwork.png",
+		"isPlaceable": false
+	},
+	"ambrypocketwatch": {
+		"categories": [
+			"ambrycrafts"
+		],
+		"icon": "./icons/ambrypocketwatch.png",
+		"isPlaceable": false
+	},
+	"ambrypowertools": {
+		"categories": [
+			"ambryera"
+		],
+		"icon": "./icons/ambrypowertools.png",
+		"isPlaceable": false,
+		"attachBehaviour": [
+			{
+				"craftingspeed": 16.0,
+				"durability": 20000.0,
+				"id": "tool",
+				"scienceHint": "ambry.powertools"
+			}
+		]
+	},
+	"ambryjoint": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryjoint.png",
+		"isPlaceable": false
+	},
+	"ambrycbdoil": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycbdoil.png",
+		"isPlaceable": false
+	},
+	"ambrynorthernlights": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrynorthernlights.png",
+		"isPlaceable": false
+	},
+	"ambryrosinnorthernlights": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryrosinnorthernlights.png",
+		"isPlaceable": false
+	},
+	"ambrywhitewidow": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrywhitewidow.png",
+		"isPlaceable": false
+	},
+	"ambryrosinwhitewidow": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryrosinwhitewidow.png",
+		"isPlaceable": false
+	},
+	"ambrycharlottesweb": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycharlottesweb.png",
+		"isPlaceable": false
+	},
+	"ambryrosincharlottesweb": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryrosincharlottesweb.png",
+		"isPlaceable": false
+	},
+	"ambryamnesiahaze": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryamnesiahaze.png",
+		"isPlaceable": false
+	},
+	"ambryrosinamnesiahaze": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryrosinamnesiahaze.png",
+		"isPlaceable": false
+	},
+	"ambrygorillaglue": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrygorillaglue.png",
+		"isPlaceable": false
+	},
+	"ambryrosingorillaglue": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryrosingorillaglue.png",
+		"isPlaceable": false
+	},
+	"ambrycabbagesoup": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambrycabbagesoup.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 3
+	},
+	"ambryfishstew": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryfishstew.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 4
+	},
+	"ambrymeatpie": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambrymeatpie.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 6
+	},
+	"ambryberrypie": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryberrypie.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 5
+	},
+	"ambryherbaltea": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryherbaltea.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 3
+	},
+	"ambrybarleybread": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambrybarleybread.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 4
+	},
+	"ambrysandwich": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambrysandwich.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 6
+	},
+	"ambryhemptea": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryhemptea.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 3
+	},
+	"ambryspacecake": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryspacecake.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 7
+	},
+	"ambryfruitcake": {
+		"categories": [
+			"food"
+		],
+		"icon": "./icons/ambryfruitcake.png",
+		"isPlaceable": false,
+		"colonyPointsMeal": 7
+	},
+	"ambryconcrete": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambryconcrete.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryconcretedark": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambryconcretedark.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryconcretepanel": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambryconcretepanel.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryasphalt": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambryasphalt.png",
+		"maxStackSize": 200,
+		"movementCost": -1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrytileswhite": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambrytileswhite.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrysteelplate": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambrysteelplate.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryceilinglight": {
+		"categories": [
+			"ambryera",
+			"decorative"
+		],
+		"icon": "./icons/ambryceilinglight.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF",
+		"customData": {
+			"torches": {
+				"merged": {
+					"color": "#eef4ff",
+					"intensity": 6.0,
+					"range": 18,
+					"volume": 0.0
+				}
+			}
+		}
+	},
+	"ambrycobbleroad": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrycobbleroad.png",
+		"maxStackSize": 200,
+		"movementCost": -1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrytimberframe": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrytimberframe.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "woodPlace",
+		"onRemoveAudio": "woodDeleteLight",
+		"sideall": "SELF"
+	},
+	"ambrycheckerfloor": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrycheckerfloor.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrycarpetred": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrycarpetred.png",
+		"maxStackSize": 200,
+		"movementCost": -1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrymarble": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrymarble.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambrymosaicblue": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambrymosaicblue.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryherringbone": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambryherringbone.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "woodPlace",
+		"onRemoveAudio": "woodDeleteLight",
+		"sideall": "SELF"
+	},
+	"ambryterracotta": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambryterracotta.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryhempcrete": {
+		"categories": [
+			"decorative",
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryhempcrete.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "stonePlace",
+		"onRemoveAudio": "stoneDelete",
+		"sideall": "SELF"
+	},
+	"ambryhedge": {
+		"categories": [
+			"decorative"
+		],
+		"icon": "./icons/ambryhedge.png",
+		"maxStackSize": 200,
+		"movementCost": 1,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "SELF"
+	},
+	"ambrynorthernlights1": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrynorthernlights1.ply",
+		"onRemoveAmount": 0,
+		"requiredFertilityBelow": 8
+	},
+	"ambrynorthernlights2": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrynorthernlights2.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrynorthernlights3": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrynorthernlights3.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrynorthernlights4": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrynorthernlights4.ply",
+		"onRemove": [
+			{
+				"type": "ambrynorthernlights",
+				"amount": 1
+			},
+			{
+				"type": "hemp",
+				"chance": 0.5
+			}
+		]
+	},
+	"ambrywhitewidow1": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrywhitewidow1.ply",
+		"onRemoveAmount": 0,
+		"requiredFertilityBelow": 8
+	},
+	"ambrywhitewidow2": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrywhitewidow2.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrywhitewidow3": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrywhitewidow3.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrywhitewidow4": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrywhitewidow4.ply",
+		"onRemove": [
+			{
+				"type": "ambrywhitewidow",
+				"amount": 1
+			},
+			{
+				"type": "ambrywhitewidow",
+				"chance": 0.35
+			},
+			{
+				"type": "hemp",
+				"chance": 0.5
+			}
+		]
+	},
+	"ambrycharlottesweb1": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrycharlottesweb1.ply",
+		"onRemoveAmount": 0,
+		"requiredFertilityBelow": 8
+	},
+	"ambrycharlottesweb2": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrycharlottesweb2.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrycharlottesweb3": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrycharlottesweb3.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrycharlottesweb4": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrycharlottesweb4.ply",
+		"onRemove": [
+			{
+				"type": "ambrycharlottesweb",
+				"amount": 1
+			},
+			{
+				"type": "ambrycharlottesweb",
+				"chance": 0.2
+			},
+			{
+				"type": "hemp",
+				"chance": 0.5
+			}
+		]
+	},
+	"ambryamnesiahaze1": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambryamnesiahaze1.ply",
+		"onRemoveAmount": 0,
+		"requiredFertilityBelow": 8
+	},
+	"ambryamnesiahaze2": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambryamnesiahaze2.ply",
+		"onRemoveAmount": 0
+	},
+	"ambryamnesiahaze3": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambryamnesiahaze3.ply",
+		"onRemoveAmount": 0
+	},
+	"ambryamnesiahaze4": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambryamnesiahaze4.ply",
+		"onRemove": [
+			{
+				"type": "ambryamnesiahaze",
+				"amount": 2
+			},
+			{
+				"type": "ambryamnesiahaze",
+				"chance": 0.25
+			},
+			{
+				"type": "hemp",
+				"chance": 0.5
+			}
+		]
+	},
+	"ambrygorillaglue1": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrygorillaglue1.ply",
+		"onRemoveAmount": 0,
+		"requiredFertilityBelow": 8
+	},
+	"ambrygorillaglue2": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrygorillaglue2.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrygorillaglue3": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrygorillaglue3.ply",
+		"onRemoveAmount": 0
+	},
+	"ambrygorillaglue4": {
+		"attachBehaviour": [
+			{
+				"id": "randomRotations",
+				"type": "mainrotations"
+			}
+		],
+		"blueprints": {
+			"type": "skip"
+		},
+		"colliders": [
+			{
+				"impactsPhysics": false,
+				"max": [
+					0.5,
+					0.1,
+					0.5
+				],
+				"min": [
+					-0.5,
+					-0.5,
+					-0.5
+				]
+			}
+		],
+		"isSolid": false,
+		"movementCost": 2,
+		"needsBase": true,
+		"onPlaceAudio": "grassDelete",
+		"onRemoveAudio": "grassDelete",
+		"sideall": "ambryhempreal",
+		"customData": {
+			"useNormalMap": true
+		},
+		"mesh": "./meshes/ambrygorillaglue4.ply",
+		"onRemove": [
+			{
+				"type": "ambrygorillaglue",
+				"amount": 1
+			},
+			{
+				"type": "ambrygorillaglue",
+				"chance": 0.6
+			},
+			{
+				"type": "hemp",
+				"chance": 0.5
+			}
+		]
+	},
+	"ambrydryrack": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydryrack.png",
+		"isPlaceable": true
+	},
+	"ambrydryrack1": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydryrack.png",
+		"isPlaceable": true
+	},
+	"ambrydryrack2": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydryrack.png",
+		"isPlaceable": true
+	},
+	"ambrydryrack3": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydryrack.png",
+		"isPlaceable": true
+	},
+	"ambryextractbench": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryextractbench.png",
+		"isPlaceable": true
+	},
+	"ambrytrimtable": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrytrimtable.png",
+		"isPlaceable": true
+	},
+	"ambrycureshelf": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycureshelf.png",
+		"isPlaceable": true
+	},
+	"ambrycureshelf1": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycureshelf.png",
+		"isPlaceable": true
+	},
+	"ambryhempkitchen": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryhempkitchen.png",
+		"isPlaceable": true
+	},
+	"ambryfibrebench": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryfibrebench.png",
+		"isPlaceable": true
+	},
+	"ambrydispensary": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydispensary.png",
+		"isPlaceable": true
+	},
+	"ambryclonebench": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryclonebench.png",
+		"isPlaceable": true
+	},
+	"ambrygrowlamp": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrygrowlamp.png",
+		"isPlaceable": true
+	},
+	"ambrylabbench": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrylabbench.png",
+		"isPlaceable": true
+	},
+	"ambrygrowboxdry": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrygrowbox.png",
+		"isPlaceable": true
+	},
+	"ambrydryhemp": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydryhemp.png",
+		"isPlaceable": false
+	},
+	"ambrycuredhemp": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycuredhemp.png",
+		"isPlaceable": false
+	},
+	"ambrytrimmedhemp": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrytrimmedhemp.png",
+		"isPlaceable": false
+	},
+	"ambryhempfibre": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambryhempfibre.png",
+		"isPlaceable": false
+	},
+	"ambrygummy": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrygummy.png",
+		"isPlaceable": false
+	},
+	"ambrycookie": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrycookie.png",
+		"isPlaceable": false
+	},
+	"ambrychocolate": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrychocolate.png",
+		"isPlaceable": false
+	},
+	"ambrydispensaryjar": {
+		"categories": [
+			"ambryhemp"
+		],
+		"icon": "./icons/ambrydispensaryjar.png",
+		"isPlaceable": false
+	}
 }
