@@ -3,7 +3,9 @@
 Usage: python mod/validate_release.py <release.zip>
        python mod/validate_release.py --self-test
 Exit 0 = required files and CRC OK, 1 = missing files, 2 = invalid ZIP.
-Scope: manifest JSON/DLL and local ./mesh and ./icon references; not game QA.
+Scope: manifest JSON/DLL, local meshes, icons, animations, audio and texture folders; not game QA.
+Ambry Colonists uses ./ references; other prefixes are rejected for these fields.
+A missing manifest JSON makes its nested references unknown, not zero.
 """
 import argparse
 import io
@@ -55,16 +57,20 @@ def index(z):
     return files
 
 
-def refs(obj, directory):
+def refs(obj, directory, source=''):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ('mesh', 'icon') and isinstance(v, str) and v.startswith('./'):
-                yield safe_path(posixpath.normpath(posixpath.join(directory, v)))
+            file_key = k in ('mesh', 'icon', 'animation') or (source == 'audio/audioFiles.json' and k == 'path')
+            folder_key = source == 'texturemapping.json' and k in ('folderAlbedo', 'folderHeight', 'folderNormal')
+            if (file_key or folder_key) and isinstance(v, str):
+                if not v.startswith('./'):
+                    raise ValueError(f'Unsupported local reference in {source}: {k}={v!r}; expected ./')
+                yield safe_path(posixpath.normpath(posixpath.join(directory, v))), folder_key
             else:
-                yield from refs(v, directory)
+                yield from refs(v, directory, source)
     elif isinstance(obj, list):
         for v in obj:
-            yield from refs(v, directory)
+            yield from refs(v, directory, source)
 
 
 def gate(z):
@@ -73,12 +79,21 @@ def gate(z):
         raise ValueError('Missing modInfo.json')
     d = json.loads(z.read(m['modInfo.json']))[0]
     required = {safe_path(d['dllpath'])}
+    directories = set()
+    missing_json = []
     for entry in d['jsonFiles']:
         p = safe_path(entry['relativePath'])
         required.add(p)
         if p in m:
-            required.update(refs(json.loads(z.read(m[p])), posixpath.dirname(p)))
-    return len(required), sorted(required - m.keys())
+            for path, is_folder in refs(json.loads(z.read(m[p])), posixpath.dirname(p), p):
+                (directories if is_folder else required).add(path)
+        else:
+            missing_json.append(p)
+    missing = sorted(required - m.keys())
+    for folder in sorted(directories):
+        if not any(path.startswith(folder + '/') for path in m):
+            missing.append(folder + '/')
+    return len(required) + len(directories), missing, missing_json
 
 
 def fixture(extra=(), ref='./icon.png'):
@@ -96,11 +111,11 @@ def fixture(extra=(), ref='./icon.png'):
 class GateTests(unittest.TestCase):
     def test_exact(self):
         with fixture([('icon.png', b'x')]) as z:
-            self.assertEqual(gate(z), (3, []))
+            self.assertEqual(gate(z), (3, [], []))
 
     def test_missing(self):
         with fixture() as z:
-            self.assertEqual(gate(z), (3, ['icon.png']))
+            self.assertEqual(gate(z), (3, ['icon.png'], []))
 
     def test_duplicate(self):
         with fixture([('icon.png', b'x'), ('icon.png', b'y')]) as z:
@@ -114,20 +129,41 @@ class GateTests(unittest.TestCase):
 
     def test_directory_entry(self):
         with fixture([('icon.png/', b'')]) as z:
-            self.assertEqual(gate(z), (3, ['icon.png']))
+            self.assertEqual(gate(z), (3, ['icon.png'], []))
 
     def test_wrong_case(self):
         with fixture([('ICON.PNG', b'x')]) as z:
-            self.assertEqual(gate(z), (3, ['icon.png']))
+            self.assertEqual(gate(z), (3, ['icon.png'], []))
 
     def test_windows_separator_and_directory(self):
         with fixture([('images/', b''), ('images\\icon.png', b'x')], './images/icon.png') as z:
-            self.assertEqual(gate(z), (3, []))
+            self.assertEqual(gate(z), (3, [], []))
 
     def test_traversal(self):
         with fixture([('../icon.png', b'x')]) as z:
             with self.assertRaisesRegex(ValueError, 'Invalid archive path'):
                 gate(z)
+
+    def test_bare_reference_rejected(self):
+        with fixture(ref='icon.png') as z:
+            with self.assertRaisesRegex(ValueError, 'Unsupported local reference'):
+                gate(z)
+
+    def test_audio_animation_folders_and_missing_manifest(self):
+        buffer = io.BytesIO()
+        entries = ['npctypes.json', 'audio/audioFiles.json', 'texturemapping.json', 'missing.json']
+        with zipfile.ZipFile(buffer, 'w') as z:
+            z.writestr(PREFIX + 'modInfo.json', json.dumps([{'dllpath': 'a.dll', 'jsonFiles': [{'relativePath': p} for p in entries]}]))
+            z.writestr(PREFIX + 'a.dll', b'x')
+            z.writestr(PREFIX + 'npctypes.json', json.dumps([{'animation':'./an/walk.glb'}]))
+            z.writestr(PREFIX + 'audio/audioFiles.json', json.dumps([{'path':'./sound.ogg'}]))
+            z.writestr(PREFIX + 'texturemapping.json', json.dumps({'folderAlbedo':'./tex/albedo/','folderNormal':'./tex/normal/'}))
+            z.writestr(PREFIX + 'tex/albedo/texture.png', b'x')
+        with zipfile.ZipFile(buffer) as z:
+            count, missing, unknown = gate(z)
+            self.assertEqual(count, 9)
+            self.assertEqual(set(missing), {'an/walk.glb','audio/sound.ogg','missing.json','tex/normal/'})
+            self.assertEqual(unknown, ['missing.json'])
 
     def test_file_directory_conflict(self):
         with fixture([('images', b'x'), ('images/icon.png', b'x')], './images/icon.png') as z:
@@ -174,7 +210,7 @@ def main():
         parser.error('Provide a release ZIP or --self-test')
     try:
         with zipfile.ZipFile(args.archive) as z:
-            total, missing = gate(z)
+            total, missing, unknown = gate(z)
             bad = z.testzip()
             if bad is not None:
                 raise ValueError(f'CRC failure: {bad}')
@@ -184,6 +220,8 @@ def main():
     print(f'References {total}, missing {len(missing)}, CRC OK')
     for p in missing:
         print(p)
+    if unknown:
+        print('Nested references unknown because manifest JSON is missing: ' + ', '.join(unknown), file=sys.stderr)
     return int(bool(missing))
 
 
