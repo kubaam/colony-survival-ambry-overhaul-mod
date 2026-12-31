@@ -1,5 +1,6 @@
 """Assembles the drop-in mod folder and its ZIP."""
-import hashlib, json, os, shutil, sys, zipfile
+import hashlib, json, os, shutil, sys, tempfile, zipfile
+from validate_release import gate
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render'))
 import anim
 from pathlib import Path
@@ -135,10 +136,6 @@ Funguje ve stávajícím světě. Začíná za Soustruhem výzkumem "1. Pára" a
 ODINSTALACE
 Spusť VYPNOUT-LEPSI-OBRAZ.cmd a složku smaž. Bloky průmyslové éry pak ve světě nebudou fungovat, proto si předtím svět zazálohuj.
 ''', encoding='utf-8')
-with zipfile.ZipFile(here / 'mod/AmbryColonists.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for p in sorted(out.rglob('*')):
-        if p.is_file(): z.write(p, p.relative_to(out.parent))
-print(len(types), 'types', len(jobs), 'jobs', len(monsters), 'monsters', len(clips), 'clips', 'locale root', path, 'zip MB', round(os.path.getsize(here / 'mod/AmbryColonists.zip') / 1e6, 1))
 
 def triangles(q):                                              # the game gives every triangle of a person its own corners and counts them with 16 bits
     raw = q.read_bytes(); j = json.loads(raw[20:20 + int.from_bytes(raw[12:16], 'little')]); return sum(j['accessors'][p['indices']]['count'] for m in j.get('meshes', []) for p in m['primitives']) // 3
@@ -158,3 +155,22 @@ shared = {t['animation'] for t in types if t['keyName'] == 'pipliz.networkplayer
 assert len(shared) == 1, shared                                # else players move like the first body that fell
 living = {t['mesh'] for t in types if t['mesh'].count('/') == 2 and not t['mesh'].endswith('_dead.glb') and 'monster' not in t['mesh']}; weight = sum((out / q).stat().st_size for q in living) / 1e6; print(len(people), 'jobs with realistic people; living people', round(weight, 1), 'MB, clips', round(sum(q.stat().st_size for q in (out / 'animations').glob('*.glb')) / 1e6, 1), 'MB'); assert weight <= 114, weight          # a joining client is dropped after 30 s of unpacking
 print('skeletons match, faces fine')
+
+def package_release(out, archive):
+    """Only replace an existing release after the new archive passes all checks."""
+    with tempfile.TemporaryDirectory(prefix='.ambry-release-', dir=archive.parent) as tmp:
+        candidate = Path(tmp) / archive.name
+        with zipfile.ZipFile(candidate, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for p in sorted(out.rglob('*')):
+                if p.is_file(): z.write(p, p.relative_to(out.parent))
+        with zipfile.ZipFile(candidate) as z:
+            total, missing, unknown = gate(z)
+            if missing or unknown:
+                raise ValueError(f'Release validation failed: {total} references; missing {missing}; nested references unknown: {unknown}')
+            if (bad := z.testzip()) is not None:
+                raise ValueError(f'Release CRC failure: {bad}')
+        os.replace(candidate, archive)
+    print(total, 'release references verified; CRC OK')
+
+package_release(out, here / 'mod/AmbryColonists.zip')
+print(len(types), 'types', len(jobs), 'jobs', len(monsters), 'monsters', len(clips), 'clips', 'locale root', path, 'zip MB', round(os.path.getsize(here / 'mod/AmbryColonists.zip') / 1e6, 1))
