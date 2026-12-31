@@ -89,6 +89,9 @@ def gate(z):
                 (directories if is_folder else required).add(path)
         else:
             missing_json.append(p)
+    empty = sorted(p for p in required & m.keys() if m[p].file_size == 0)
+    if empty:
+        raise ValueError('Empty required files: ' + ', '.join(empty))
     missing = sorted(required - m.keys())
     for folder in sorted(directories):
         if not any(path.startswith(folder + '/') for path in m):
@@ -96,12 +99,12 @@ def gate(z):
     return len(required) + len(directories), missing, missing_json
 
 
-def fixture(extra=(), ref='./icon.png'):
+def fixture(extra=(), ref='./icon.png', dll=b'x'):
     buffer = io.BytesIO()
     with warnings.catch_warnings(), zipfile.ZipFile(buffer, 'w') as z:
         warnings.simplefilter('ignore', UserWarning)
         z.writestr(PREFIX + 'modInfo.json', json.dumps([{'dllpath': 'a.dll', 'jsonFiles': [{'relativePath': 'blocks.json'}]}]))
-        z.writestr(PREFIX + 'a.dll', b'x')
+        z.writestr(PREFIX + 'a.dll', dll)
         z.writestr(PREFIX + 'blocks.json', json.dumps({'icon': ref}))
         for path, data in extra:
             z.writestr(PREFIX + path, data)
@@ -116,6 +119,20 @@ class GateTests(unittest.TestCase):
     def test_missing(self):
         with fixture() as z:
             self.assertEqual(gate(z), (3, ['icon.png'], []))
+
+    def test_empty_required_icon(self):
+        with fixture([('icon.png', b'')]) as z:
+            with self.assertRaisesRegex(ValueError, 'Empty required files: icon.png'):
+                gate(z)
+
+    def test_empty_required_dll(self):
+        with fixture([('icon.png', b'x')], dll=b'') as z:
+            with self.assertRaisesRegex(ValueError, 'Empty required files: a.dll'):
+                gate(z)
+
+    def test_optional_empty_file(self):
+        with fixture([('icon.png', b'x'), ('optional.txt', b'')]) as z:
+            self.assertEqual(gate(z), (3, [], []))
 
     def test_duplicate(self):
         with fixture([('icon.png', b'x'), ('icon.png', b'y')]) as z:
